@@ -222,11 +222,10 @@ export function create(stage: Stage): Spot {
   // A cane fence behind closes the corner.
   add(
     caneFence(dried, {
-      from: -4.2,
-      to: 4.2,
-      z: -2.7,
+      from: new THREE.Vector2(-4.2, -2.7),
+      to: new THREE.Vector2(4.2, -2.7),
       height: 0.85,
-      base: (x) => mossHeight(x, -2.7),
+      base: mossHeight,
     })
   )
 

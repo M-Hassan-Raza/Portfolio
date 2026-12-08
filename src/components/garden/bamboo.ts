@@ -155,20 +155,19 @@ export function culm(
 }
 
 /**
- * A see-through fence of dried canes: posts, rails, and uprights tied in
- * front of them, running along x at depth z.
+ * A see-through fence of dried canes from one point to another on the
+ * ground: posts, rails, and uprights tied on the near side.
  */
 export function caneFence(
   material: THREE.Material,
   options: {
-    from: number
-    to: number
-    z: number
+    from: THREE.Vector2
+    to: THREE.Vector2
     height: number
-    base: (x: number) => number
+    base: (x: number, z: number) => number
   }
 ) {
-  const { from, to, z, height, base } = options
+  const { from, to, height, base } = options
   const group = new THREE.Group()
   const lay = (
     geometry: THREE.BufferGeometry,
@@ -179,7 +178,17 @@ export function caneFence(
     mesh.castShadow = mesh.receiveShadow = true
     group.add(mesh)
   }
-  const span = to - from
+  const span = from.distanceTo(to)
+  const along = to.clone().sub(from).normalize()
+  // The uprights sit on the near side of the rails, towards +z or +x.
+  const out = new THREE.Vector2(-along.y, along.x)
+  if (out.y + out.x < 0) out.negate()
+  /** A point `t` of the way along, `o` out from the line, `y` above ground. */
+  const at = (t: number, o: number, y: number) => {
+    const x = from.x + (to.x - from.x) * t + out.x * o
+    const z = from.y + (to.y - from.y) * t + out.y * o
+    return new THREE.Vector3(x, base(x, z) + y, z)
+  }
   const posts = Math.max(2, Math.round(span / 1.8) + 1)
   lay(
     bambooGeometry({
@@ -189,18 +198,15 @@ export function caneFence(
       radial: 12,
     }),
     Array.from({ length: posts }, (_, i) => {
-      const x = from + (span * i) / (posts - 1)
-      return [
-        new THREE.Vector3(x, base(x) - 0.1, z),
-        new THREE.Vector3(x, base(x) + height, z),
-      ]
+      const t = i / (posts - 1)
+      return [at(t, 0, -0.1), at(t, 0, height)]
     })
   )
   lay(
     bambooGeometry({ length: span, radius: 0.016, spacing: 0.34, radial: 10 }),
     [0.28, 0.58, 0.86].map((k) => [
-      new THREE.Vector3(from, base(from) + height * k, z + 0.04),
-      new THREE.Vector3(to, base(to) + height * k, z + 0.04),
+      at(0, 0.04, height * k),
+      at(1, 0.04, height * k),
     ])
   )
   const uprights = Math.round(span / 0.3)
@@ -212,11 +218,8 @@ export function caneFence(
       radial: 8,
     }),
     Array.from({ length: uprights }, (_, i) => {
-      const x = from + 0.15 + (span - 0.3) * (i / (uprights - 1))
-      return [
-        new THREE.Vector3(x, base(x) - 0.08, z + 0.065),
-        new THREE.Vector3(x, base(x) + height * 0.96, z + 0.065),
-      ]
+      const t = (0.15 + (span - 0.3) * (i / (uprights - 1))) / span
+      return [at(t, 0.065, -0.08), at(t, 0.065, height * 0.96)]
     })
   )
   return group
