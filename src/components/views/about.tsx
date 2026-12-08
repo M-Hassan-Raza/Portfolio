@@ -45,7 +45,8 @@ export function AboutView({
       <header className="surface-block surface-fade">
         <div className="frame flex flex-col pt-32 pb-14 sm:pt-40 sm:pb-20">
           <div className="flex flex-col gap-6">
-            <h1 className="type-display-xl text-block-deep">Hi, I’m Hassan.</h1>
+            <h1 className="sr-only">{document.title}</h1>
+            <p className="type-display-xl text-block-deep">Hi, I’m Hassan.</p>
             <p className="max-w-2xl type-lede">
               {profile.now.role} at {profile.now.org}, based in{" "}
               {profile.location.split(",")[0]}. {profile.now.scope}
