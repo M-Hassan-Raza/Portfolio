@@ -2,6 +2,7 @@ import { ArrowUpRight, ChevronDown, GitMerge, Star } from "lucide-react"
 import type { Document } from "@/lib/content/types"
 import { curatedWork, openSource } from "#content"
 import { formatDate, formatMonthYear } from "@/lib/format"
+import { cn } from "@/lib/utils"
 import { ContentBody } from "@/components/content/body"
 import { BlockHero } from "@/components/studio/block-hero"
 import { Settle } from "@/components/studio/motion"
@@ -10,6 +11,38 @@ import { StatBlock } from "@/components/studio/stat-block"
 import { PaperCardAnchor } from "@/components/studio/paper-card"
 
 const numberFormat = new Intl.NumberFormat("en-US")
+
+/** Each repo's own mark, as its project publishes it (static/assets/oss). */
+const logos: Record<string, string> = {
+  "fallow-rs/fallow": "fallow.svg",
+  "fallow-rs/fallow-skills": "fallow.svg",
+  "ludo-technologies/pyscn": "pyscn.svg",
+  "arvidn/libtorrent": "libtorrent.svg",
+  "arvidn/libtorrent-webui": "libtorrent.svg",
+  "kovidgoyal/kitty": "kitty.svg",
+  "kovidgoyal/calibre": "calibre.svg",
+  "tw93/Mole": "mole.png",
+  "docling-project/docling": "docling.svg",
+  "qbittorrent/qBittorrent": "qbittorrent.svg",
+  "codingjoe/django-health-check": "health.svg",
+  "evloghq/evlog": "evlog.svg",
+  "django-hijack/django-hijack": "hijack.png",
+}
+
+function Logo({ repo, className }: { repo: string; className?: string }) {
+  const file = logos[repo]
+  return file ? (
+    <img
+      src={`/assets/oss/${file}`}
+      alt=""
+      loading="lazy"
+      decoding="async"
+      className={cn("object-contain", className)}
+    />
+  ) : (
+    <GitMerge aria-hidden="true" className={className} strokeWidth={2.4} />
+  )
+}
 
 export function OpenSourceView({ document }: { document: Document }) {
   const highlights = curatedWork.items.map((highlight) => {
@@ -79,6 +112,11 @@ export function OpenSourceView({ document }: { document: Document }) {
                 href={pr.url}
                 className="flex h-full flex-col overflow-hidden bg-paper-raised text-ink"
               >
+                <span className="gravel-field grid aspect-[16/7] place-items-center overflow-hidden border-b border-line bg-paper-sunk">
+                  <span className="gravel-stone grid size-20 place-items-center rounded-full bg-paper-fixed-raised">
+                    <Logo repo={project.repo} className="size-12" />
+                  </span>
+                </span>
                 <span className="flex items-center justify-between gap-3 border-b border-line px-6 py-4 transition-colors group-hover:bg-block group-hover:text-on-block">
                   <span className="truncate text-lg font-semibold tracking-[-0.02em]">
                     {project.name}
@@ -93,16 +131,13 @@ export function OpenSourceView({ document }: { document: Document }) {
                   </span>
                 </span>
                 <span className="flex flex-1 flex-col gap-3 p-6">
-                  <span className="type-label text-ink-soft tabular">
-                    #{highlight.number}
-                  </span>
                   <span className="type-h3">{highlight.title}</span>
                   <span className="leading-relaxed text-ink-soft">
                     {highlight.note}
                   </span>
                   <span className="mt-auto flex items-center justify-between gap-3 pt-3 text-sm font-bold">
-                    <span className="text-ink-soft">
-                      {project.language ?? "Mixed"}
+                    <span className="text-ink-soft tabular">
+                      {project.language ?? "Mixed"} · #{highlight.number}
                     </span>
                     <span className="inline-flex items-center gap-1">
                       View on GitHub
@@ -133,11 +168,9 @@ export function OpenSourceView({ document }: { document: Document }) {
             <li key={project.repo} className="border-b border-line">
               <details className="group/repo">
                 <summary className="wipe flex cursor-pointer list-none items-center gap-4 px-3 py-4 md:px-5 [&::-webkit-details-marker]:hidden">
-                  <GitMerge
-                    aria-hidden="true"
-                    className="size-5 shrink-0"
-                    strokeWidth={2.4}
-                  />
+                  <span className="grid size-10 shrink-0 place-items-center rounded-full border border-line bg-paper-fixed-raised">
+                    <Logo repo={project.repo} className="size-6" />
+                  </span>
                   <span className="flex min-w-0 flex-1 flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-4">
                     <span className="truncate text-[1.35rem] font-semibold tracking-[-0.02em]">
                       {project.name}
