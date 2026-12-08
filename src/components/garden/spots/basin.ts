@@ -103,7 +103,7 @@ export function create(stage: Stage): Spot {
   const moss = createMoss(stage, {
     width: 26,
     depth: 18,
-    density: 9,
+    density: 6,
     height: mossHeight,
     center: new THREE.Vector2(0, -5),
   })

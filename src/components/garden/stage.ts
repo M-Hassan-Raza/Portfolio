@@ -444,14 +444,27 @@ async function build(
     work()
   }
   // Compile every shader off the main thread where the driver allows, then
-  // show the first frame.
-  void renderer.compileAsync(scene, camera).then(() => {
-    if (!alive()) return
-    ready = true
-    render()
-    canvas.style.opacity = "1"
-    setRunning()
-  })
+  // show the first frame. Water that mirrors the garden draws it again into
+  // a texture, with shaders of its own; those compile here too, or the first
+  // frame would stop to build them.
+  const mirror = owned.getObjectByProperty("isReflector", true) as
+    | (THREE.Object3D & { getRenderTarget: () => THREE.WebGLRenderTarget })
+    | undefined
+  void renderer
+    .compileAsync(scene, camera)
+    .then(async () => {
+      if (!mirror) return
+      renderer.setRenderTarget(mirror.getRenderTarget())
+      await renderer.compileAsync(scene, camera)
+      renderer.setRenderTarget(null)
+    })
+    .then(() => {
+      if (!alive()) return
+      ready = true
+      render()
+      canvas.style.opacity = "1"
+      setRunning()
+    })
 
   canvas.addEventListener("pointermove", onMove)
   canvas.addEventListener("pointerleave", onLeave)
