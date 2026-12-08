@@ -51,13 +51,13 @@ export default function MobileMenuSheet({
           </MenuSheetClose>
         </div>
         <nav aria-label="Mobile">
-          <ul className="flex flex-col border-t-2 border-ink">
+          <ul className="flex flex-col border-t border-line">
             {items.map((item, index) => (
               <li
                 key={item.path}
                 data-block={item.block}
                 style={{ "--i": index } as CSSProperties}
-                className="menu-drop border-b-2 border-ink"
+                className="menu-drop border-b border-line"
               >
                 <Link
                   to={item.path}

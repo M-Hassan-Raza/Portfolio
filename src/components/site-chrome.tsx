@@ -79,7 +79,7 @@ export function SiteHeader() {
                       to={item.path}
                       data-block={item.block}
                       aria-current={active ? "page" : undefined}
-                      className="flex h-10 items-center rounded-full border-2 border-transparent px-3.5 text-[0.9375rem] font-semibold text-ink transition-colors hover:border-ink aria-[current=page]:border-ink aria-[current=page]:bg-block aria-[current=page]:text-on-block"
+                      className="flex h-10 items-center rounded-full px-3.5 text-[0.9375rem] font-medium text-ink-soft transition-colors duration-200 hover:bg-paper-sunk hover:text-ink aria-[current=page]:bg-block aria-[current=page]:text-on-block"
                     >
                       {item.label}
                     </Link>

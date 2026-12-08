@@ -66,7 +66,7 @@ export function ReadingSettingsDialog({
           ))}
         </div>
       </section>
-      <ul className="flex flex-col border-t-2 border-ink">
+      <ul className="flex flex-col border-t border-line">
         {toggles.map((key) => (
           <li key={key} className="border-b-[1.5px] border-line">
             <PreferenceSwitch

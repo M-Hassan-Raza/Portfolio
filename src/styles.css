@@ -206,6 +206,15 @@
     background: var(--block);
     color: var(--on-block);
   }
+  /* A hero wash: the tone settles into the paper instead of ending on an edge. */
+  .surface-fade {
+    background: linear-gradient(
+      to bottom,
+      var(--block) 0,
+      var(--block) 45%,
+      var(--paper) 100%
+    );
+  }
   .surface-ink {
     --focus: var(--paper);
     background: var(--ink);
@@ -693,16 +702,6 @@
   inset-block: 0;
   inset-inline-end: 0;
 }
-.stat-shape {
-  transition:
-    opacity 200ms ease-out,
-    transform 520ms var(--ease-pop);
-  transition-delay: calc(100ms + var(--stat-i, 0) * 30ms);
-}
-:root[data-enter] .stat-block:not([data-entered]) .stat-shape {
-  opacity: 0;
-  transform: scale(0.4);
-}
 
 /* Mobile menu rows drop in one after another each time the menu opens. */
 .menu-drop {
@@ -786,12 +785,10 @@
 
 /* Reduced motion: entrances only fade, and the numeral doesn't count. */
 @media (prefers-reduced-motion: reduce) {
-  :root[data-enter] .settle:not([data-entered]),
-  :root[data-enter] .stat-block:not([data-entered]) .stat-shape {
+  :root[data-enter] .settle:not([data-entered]) {
     transform: none;
   }
-  .settle,
-  .stat-shape {
+  .settle {
     transition: opacity 120ms ease-out;
   }
   .menu-drop {
@@ -804,10 +801,7 @@
     content: none;
   }
 }
-:root[data-enter][data-motion="reduce"] .settle:not([data-entered]),
-:root[data-enter][data-motion="reduce"]
-  .stat-block:not([data-entered])
-  .stat-shape {
+:root[data-enter][data-motion="reduce"] .settle:not([data-entered]) {
   transform: none;
 }
 :root[data-enter][data-motion="reduce"] .stat-count > .stat-value {
@@ -817,7 +811,7 @@
   content: none;
 }
 @media print {
-  :root[data-enter] :is(.settle, .stat-shape) {
+  :root[data-enter] .settle {
     opacity: 1 !important;
     transform: none !important;
   }
@@ -1115,7 +1109,7 @@
   --tw-prose-bold: var(--ink);
   --tw-prose-counters: var(--ink-soft);
   --tw-prose-bullets: var(--ink);
-  --tw-prose-hr: var(--ink);
+  --tw-prose-hr: var(--line-strong);
   --tw-prose-quotes: var(--ink);
   --tw-prose-quote-borders: transparent;
   --tw-prose-captions: var(--ink-soft);
@@ -1211,8 +1205,8 @@
 }
 .prose-site :where(hr) {
   border: 0;
-  height: 2px;
-  background: var(--ink);
+  height: 1px;
+  background: var(--line-strong);
 }
 .prose-site :where(table) {
   font-family: var(--font-sans-family);

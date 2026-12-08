@@ -3,9 +3,9 @@ import type { Surface } from "@/lib/studio"
 import { cn } from "@/lib/utils"
 
 /**
- * A page opens on one full-bleed colour block with straight edges. The title
- * is set huge in the chunky face, tone-on-tone; the lede and actions sit in
- * the block's own type colour. The top padding clears the floating nav.
+ * A page opens on a pale wash of its section's tone that fades into the
+ * paper, the way the garden does on the home page. The title is set large
+ * and light in the tone's deep shade. The top padding clears the floating nav.
  */
 export function BlockHero({
   block,
@@ -14,7 +14,6 @@ export function BlockHero({
   lede,
   children,
   aside,
-  size = "xl",
   heading: Heading = "h1",
   className,
 }: {
@@ -24,12 +23,14 @@ export function BlockHero({
   lede?: ReactNode
   children?: ReactNode
   aside?: ReactNode
-  size?: "xl" | "l"
   heading?: ElementType
   className?: string
 }) {
   return (
-    <header data-block={block} className={cn("surface-block", className)}>
+    <header
+      data-block={block}
+      className={cn("surface-block surface-fade", className)}
+    >
       <div
         className={cn(
           "frame grid gap-10 pt-32 pb-12 sm:pt-40 sm:pb-16",
@@ -38,16 +39,7 @@ export function BlockHero({
       >
         <div className="flex min-w-0 flex-col gap-6">
           {kicker && <div className="type-label">{kicker}</div>}
-          <Heading
-            className={cn(
-              "text-block-deep",
-              size === "xl"
-                ? "text-[clamp(4rem,13vw,12.5rem)] leading-[0.95] font-light tracking-[-0.02em]"
-                : "type-display-xl"
-            )}
-          >
-            {title}
-          </Heading>
+          <Heading className="type-display-xl text-block-deep">{title}</Heading>
           {lede && (
             <div className="max-w-[40rem] type-lede text-on-block">{lede}</div>
           )}

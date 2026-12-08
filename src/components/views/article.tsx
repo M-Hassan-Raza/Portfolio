@@ -155,7 +155,7 @@ export function PieceHeader({
   children?: ReactNode
 }) {
   return (
-    <header data-block={block} className="surface-block">
+    <header data-block={block} className="surface-block surface-fade">
       <div
         className={cn(
           "frame grid gap-10 pt-28 sm:pt-36",
@@ -220,7 +220,7 @@ export function ArticleView({ document }: { document: Article }) {
           document={document}
           after={
             <div className="flex flex-col gap-12">
-              <div className="flex flex-col gap-5 border-t-2 border-ink pt-6">
+              <div className="flex flex-col gap-5 border-t border-line pt-6">
                 <p className="type-h3">End. Thanks for reading.</p>
                 <TagRow tags={document.tags} />
                 <div className="flex flex-wrap gap-3 pt-2">

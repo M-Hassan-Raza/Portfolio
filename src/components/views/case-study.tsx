@@ -9,7 +9,6 @@ import { cn } from "@/lib/utils"
 import { Comments } from "@/components/content/comments"
 import { Corners } from "@/components/studio/corners"
 import { CoverFrame } from "@/components/studio/cover-card"
-import { FitText } from "@/components/studio/fit-text"
 import { Settle } from "@/components/studio/motion"
 import { PaperCard } from "@/components/studio/paper-card"
 import { NextBlock, ReadingLayout, TagRow } from "./article"
@@ -28,11 +27,10 @@ export function CaseStudyView({ document }: { document: Project }) {
   const facts = document.facts
   const slug = document.path.split("/")[2] ?? "x"
   const cover = document.cover && !document.cover.hidden ? document.cover : null
-  const short = document.title.length <= 12
   const year = document.publishedAt ? yearOf(document.publishedAt) : ""
   return (
     <article className="flex flex-col">
-      <header data-block={block} className="surface-block">
+      <header data-block={block} className="surface-block surface-fade">
         <div
           className={cn(
             "frame flex flex-col gap-10 pt-28 sm:pt-32",
@@ -52,14 +50,8 @@ export function CaseStudyView({ document }: { document: Project }) {
             ]}
             bottom={[facts?.timeline ?? year, facts?.status ?? "Shipped"]}
           >
-            <h1 className="text-block-deep">
-              {short ? (
-                <FitText text={document.title} rise />
-              ) : (
-                <span className="block type-display-xl text-[clamp(3.5rem,9vw,9rem)]">
-                  {document.title}
-                </span>
-              )}
+            <h1 className="type-display-xl text-block-deep">
+              {document.title}
             </h1>
           </Corners>
           <div className="grid gap-8 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:items-end">
@@ -146,7 +138,7 @@ export function CaseStudyView({ document }: { document: Project }) {
           document={document}
           after={
             <div className="flex flex-col gap-10">
-              <div className="flex flex-col gap-5 border-t-2 border-ink pt-6">
+              <div className="flex flex-col gap-5 border-t border-line pt-6">
                 <p className="type-h3">End of case study.</p>
                 <TagRow tags={document.tags} />
               </div>
@@ -166,7 +158,7 @@ export function CaseStudyView({ document }: { document: Project }) {
 function Fact({ label, children }: { label: string; children: ReactNode }) {
   if (!children) return null
   return (
-    <div className="flex flex-col gap-1.5 border-t-2 border-ink pt-3">
+    <div className="flex flex-col gap-1.5 border-t border-line pt-3">
       <dt className="type-label text-ink-soft">{label}</dt>
       <dd className="font-semibold">{children}</dd>
     </div>

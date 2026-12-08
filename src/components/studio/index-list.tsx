@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router"
 import { ArrowUpRight } from "lucide-react"
-import { memo, useCallback, useEffect, useRef, useState } from "react"
+import { memo, useCallback, useRef, useState } from "react"
 import type { ReactNode } from "react"
 import type { BlockName } from "@/lib/studio"
 import { useFinePointer, usePrefersReducedMotion } from "@/lib/ascii/media"
@@ -23,8 +23,8 @@ export type IndexRow = {
 }
 
 /**
- * Titles stacked tight between ink rules. Hovering (or focusing) a row floods
- * it with that piece's own colour and floats its cover, as a small paper card,
+ * Titles between hairlines. Hovering (or focusing) a row washes it in that
+ * piece's own tone and floats its cover, as a small paper card,
  * near the cursor. Touch devices just tap through.
  *
  * Hover only re-renders the floating cover, never the rows, and the cover is
@@ -49,8 +49,6 @@ export function IndexList({
   const frame = useRef(0)
 
   const showThumbs = finePointer && rows.some((row) => row.cover)
-
-  useEffect(() => () => cancelAnimationFrame(frame.current), [])
 
   function place() {
     frame.current = 0
@@ -94,7 +92,10 @@ export function IndexList({
 
   return (
     <ul
-      ref={listRef}
+      ref={(node) => {
+        listRef.current = node
+        return () => cancelAnimationFrame(frame.current)
+      }}
       onPointerEnter={() => {
         if (!showThumbs) return
         for (const row of rows) if (row.cover) preloadArt(coverAsset(row.cover))
@@ -104,7 +105,7 @@ export function IndexList({
         setActive(null)
         current.current = null
       }}
-      className={cn("relative border-t-2 border-ink", className)}
+      className={cn("relative border-t border-line", className)}
     >
       {rows.map((row) => (
         <Row key={row.key} row={row} size={size} onEnter={onEnter} />
@@ -146,7 +147,7 @@ const Row = memo(function IndexListRow({
   return (
     <li
       data-block={row.block}
-      className="border-b-2 border-ink"
+      className="border-b border-line"
       onPointerEnter={() => onEnter(row)}
     >
       <RowLink row={row}>
@@ -154,8 +155,8 @@ const Row = memo(function IndexListRow({
           className={cn(
             "flex min-w-0 items-start gap-2",
             size === "large"
-              ? "text-[clamp(1.9rem,3.4vw+0.6rem,3.5rem)] leading-[0.98] font-light tracking-[-0.02em]"
-              : "text-[clamp(1.35rem,1.4vw+0.8rem,1.9rem)] leading-[1.1] font-bold tracking-[-0.02em]"
+              ? "text-[clamp(1.4rem,1vw+1rem,1.95rem)] leading-[1.12] tracking-[-0.015em]"
+              : "text-[clamp(1.2rem,0.6vw+1rem,1.5rem)] leading-[1.15] font-medium tracking-[-0.01em]"
           )}
         >
           <span className="min-w-0 text-balance">{row.title}</span>

@@ -51,37 +51,37 @@
   --ink-fixed-soft: oklch(0.36 0.012 58);
 
   /* ── Six tones: block / deep (type on block) / tint / on / text ────── */
-  --persimmon: oklch(0.74 0.085 50);
+  --persimmon: oklch(0.885 0.04 55);
   --persimmon-deep: oklch(0.38 0.07 45);
   --persimmon-tint: oklch(0.945 0.022 55);
   --on-persimmon: var(--ink-fixed);
   --persimmon-text: oklch(0.52 0.1 45);
 
-  --indigo: oklch(0.5 0.065 255);
+  --indigo: oklch(0.875 0.028 250);
   --indigo-deep: oklch(0.27 0.05 258);
   --indigo-tint: oklch(0.935 0.018 250);
-  --on-indigo: var(--paper-fixed);
+  --on-indigo: var(--ink-fixed);
   --indigo-text: oklch(0.45 0.075 255);
 
-  --moss: oklch(0.72 0.06 135);
+  --moss: oklch(0.89 0.032 135);
   --moss-deep: oklch(0.33 0.045 138);
   --moss-tint: oklch(0.945 0.022 135);
   --on-moss: var(--ink-fixed);
   --moss-text: oklch(0.47 0.07 140);
 
-  --straw: oklch(0.88 0.05 88);
+  --straw: oklch(0.92 0.036 88);
   --straw-deep: oklch(0.4 0.045 82);
   --straw-tint: oklch(0.965 0.022 90);
   --on-straw: var(--ink-fixed);
   --straw-text: oklch(0.5 0.06 80);
 
-  --wisteria: oklch(0.7 0.055 300);
+  --wisteria: oklch(0.88 0.028 300);
   --wisteria-deep: oklch(0.32 0.05 300);
   --wisteria-tint: oklch(0.945 0.018 300);
   --on-wisteria: var(--ink-fixed);
   --wisteria-text: oklch(0.5 0.075 300);
 
-  --sakura: oklch(0.86 0.045 350);
+  --sakura: oklch(0.9 0.03 350);
   --sakura-deep: oklch(0.42 0.07 352);
   --sakura-tint: oklch(0.955 0.018 350);
   --on-sakura: var(--ink-fixed);
@@ -225,7 +225,8 @@
 }
 
 /*
- * Night: the paper goes near-black, the ink goes cream, blocks stay loud.
+ * Night: the paper goes near-black, the ink goes cream, and the six tones
+ * sink to dusk shades with pale type.
  * The home hero also takes night ink when the garden behind it is dark.
  */
 .dark,
@@ -241,24 +242,36 @@
   --line: oklch(0.32 0.01 55);
   --line-strong: oklch(0.42 0.012 60);
 
-  --persimmon: oklch(0.62 0.075 50);
-  --persimmon-tint: oklch(0.26 0.03 50);
-  --persimmon-text: oklch(0.76 0.08 50);
-  --indigo: oklch(0.46 0.06 255);
-  --indigo-tint: oklch(0.25 0.03 255);
-  --indigo-text: oklch(0.76 0.06 255);
-  --moss: oklch(0.6 0.055 135);
-  --moss-tint: oklch(0.26 0.025 135);
-  --moss-text: oklch(0.76 0.06 135);
-  --straw: oklch(0.76 0.05 88);
-  --straw-tint: oklch(0.28 0.025 88);
-  --straw-text: oklch(0.84 0.06 88);
-  --wisteria: oklch(0.58 0.05 300);
-  --wisteria-tint: oklch(0.25 0.025 300);
-  --wisteria-text: oklch(0.77 0.06 300);
-  --sakura: oklch(0.74 0.045 350);
-  --sakura-tint: oklch(0.27 0.025 350);
-  --sakura-text: oklch(0.82 0.06 352);
+  --persimmon: oklch(0.29 0.032 52);
+  --persimmon-deep: oklch(0.86 0.045 52);
+  --persimmon-tint: oklch(0.225 0.018 52);
+  --on-persimmon: var(--ink);
+  --persimmon-text: oklch(0.78 0.06 52);
+  --indigo: oklch(0.29 0.032 255);
+  --indigo-deep: oklch(0.86 0.045 255);
+  --indigo-tint: oklch(0.225 0.018 255);
+  --on-indigo: var(--ink);
+  --indigo-text: oklch(0.78 0.06 255);
+  --moss: oklch(0.29 0.032 135);
+  --moss-deep: oklch(0.86 0.045 135);
+  --moss-tint: oklch(0.225 0.018 135);
+  --on-moss: var(--ink);
+  --moss-text: oklch(0.78 0.06 135);
+  --straw: oklch(0.29 0.032 88);
+  --straw-deep: oklch(0.86 0.045 88);
+  --straw-tint: oklch(0.225 0.018 88);
+  --on-straw: var(--ink);
+  --straw-text: oklch(0.78 0.06 88);
+  --wisteria: oklch(0.29 0.032 300);
+  --wisteria-deep: oklch(0.86 0.045 300);
+  --wisteria-tint: oklch(0.225 0.018 300);
+  --on-wisteria: var(--ink);
+  --wisteria-text: oklch(0.78 0.06 300);
+  --sakura: oklch(0.29 0.032 350);
+  --sakura-deep: oklch(0.86 0.045 350);
+  --sakura-tint: oklch(0.225 0.018 350);
+  --on-sakura: var(--ink);
+  --sakura-text: oklch(0.78 0.06 350);
 
   --overlay: oklch(0.08 0.004 55 / 0.72);
   --shade: oklch(0.02 0 0 / 0.6);
@@ -343,10 +356,9 @@
 }
 
 /*
- * Anything printed on a block (cards, buttons, spines) is cream paper and
- * near-black ink in both themes, like paper laid on a painted wall.
+ * Print keeps cream paper and near-black ink whatever the theme, and so
+ * does the home hero while the garden behind it is in daylight.
  */
-.surface-block,
 .print-scope,
 [data-sky-scope][data-sky="day"] {
   --paper: var(--paper-fixed);
@@ -374,7 +386,7 @@
   --ink-faint: var(--ink);
   --line: var(--line-strong);
 }
-:root[data-contrast="more"] :is(.surface-block, .print-scope) {
+:root[data-contrast="more"] .print-scope {
   --ink-soft: var(--ink-fixed);
   --ink-faint: var(--ink-fixed);
 }
@@ -384,7 +396,7 @@
     --ink-faint: var(--ink);
     --line: var(--line-strong);
   }
-  :root:not([data-contrast]) :is(.surface-block, .print-scope) {
+  :root:not([data-contrast]) .print-scope {
     --ink-soft: var(--ink-fixed);
     --ink-faint: var(--ink-fixed);
   }

@@ -36,13 +36,11 @@ export function AboutView({
 }) {
   return (
     <div data-block="wisteria" className="flex flex-col gap-20 pb-24 sm:gap-28">
-      <header className="surface-block">
+      <header className="surface-block surface-fade">
         <div className="frame flex flex-col pt-32 pb-14 sm:pt-40 sm:pb-20">
           <div className="flex flex-col gap-6">
             <h1 className="type-label">{document.title}</h1>
-            <p className="text-[clamp(4rem,11vw,10.5rem)] leading-[0.95] font-light tracking-[-0.02em] text-block-deep">
-              Hi, I’m Hassan.
-            </p>
+            <p className="type-display-xl text-block-deep">Hi, I’m Hassan.</p>
             <p className="max-w-2xl type-lede">
               {profile.now.role} at {profile.now.org}, based in{" "}
               {profile.location.split(",")[0]}. {profile.now.scope}
@@ -118,11 +116,11 @@ export function AboutView({
               with the whole team.
             </p>
           </div>
-          <ul className="flex flex-col border-t-2 border-current">
+          <ul className="flex flex-col border-t border-line">
             {profile.recognition.map((item) => (
               <li
                 key={item}
-                className="border-b-2 border-current py-4 type-h3 text-[clamp(1.35rem,1.2vw+1rem,1.9rem)]"
+                className="border-b border-line py-4 type-h3 text-[clamp(1.35rem,1.2vw+1rem,1.9rem)]"
               >
                 {item}
               </li>

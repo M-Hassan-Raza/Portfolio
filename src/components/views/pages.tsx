@@ -40,7 +40,6 @@ export function GenericPage({
       <BlockHero
         block={block}
         title={document.title}
-        size={document.title.length > 9 ? "l" : "xl"}
         lede={document.description}
       />
       {document.hasBody ? (
@@ -117,7 +116,6 @@ export function ContactView({ document }: { document: Document }) {
       <BlockHero
         block="sakura"
         title={document.title}
-        size="xl"
         lede={document.description}
       />
       <section aria-labelledby="reach" className="frame flex flex-col gap-10">
@@ -224,11 +222,11 @@ export function ResumeView({ document }: { document: Document }) {
             </div>
           )}
           <ResumeSection title="Experience">
-            <ol className="flex flex-col border-t-2 border-ink">
+            <ol className="flex flex-col border-t border-line">
               {profile.experience.map((entry) => (
                 <li
                   key={`${entry.title}-${entry.start}`}
-                  className="grid gap-2 border-b-2 border-ink py-5 sm:grid-cols-[9rem_1fr] sm:gap-6"
+                  className="grid gap-2 border-b border-line py-5 sm:grid-cols-[9rem_1fr] sm:gap-6"
                 >
                   <p className="type-label text-ink-soft tabular">
                     {entry.start} to {entry.end}

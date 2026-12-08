@@ -53,7 +53,7 @@ export function SearchView({
           Nothing matches that. Try a project name.
         </EmptyBlock>
       ) : (
-        <ul className="flex flex-col border-t-2 border-ink">
+        <ul className="flex flex-col border-t border-line">
           {results.map(({ item }) => (
             <li
               key={item.path}
@@ -62,7 +62,7 @@ export function SearchView({
                   ? blockForSection(item.path)
                   : blockFor(item.path)
               }
-              className="border-b-2 border-ink"
+              className="border-b border-line"
             >
               <Link
                 to={item.path}

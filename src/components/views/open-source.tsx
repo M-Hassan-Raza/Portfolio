@@ -33,7 +33,6 @@ export function OpenSourceView({ document }: { document: Document }) {
       <BlockHero
         block="moss"
         title={document.title}
-        size="l"
         lede={document.description}
         aside={
           <StatBlock
@@ -76,7 +75,7 @@ export function OpenSourceView({ document }: { document: Document }) {
                 href={pr.url}
                 className="flex h-full flex-col overflow-hidden bg-paper-raised text-ink"
               >
-                <span className="flex items-center justify-between gap-3 border-b-2 border-ink px-6 py-4 transition-colors group-hover:bg-block group-hover:text-on-block">
+                <span className="flex items-center justify-between gap-3 border-b border-line px-6 py-4 transition-colors group-hover:bg-block group-hover:text-on-block">
                   <span className="truncate text-lg font-semibold tracking-[-0.02em]">
                     {project.name}
                   </span>
@@ -125,9 +124,9 @@ export function OpenSourceView({ document }: { document: Document }) {
           title="Everything, by project"
           aside="Open a repo for the full list of merged work."
         />
-        <ul className="flex flex-col border-t-2 border-ink">
+        <ul className="flex flex-col border-t border-line">
           {withPrs.map((project) => (
-            <li key={project.repo} className="border-b-2 border-ink">
+            <li key={project.repo} className="border-b border-line">
               <details className="group/repo">
                 <summary className="wipe flex cursor-pointer list-none items-center gap-4 px-3 py-4 md:px-5 [&::-webkit-details-marker]:hidden">
                   <GitMerge

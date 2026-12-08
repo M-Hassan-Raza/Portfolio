@@ -59,7 +59,6 @@ export function TopicView({ topic }: { topic: Topic }) {
     <div data-block="indigo" className="flex flex-col gap-16 pb-24">
       <BlockHero
         block="indigo"
-        size="l"
         kicker={`${topic.kind === "tags" ? "Tag" : "Category"} · ${topic.entries.length} ${topic.entries.length === 1 ? "entry" : "entries"}`}
         title={topic.label}
       >

@@ -18,7 +18,6 @@ export function ShelfPage({ document }: { document: Document }) {
         block="straw"
         kicker={shelf ? `${shelf.books.length} books` : "Books"}
         title={document.title}
-        size="l"
         lede={document.description}
       />
       {shelf && (
