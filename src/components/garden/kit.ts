@@ -260,6 +260,14 @@ export function readMaterials() {
     moss: read("--garden-moss"),
     snow: read("--garden-snow"),
     glow: read("--garden-lantern-glow"),
+    silt: read("--garden-silt"),
+    koi: {
+      white: read("--garden-koi-white"),
+      red: read("--garden-koi-red"),
+      gold: read("--garden-koi-gold"),
+      ink: read("--garden-koi-ink"),
+    },
+    gravel: read("--garden-gravel"),
     canopy: {
       winter: trio("pine"),
       spring: trio("sakura"),

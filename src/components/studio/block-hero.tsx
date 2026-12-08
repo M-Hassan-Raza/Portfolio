@@ -1,11 +1,15 @@
 import type { ElementType, ReactNode } from "react"
 import type { Surface } from "@/lib/studio"
 import { cn } from "@/lib/utils"
+import { Garden } from "@/components/garden/garden"
+import type { SceneChoice } from "@/components/garden/spots"
 
 /**
  * A page opens on a pale wash of its section's tone that fades into the
  * paper, the way the garden does on the home page. The title is set large
  * and light in the tone's deep shade. The top padding clears the floating nav.
+ * A section with a garden scene shows it beneath the words, fading in from
+ * the wash and out into the page.
  */
 export function BlockHero({
   block,
@@ -15,6 +19,7 @@ export function BlockHero({
   children,
   aside,
   heading: Heading = "h1",
+  scene,
   className,
 }: {
   block: Surface
@@ -24,6 +29,7 @@ export function BlockHero({
   children?: ReactNode
   aside?: ReactNode
   heading?: ElementType
+  scene?: SceneChoice
   className?: string
 }) {
   return (
@@ -33,7 +39,8 @@ export function BlockHero({
     >
       <div
         className={cn(
-          "frame grid gap-10 pt-32 pb-12 sm:pt-40 sm:pb-16",
+          "frame grid gap-10 pt-32 sm:pt-40",
+          scene ? "pb-2" : "pb-12 sm:pb-16",
           aside && "lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-end"
         )}
       >
@@ -51,6 +58,12 @@ export function BlockHero({
         </div>
         {aside}
       </div>
+      {scene && (
+        <Garden
+          scene={scene}
+          className="garden-band h-[clamp(17rem,40vw,34rem)]"
+        />
+      )}
     </header>
   )
 }

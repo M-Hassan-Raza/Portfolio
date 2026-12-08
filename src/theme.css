@@ -222,6 +222,12 @@
   --garden-maple-1: oklch(0.58 0.2 32);
   --garden-maple-2: oklch(0.66 0.18 50);
   --garden-maple-3: oklch(0.48 0.17 25);
+  --garden-silt: oklch(0.31 0.04 150);
+  --garden-koi-white: oklch(0.95 0.014 85);
+  --garden-koi-red: oklch(0.6 0.19 34);
+  --garden-koi-gold: oklch(0.8 0.13 82);
+  --garden-koi-ink: oklch(0.22 0.012 250);
+  --garden-gravel: oklch(0.87 0.012 85);
 }
 
 /*

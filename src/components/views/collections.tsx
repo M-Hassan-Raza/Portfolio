@@ -83,6 +83,7 @@ function WorkIndex({ document }: { document: Collection }) {
         kicker={`${projects.length} projects, newest first`}
         title={document.title}
         lede={document.description}
+        scene={{ name: "gravel" }}
       />
       <Intro document={document} />
       <section

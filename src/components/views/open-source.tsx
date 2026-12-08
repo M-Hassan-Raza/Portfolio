@@ -34,6 +34,10 @@ export function OpenSourceView({ document }: { document: Document }) {
         block="moss"
         title={document.title}
         lede={document.description}
+        scene={{
+          name: "koi",
+          fish: openSource.projects.map((project) => project.merged),
+        }}
         aside={
           <StatBlock
             value={openSource.merged}

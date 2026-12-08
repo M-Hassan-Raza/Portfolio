@@ -1400,6 +1400,16 @@
 .garden-mask {
   mask-image: linear-gradient(to bottom, black 0, black 72%, transparent 100%);
 }
+/* Beneath a page's title, a scene fades in from the wash and out into the page. */
+.garden-band {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    black 30%,
+    black 72%,
+    transparent 100%
+  );
+}
 /* The hero's words change ink with the sky behind them. */
 [data-sky-scope],
 [data-sky-scope] :is(h1, p) {

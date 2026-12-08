@@ -7,7 +7,11 @@ import type { SpotFactory, Stage } from "./stage"
 
 export type SceneChoice =
   /** The home page: the pine on its island. */
-  { name: "island" }
+  | { name: "island" }
+  /** Open source: koi in a pond, one per project, sized by merged pull requests. */
+  | { name: "koi"; fish: number[] }
+  /** Work: a raked gravel garden. */
+  | { name: "gravel" }
 
 type Loader<TChoice extends SceneChoice> = () => Promise<{
   create: (stage: Stage, choice: TChoice) => ReturnType<SpotFactory>
@@ -17,11 +21,13 @@ const loaders: {
   [N in SceneChoice["name"]]: Loader<Extract<SceneChoice, { name: N }>>
 } = {
   island: () => import("./spots/island"),
+  koi: () => import("./spots/koi"),
+  gravel: () => import("./spots/gravel"),
 }
 
 /** Loads the scene's code and returns a factory the stage can call. */
 export async function loadScene(choice: SceneChoice): Promise<SpotFactory> {
-  const load = loaders[choice.name]
+  const load = loaders[choice.name] as Loader<typeof choice>
   const { create } = await load()
   return (stage) => create(stage, choice)
 }

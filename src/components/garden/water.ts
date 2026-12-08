@@ -37,6 +37,7 @@ uniform float uFogFar;
 uniform float uTime;
 uniform vec2 uWind;
 uniform vec4 uRipples[${RIPPLES}];
+uniform float uClarity;
 varying vec4 vUv;
 varying vec3 vWorld;
 varying float vDepth;
@@ -70,21 +71,31 @@ void main() {
   );
   vec3 n = normalize(vec3(-g.x, 1.0, -g.y));
   vec3 view = normalize(cameraPosition - vWorld);
-  float fresnel = 0.3 + 0.7 * pow(1.0 - max(dot(n, view), 0.0), 4.0);
+  float facing = pow(1.0 - max(dot(n, view), 0.0), 4.0);
+  float fresnel = 0.3 + 0.7 * facing;
   #ifdef REFLECT
     vec4 uv = vUv;
     uv.xy += n.xz * uv.w * 0.05;
     vec3 reflection = texture2DProj(tDiffuse, uv).rgb;
+    // Looking down into clear water, the sun's glare would swamp what's
+    // beneath; the glint below keeps the sparkle.
+    if (uClarity > 0.0) reflection = min(reflection, uSkyReflect * 1.15);
   #else
     vec3 reflection = uSkyReflect;
   #endif
   vec3 c = mix(color, reflection, fresnel);
   // A glint of the sun or moon, broken up by the ripples.
   vec3 h = normalize(uLightDir + view);
-  float glint = pow(max(dot(n, h), 0.0), 900.0) * 6.0 + pow(max(dot(n, h), 0.0), 90.0) * 0.12;
+  // Clear water is seen from above, close to where the sun's image falls:
+  // there it's a true pinpoint, and the broad sheen would hide the bed.
+  float glint = pow(max(dot(n, h), 0.0), mix(900.0, 40000.0, uClarity)) * 6.0
+    + pow(max(dot(n, h), 0.0), 90.0) * 0.12 * (1.0 - uClarity);
   c += uLightColor * glint;
   float fog = smoothstep(uFogNear, uFogFar, vDepth);
-  gl_FragColor = vec4(mix(c, uFogColor, fog), 1.0);
+  // Clear water shows what's beneath where you look down into it, and
+  // turns to mirror at a glance; glints and distance stay opaque.
+  float alpha = max(1.0 - uClarity * (1.0 - facing), max(min(glint, 1.0), fog));
+  gl_FragColor = vec4(mix(c, uFogColor, fog), alpha);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }
@@ -98,6 +109,8 @@ export function createPond(options: {
   wind: { value: THREE.Vector2 }
   /** Ripples start only where this is below zero. */
   ground: Ground
+  /** How much of what's beneath shows when looking straight down: 0 is a mirror. */
+  clarity?: number
 }) {
   const ripples = Array.from(
     { length: RIPPLES },
@@ -119,6 +132,7 @@ export function createPond(options: {
       uTime: options.time,
       uWind: options.wind,
       uRipples: { value: ripples },
+      uClarity: { value: options.clarity ?? 0 },
     },
     vertexShader: vertex,
     fragmentShader: fragment,
@@ -144,6 +158,8 @@ export function createPond(options: {
   uniforms.uTime = options.time
   uniforms.uWind = options.wind
   uniforms.uRipples = { value: ripples }
+  if (options.clarity)
+    (mesh.material as THREE.ShaderMaterial).transparent = true
 
   return {
     mesh,
