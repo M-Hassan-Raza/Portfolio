@@ -10,10 +10,11 @@
  * clock runs forward to it instead of cutting: going dark plays a dusk.
  */
 import * as THREE from "three"
+import { random } from "@/lib/random"
 import type { Season } from "@/lib/garden"
 import { garden, sunAt } from "@/lib/garden"
 import type { Materials } from "./kit"
-import { V, random, readMaterials } from "./kit"
+import { V, readMaterials } from "./kit"
 import type { Daylight } from "./sky"
 import { createSky, readDaylight } from "./sky"
 import type { WindUniforms } from "./tree"

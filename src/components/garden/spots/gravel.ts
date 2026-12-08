@@ -9,9 +9,10 @@
  * half a minute, the way a garden gets raked again every morning.
  */
 import * as THREE from "three"
+import { random } from "@/lib/random"
 import type { Season } from "@/lib/garden"
 import type { Ground } from "../kit"
-import { V, blob, fbm2, flatShape, random, smooth } from "../kit"
+import { V, blob, fbm2, flatShape, smooth } from "../kit"
 import type { Spot, Stage } from "../stage"
 import { leafShapes } from "../tree"
 import { Leaves, Snow } from "../weather"

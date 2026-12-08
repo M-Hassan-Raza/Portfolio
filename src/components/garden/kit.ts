@@ -5,6 +5,7 @@
  */
 import * as THREE from "three"
 import type { Season } from "@/lib/garden"
+import { random } from "@/lib/random"
 import { mergeVertices } from "three/addons/utils/BufferGeometryUtils.js"
 
 export const V = THREE.Vector3
@@ -14,15 +15,6 @@ export const FOG_NEAR = 14
 export const FOG_FAR = 95
 export const lerp = THREE.MathUtils.lerp
 export const smooth = THREE.MathUtils.smoothstep
-
-export function random(seed: number) {
-  return () => {
-    seed = (seed + 0x6d2b79f5) | 0
-    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed)
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
-  }
-}
 
 /** Smooth 2D value noise in [0, 1], for textures and terrain built on the CPU. */
 export function noise2(x: number, y: number) {

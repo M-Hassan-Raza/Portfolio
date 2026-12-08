@@ -9,6 +9,7 @@
  * the lantern to put it out, the water to touch it.
  */
 import * as THREE from "three"
+import { random } from "@/lib/random"
 import type { Season } from "@/lib/garden"
 import type { Spot, Stage } from "../stage"
 import {
@@ -20,7 +21,6 @@ import {
   groundHeight,
   island as ground,
   paintTexture,
-  random,
 } from "../kit"
 import {
   buildTree,

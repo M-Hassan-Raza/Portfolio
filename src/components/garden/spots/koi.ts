@@ -11,9 +11,10 @@
  * koi crowd the bank when someone stands there.
  */
 import * as THREE from "three"
+import { random } from "@/lib/random"
 import type { Season } from "@/lib/garden"
 import type { Ground } from "../kit"
-import { UP, V, blob, fbm2, flatShape, lerp, random, smooth } from "../kit"
+import { UP, V, blob, fbm2, flatShape, lerp, smooth } from "../kit"
 import type { Spot, Stage } from "../stage"
 import { leafShapes } from "../tree"
 import { createPond } from "../water"

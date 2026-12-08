@@ -1,7 +1,8 @@
 /* Things that fall: snow, leaves and petals, moved by one shared wind. */
 import * as THREE from "three"
+import { random } from "@/lib/random"
 import type { Ground } from "./kit"
-import { FOG_FAR, FOG_NEAR, UP, V, lerp, random } from "./kit"
+import { FOG_FAR, FOG_NEAR, UP, V, lerp } from "./kit"
 import type { Daylight } from "./sky"
 import { leafShapes } from "./tree"
 
