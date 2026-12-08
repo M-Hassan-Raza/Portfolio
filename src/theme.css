@@ -295,6 +295,22 @@
   --ascii-blend: screen;
 }
 
+/* Garden prints (covers): a woodblock palette made from the block they sit
+   in. By day the sun is vermilion and the hills darken toward the viewer; at
+   night the moon is pale and everything near is a silhouette. */
+.garden-print {
+  --print-sun: oklch(0.64 0.17 33);
+  --print-near: var(--block-deep);
+  --print-foam: var(--block-tint);
+  --print-ink: var(--ink-fixed);
+  --print-snow: var(--paper-fixed-raised);
+}
+.dark .garden-print {
+  --print-sun: oklch(0.9 0.035 90);
+  --print-near: var(--ink-fixed);
+  --print-foam: var(--block);
+}
+
 /*
  * One mechanism for per-section and per-piece colour: set data-block on any
  * element and everything inside can say bg-block, text-block-deep, ...

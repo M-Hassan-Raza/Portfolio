@@ -16,7 +16,6 @@ export type SearchEntry = {
   text: string
   kind: SearchKind
   date?: string
-  cover?: string
 }
 
 const kindOf = {
@@ -37,7 +36,6 @@ export const searchEntries: SearchEntry[] = documents.flatMap((document) =>
           text: texts[document.path] ?? "",
           kind: kindOf[document.kind],
           ...(document.publishedAt && { date: document.publishedAt }),
-          ...(document.cover && { cover: document.cover.ascii }),
         },
       ]
     : []

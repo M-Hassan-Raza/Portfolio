@@ -4,13 +4,6 @@ export const sitePath = z
   .string()
   .regex(/^\/(?:[a-z0-9]+(?:[.-][a-z0-9]+)*\/)*$|^\/404\.html$/)
 const reference = z.strictObject({ page: sitePath, note: z.string() })
-const cover = z.strictObject({
-  ascii: z.string().regex(/^[a-z0-9-]+$/),
-  alt: z.string(),
-  caption: z.string().optional(),
-  screen: z.boolean().default(false),
-  hidden: z.boolean().default(false),
-})
 const metadata = z.strictObject({
   title: z.string().min(1),
   description: z.string(),
@@ -23,7 +16,6 @@ const metadata = z.strictObject({
   aliases: z.array(sitePath).default([]),
   tags: z.array(z.string()).default([]),
   categories: z.array(z.string()).default([]),
-  cover: cover.optional(),
   toc: z.boolean().default(false),
   comments: z.boolean().default(false),
   breadcrumbs: z.boolean().default(true),

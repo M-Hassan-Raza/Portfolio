@@ -334,37 +334,6 @@
   color: transparent;
 }
 
-/*
- * Covers print in two inks. At rest: ink on the card's paper. When the card
- * or row is touched, the cover floods with that piece's own block colour.
- */
-.cover-print .ascii-frame,
-.cover-print .ascii-frame[data-tone] {
-  --ascii-wght: 560;
-  background: var(--paper-sunk);
-  color: var(--ink);
-}
-.cover-print-block .ascii-frame,
-.cover-print-block .ascii-frame[data-tone],
-.group:is(:hover, :focus-visible) .cover-print .ascii-frame {
-  --ascii-wght: 560;
-  background: var(--block);
-  color: var(--block-deep);
-}
-.cover-print-deep .ascii-frame,
-.cover-print-deep .ascii-frame[data-tone] {
-  --ascii-wght: 480;
-  background: var(--block-deep);
-  color: var(--block);
-}
-/* Photo covers are positives for a dark ground: always print light-on-deep when coloured. */
-.cover-print-block .ascii-frame[data-tone="photo"],
-.cover-print-deep .ascii-frame[data-tone="photo"],
-.group:is(:hover, :focus-visible) .cover-print .ascii-frame[data-tone="photo"] {
-  background: var(--block-deep);
-  color: var(--block);
-  --ascii-wght: 600;
-}
 .cover-print .ascii-frame[data-tone="photo"] {
   background: var(--ascii-plate);
   color: var(--ascii-plate-ink);
@@ -1515,4 +1484,16 @@
     0 0 0 32px var(--paper-sunk),
     0 0 0 33px var(--line-strong),
     0 0 0 48px var(--paper-sunk);
+}
+
+/* Garden prints: touching a cover drifts its mist and lifts its sun. */
+.print-mist,
+.print-sun {
+  transition: translate 1.8s var(--ease-settle);
+}
+.group:is(:hover, :focus-visible) .print-mist {
+  translate: 4% 0;
+}
+.group:is(:hover, :focus-visible) .print-sun {
+  translate: 0 -3%;
 }

@@ -5,7 +5,6 @@ import type { Document } from "@/lib/content/types"
 import { projects } from "@/lib/content/catalog"
 import { yearOf } from "@/lib/format"
 import { blockFor, page } from "@/lib/studio"
-import { cn } from "@/lib/utils"
 import { Comments } from "@/components/content/comments"
 import { Corners } from "@/components/studio/corners"
 import { CoverFrame } from "@/components/studio/cover-card"
@@ -26,17 +25,11 @@ export function CaseStudyView({ document }: { document: Project }) {
   const next = projects[(index + 1) % projects.length]
   const facts = document.facts
   const slug = document.path.split("/")[2] ?? "x"
-  const cover = document.cover && !document.cover.hidden ? document.cover : null
   const year = document.publishedAt ? yearOf(document.publishedAt) : ""
   return (
     <article className="flex flex-col">
       <header data-block={block} className="surface-block surface-fade">
-        <div
-          className={cn(
-            "frame flex flex-col gap-10 pt-28 sm:pt-32",
-            cover ? "pb-0" : "pb-16"
-          )}
-        >
+        <div className="frame flex flex-col gap-10 pt-28 pb-0 sm:pt-32">
           <Corners
             top={[
               <Link
@@ -63,34 +56,20 @@ export function CaseStudyView({ document }: { document: Project }) {
               </p>
             )}
           </div>
-          {cover && (
-            <div className="grid md:grid-cols-12">
-              <figure className="-mb-20 rounded-xl border border-line bg-paper-raised p-2 shadow-rest md:col-span-10 md:col-start-2 lg:col-span-8 lg:col-start-3">
-                <CoverFrame
-                  asset={cover.ascii}
-                  alt={cover.alt}
-                  tone="deep"
-                  dense={!!cover.screen}
-                  aspect={cover.screen ? "aspect-[16/9]" : "aspect-[16/10]"}
-                  transitionName={`cover-${slug}`}
-                />
-              </figure>
-            </div>
-          )}
+          <div className="grid md:grid-cols-12">
+            <figure className="-mb-20 rounded-xl border border-line bg-paper-raised p-2 shadow-rest md:col-span-10 md:col-start-2 lg:col-span-8 lg:col-start-3">
+              <CoverFrame
+                seed={document.path}
+                transitionName={`cover-${slug}`}
+              />
+            </figure>
+          </div>
         </div>
       </header>
-      {cover?.caption && (
-        <p className="frame pt-24 text-center text-[0.95rem] text-ink-soft">
-          {cover.caption}
-        </p>
-      )}
 
       <div
         data-block={block}
-        className={cn(
-          "flex flex-col gap-16 pb-24 sm:gap-20",
-          cover && !cover.caption ? "pt-32" : "pt-14"
-        )}
+        className="flex flex-col gap-16 pt-32 pb-24 sm:gap-20"
       >
         {facts && (
           <dl className="frame grid grid-cols-2 gap-x-6 gap-y-6 md:grid-cols-4">

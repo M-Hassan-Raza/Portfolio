@@ -183,7 +183,6 @@ export function ArticleView({ document }: { document: Article }) {
   const topic = document.categories[0] ?? document.tags[0]
   const parent = getDocument("/blog/")
   const block = blockFor(document.path)
-  const cover = document.cover && !document.cover.hidden ? document.cover : null
   return (
     <article className="flex flex-col gap-16 sm:gap-28">
       <PieceHeader
@@ -207,11 +206,9 @@ export function ArticleView({ document }: { document: Article }) {
         title={document.title}
         lede={document.description}
         cover={
-          cover && (
-            <div className="rounded-xl border border-line bg-paper-raised p-2 shadow-rest">
-              <CoverFrame asset={cover.ascii} alt={cover.alt} />
-            </div>
-          )
+          <div className="rounded-xl border border-line bg-paper-raised p-2 shadow-rest">
+            <CoverFrame seed={document.path} />
+          </div>
         }
       />
 

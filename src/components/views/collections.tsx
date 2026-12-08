@@ -63,13 +63,10 @@ function projectRow(project: Extract<Document, { kind: "project" }>): IndexRow {
     key: project.path,
     href: project.path,
     title: project.title,
-    label: project.title,
     block: blockFor(project.path),
     year: project.publishedAt ? yearOf(project.publishedAt) : undefined,
     meta: project.projectLabel,
     note: project.description,
-    cover:
-      project.cover && !project.cover.hidden ? project.cover.ascii : undefined,
   }
 }
 
@@ -283,8 +280,7 @@ function FeaturedEssay({ entry }: { entry: Document }) {
         </div>
       </div>
       <CoverFrame
-        asset={entry.cover?.ascii}
-        alt={entry.cover?.alt ?? entry.title}
+        seed={entry.path}
         aspect="aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-80"
       />
     </PaperCardLink>

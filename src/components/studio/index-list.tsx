@@ -4,21 +4,17 @@ import { memo, useCallback, useRef, useState } from "react"
 import type { ReactNode } from "react"
 import type { BlockName } from "@/lib/studio"
 import { useFinePointer, usePrefersReducedMotion } from "@/lib/ascii/media"
-import { preloadArt } from "@/components/ascii/ascii-art"
 import { cn } from "@/lib/utils"
-import { CoverFrame, coverAsset } from "./cover-card"
+import { CoverFrame } from "./cover-card"
 
 export type IndexRow = {
   key: string
   href: string
   title: ReactNode
-  /** Plain title for the floating cover's alt text. */
-  label: string
   block: BlockName
   year?: string
   meta?: ReactNode
   note?: ReactNode
-  cover?: string
   external?: boolean
 }
 
@@ -48,7 +44,7 @@ export function IndexList({
   const current = useRef<{ x: number; y: number } | null>(null)
   const frame = useRef(0)
 
-  const showThumbs = finePointer && rows.some((row) => row.cover)
+  const showThumbs = finePointer
 
   function place() {
     frame.current = 0
@@ -96,10 +92,6 @@ export function IndexList({
         listRef.current = node
         return () => cancelAnimationFrame(frame.current)
       }}
-      onPointerEnter={() => {
-        if (!showThumbs) return
-        for (const row of rows) if (row.cover) preloadArt(coverAsset(row.cover))
-      }}
       onPointerMove={onMove}
       onPointerLeave={() => {
         setActive(null)
@@ -117,16 +109,12 @@ export function IndexList({
           data-block={active?.block}
           className={cn(
             "pointer-events-none absolute top-0 left-0 z-dropdown w-[14rem] transition-opacity duration-150",
-            active?.cover ? "opacity-100" : "opacity-0"
+            active ? "opacity-100" : "opacity-0"
           )}
         >
-          {active?.cover && (
+          {active && (
             <div className="rounded-xl border border-line bg-paper-raised p-1.5 shadow-rest">
-              <CoverFrame
-                asset={active.cover}
-                alt={active.label}
-                aspect="aspect-[16/11]"
-              />
+              <CoverFrame seed={active.href} aspect="aspect-[16/11]" />
             </div>
           )}
         </div>

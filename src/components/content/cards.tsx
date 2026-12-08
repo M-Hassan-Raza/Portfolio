@@ -45,8 +45,7 @@ export function ProjectCard({
       )}
     >
       <CoverFrame
-        asset={project.cover?.ascii}
-        alt={project.cover?.alt ?? project.title}
+        seed={project.path}
         transitionName={`cover-${slug}`}
         aspect={
           lead
@@ -149,10 +148,8 @@ export function entryRow(entry: Document, note?: string): IndexRow {
     key: entry.path,
     href: entry.path,
     title: entry.title,
-    label: entry.title,
     block: blockFor(entry.path),
     meta: meta || undefined,
     note: note ?? entry.description,
-    cover: entry.cover && !entry.cover.hidden ? entry.cover.ascii : undefined,
   }
 }
