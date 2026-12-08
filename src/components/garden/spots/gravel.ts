@@ -12,8 +12,9 @@ import * as THREE from "three"
 import { random } from "@/lib/random"
 import type { Season } from "@/lib/garden"
 import type { Ground } from "../kit"
-import { V, blob, fbm2, flatShape, smooth } from "../kit"
+import { V, fbm2, flatShape, noiseGlsl, smooth } from "../kit"
 import type { Spot, Stage } from "../stage"
+import { createStones } from "../stones"
 import { leafShapes } from "../tree"
 import { Leaves, Snow } from "../weather"
 
@@ -61,36 +62,6 @@ const RAKE_W = 512
 const RAKE_H = 256
 const TAPS = 4
 
-/** A stone cleaved by a few planes, so it has faces and edges, not just lumps. */
-function rock(seed: number) {
-  const geometry = blob(seed, 5, 0.55, 2.6)
-  const r = random(seed + 1)
-  const cuts = Array.from({ length: 5 }, () => {
-    const a = r() * Math.PI * 2
-    const tilt = 0.2 + r() * 1.1
-    return {
-      normal: new V(
-        Math.cos(a) * Math.sin(tilt),
-        Math.cos(tilt),
-        Math.sin(a) * Math.sin(tilt)
-      ),
-      depth: 0.62 + r() * 0.25,
-    }
-  })
-  const position = geometry.getAttribute("position")
-  const p = new V()
-  for (let i = 0; i < position.count; i++) {
-    p.fromBufferAttribute(position, i)
-    for (const { normal, depth } of cuts) {
-      const over = p.dot(normal) - depth
-      if (over > 0) p.addScaledVector(normal, -over)
-    }
-    position.setXYZ(i, p.x, p.y, p.z)
-  }
-  geometry.computeVertexNormals()
-  return geometry
-}
-
 const gravelGlsl = /* glsl */ `
 uniform vec3 uGroups[${groups.length}];
 uniform sampler2D uRake;
@@ -127,9 +98,7 @@ float gravelHeight(vec2 p, out float fresh) {
   }
   return h;
 }
-float gravelHash(vec2 p) {
-  return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
-}
+${noiseGlsl}
 `
 
 export function create(stage: Stage): Spot {
@@ -192,9 +161,9 @@ vec3 gravelNormal = vec3(-(hx - h0) / e * depth, 1.0, -(hz - h0) / e * depth);
 // Each stone of gravel catches the light a little differently.
 vec2 cell = floor(gp * 45.0);
 float grain = 1.0 - smoothstep(0.3, 0.9, fwidth(gp.x * 45.0));
-gravelNormal.xz += (vec2(gravelHash(cell), gravelHash(cell + 7.0)) - 0.5) * 0.35 * grain;
+gravelNormal.xz += (vec2(gardenHash(cell), gardenHash(cell + 7.0)) - 0.5) * 0.35 * grain;
 gravelNormal = normalize(gravelNormal);
-diffuseColor.rgb *= (0.9 + 0.2 * gravelHash(cell + 3.0) * grain) * (0.8 + 0.2 * mix(1.0, h0, fade));
+diffuseColor.rgb *= (0.9 + 0.2 * gardenHash(cell + 3.0) * grain) * (0.8 + 0.2 * mix(1.0, h0, fade));
 // Snow lies thicker on the ridges, so the raking still shows through it.
 diffuseColor.rgb = mix(diffuseColor.rgb, uSnowColor, uSnow * (0.55 + 0.4 * mix(1.0, h0, fade)) * (1.0 - 0.6 * fresh));
 diffuseColor.rgb *= 1.0 - 0.14 * fresh * (1.0 - h0 * fade);`
@@ -212,21 +181,11 @@ diffuseColor.rgb *= 1.0 - 0.14 * fresh * (1.0 - h0 * fade);`
   add(field)
 
   /* Stones on moss. */
-  const stoneMaterial = new THREE.MeshStandardMaterial({
-    color: materials.stone.clone().multiplyScalar(0.82),
-    roughness: 0.9,
-  })
+  const stones = createStones(stage, { tint: 0.82, moss: 0.3 })
   const mossMaterial = new THREE.MeshStandardMaterial({
     vertexColors: true,
     roughness: 1,
   })
-  const snowMaterial = new THREE.MeshPhysicalMaterial({
-    color: materials.snow,
-    roughness: 0.78,
-    sheen: 0.6,
-    sheenRoughness: 0.55,
-  })
-  const caps: THREE.Mesh[] = []
   const collars: THREE.Mesh[] = []
   groups.forEach((group, g) => {
     const wobble = random(300 + g)
@@ -259,18 +218,15 @@ diffuseColor.rgb *= 1.0 - 0.14 * fresh * (1.0 - h0 * fade);`
     add(collar)
     collars.push(collar)
     group.stones.forEach((spec, s) => {
-      const stone = new THREE.Mesh(rock(400 + g * 10 + s), stoneMaterial)
-      stone.position.set(group.x + spec.x, spec.h * 0.32, group.z + spec.z)
-      stone.scale.set(spec.w, spec.h * 0.75, spec.w * 0.8)
-      stone.rotation.set(0, wobble() * Math.PI, (wobble() - 0.5) * 0.12)
-      stone.castShadow = stone.receiveShadow = true
-      add(stone)
-      const cap = new THREE.Mesh(blob(500 + g * 10 + s, 4, 0.2), snowMaterial)
-      cap.position.copy(stone.position).add(new V(0, spec.h * 0.62, 0))
-      cap.scale.set(spec.w * 0.75, spec.w * 0.16, spec.w * 0.6)
-      cap.rotation.y = stone.rotation.y
-      add(cap)
-      caps.push(cap)
+      stones.place({
+        seed: 400 + g * 10 + s,
+        x: group.x + spec.x,
+        z: group.z + spec.z,
+        w: spec.w,
+        h: spec.h,
+        yaw: wobble() * Math.PI,
+        tilt: (wobble() - 0.5) * 0.12,
+      })
     })
   })
 
@@ -391,7 +347,7 @@ diffuseColor.rgb *= 1.0 - 0.14 * fresh * (1.0 - h0 * fade);`
     season(next) {
       season = next
       const winter = season === "winter"
-      for (const cap of caps) cap.visible = winter
+      stones.season(season)
       snowCover.value = winter ? 1 : 0
       snow.points.visible = winter
       leaves.mesh.visible = !winter

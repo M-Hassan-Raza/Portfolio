@@ -231,6 +231,8 @@
   --garden-koi-gold: oklch(0.8 0.13 82);
   --garden-koi-ink: oklch(0.22 0.012 250);
   --garden-gravel: oklch(0.87 0.012 85);
+  --garden-bamboo: oklch(0.6 0.11 128);
+  --garden-wood: oklch(0.56 0.04 62);
 }
 
 /*

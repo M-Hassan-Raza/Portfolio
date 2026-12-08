@@ -147,6 +147,7 @@ function WritingIndex({ document }: { document: Collection }) {
         block="indigo"
         title={document.title}
         lede={document.description}
+        scene={{ name: "basin" }}
       >
         <PillAnchor href="/blog/index.xml" variant="paper" size="md">
           <Rss aria-hidden="true" />
@@ -296,6 +297,7 @@ function BooksIndex({ document }: { document: Collection }) {
         block="straw"
         title={document.title}
         lede={document.description}
+        scene={{ name: "veranda" }}
       />
       <Intro document={document} />
       <div data-block="straw" className="frame flex flex-col gap-20 sm:gap-24">

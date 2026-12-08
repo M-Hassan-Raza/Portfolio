@@ -3,6 +3,7 @@ import { ArrowRight, Download } from "lucide-react"
 import { profile } from "#content"
 import type { Document } from "@/lib/content/types"
 import { ContentBody } from "@/components/content/body"
+import { Garden } from "@/components/garden/garden"
 import { Settle } from "@/components/studio/motion"
 import { PillAnchor, PillLink } from "@/components/studio/pill"
 import { SectionHeading } from "@/components/studio/section-heading"
@@ -43,7 +44,7 @@ export function AboutView({
   return (
     <div data-block="wisteria" className="flex flex-col gap-20 pb-24 sm:gap-28">
       <header className="surface-block surface-fade">
-        <div className="frame flex flex-col pt-32 pb-14 sm:pt-40 sm:pb-20">
+        <div className="frame flex flex-col pt-32 pb-2 sm:pt-40">
           <div className="flex flex-col gap-6">
             <h1 className="sr-only">{document.title}</h1>
             <p className="type-display-xl text-block-deep">Hi, I’m Hassan.</p>
@@ -62,6 +63,10 @@ export function AboutView({
             </div>
           </div>
         </div>
+        <Garden
+          scene={{ name: "grove" }}
+          className="garden-band h-[clamp(17rem,40vw,34rem)]"
+        />
       </header>
 
       <section aria-label="A note" className="frame">
