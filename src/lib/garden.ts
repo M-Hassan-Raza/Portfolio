@@ -1,8 +1,9 @@
 /**
- * The home page garden follows the calendar and the visitor's clock: the
- * season picks the weather and the length of the day, the hour places the
- * sun. The terminal's `season` and `time` commands can override either for
- * the visit; the scene subscribes here.
+ * The home page garden follows the calendar, the theme and the visitor's
+ * clock: the season picks the weather and the length of the day, the theme
+ * picks day or night, and the clock places the sun within that. The
+ * terminal's `season` and `time` commands can override either for the
+ * visit; the scene subscribes here.
  */
 export const seasons = ["winter", "spring", "summer", "autumn"] as const
 export type Season = (typeof seasons)[number]
@@ -52,6 +53,7 @@ export function sunAt(hour: number, season: Season): Sun {
 let chosenSeason: Season | null = null
 let chosenMoment: Moment = "now"
 const listeners = new Set<() => void>()
+let theme: MutationObserver | null = null
 const notify = () => {
   for (const listener of listeners) listener()
 }
@@ -67,22 +69,42 @@ export const garden = {
     chosenMoment = moment
     notify()
   },
-  /** Where the sun is now, or at the moment the terminal asked for. */
-  sun(): Sun {
+  /**
+   * The hour the garden shows. The clock's own hour while it agrees with the
+   * theme (daylight in light, dark in dark); otherwise a mid-morning or a
+   * late night of the same season. A time picked in the terminal wins.
+   */
+  hour(): number {
     const season = garden.season()
     const { rise, set } = daylight[season]
-    const now = new Date()
-    const hour = {
+    const at: Record<Exclude<Moment, "now">, number> = {
       dawn: rise + 0.35,
       day: rise + (set - rise) * 0.38,
       dusk: set - 0.2,
       night: 23,
-      now: now.getHours() + now.getMinutes() / 60 + now.getSeconds() / 3600,
-    }[chosenMoment]
-    return sunAt(hour, season)
+    }
+    if (chosenMoment !== "now") return at[chosenMoment]
+    const now = new Date()
+    const clock =
+      now.getHours() + now.getMinutes() / 60 + now.getSeconds() / 3600
+    const dark = document.documentElement.classList.contains("dark")
+    if (sunAt(clock, season).up === !dark) return clock
+    return dark ? at.night : at.day
   },
+  sun: (): Sun => sunAt(garden.hour(), garden.season()),
+  /** Listeners also hear the theme change, since it moves the sun. */
   subscribe(listener: () => void) {
+    if (listeners.size === 0) {
+      theme = new MutationObserver(notify)
+      theme.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["class"],
+      })
+    }
     listeners.add(listener)
-    return () => void listeners.delete(listener)
+    return () => {
+      listeners.delete(listener)
+      if (listeners.size === 0) theme?.disconnect()
+    }
   },
 }

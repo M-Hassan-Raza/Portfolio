@@ -12,7 +12,7 @@
  */
 import * as THREE from "three"
 import type { Season } from "@/lib/garden"
-import { garden } from "@/lib/garden"
+import { garden, sunAt } from "@/lib/garden"
 import {
   ISLAND,
   UP,
@@ -68,6 +68,8 @@ const stones = [
   { x: 0.9, z: 2.1, s: 0.18 },
 ]
 const LANTERN = new V(1.85, 0, 1.25)
+/** How long the clock takes to run to a new hour. */
+const TRAVEL_SECONDS = 2.6
 
 export function mountGarden(host: HTMLElement) {
   const low = document.documentElement.dataset.perf === "low"
@@ -105,7 +107,17 @@ export function mountGarden(host: HTMLElement) {
   const materials = readMaterials()
   const daylightAt = readDaylight()
   let season = garden.season()
-  let light: Daylight = daylightAt(garden.sun())
+  /*
+   * The hour on show. When the theme or the terminal moves it, the garden's
+   * clock runs forward to the new hour instead of cutting: going dark plays
+   * a dusk, going light a dawn.
+   */
+  let hour = garden.hour()
+  let travel: { from: number; span: number; t: number } | null = null
+  let light: Daylight = daylightAt(sunAt(hour, season))
+  const showHour = () => {
+    light = daylightAt(sunAt(hour, season))
+  }
 
   const wind: WindUniforms = {
     uTime: { value: 0 },
@@ -428,7 +440,8 @@ export function mountGarden(host: HTMLElement) {
     halo.material.color.copy(materials.glow)
     halo.material.opacity = lit * lerp(0.12, 0.75, light.night) * flicker()
   }
-  const applyDaylight = () => {
+  /** Re-renders the sky's reflections once the sun has moved `relightStep` degrees. */
+  const applyDaylight = (relightStep = 0.75) => {
     sky.apply(light, season)
     scene.fog!.color.copy(light.horizon)
     scene.environmentIntensity = light.environment
@@ -450,7 +463,7 @@ export function mountGarden(host: HTMLElement) {
       .multiplyScalar(lerp(1, 0.5, light.night))
     snow.material.uniforms.uFogColor!.value.copy(light.horizon)
     applyLantern()
-    if (Math.abs(light.elevation - environmentAt) > 0.75) relight()
+    if (Math.abs(light.elevation - environmentAt) > relightStep) relight()
     if (scope) scope.dataset.sky = light.elevation < -3 ? "night" : "day"
   }
 
@@ -645,9 +658,19 @@ export function mountGarden(host: HTMLElement) {
     last = now
     step(dt)
     clock += dt
-    if (clock > 20) {
+    if (travel) {
+      travel.t = Math.min(1, travel.t + dt / TRAVEL_SECONDS)
+      const t = travel.t
+      const eased = t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2
+      hour = (travel.from + travel.span * eased) % 24
+      if (t === 1) travel = null
+      showHour()
+      // Reflections are costly to redo, so mid-journey they wait for big moves.
+      applyDaylight(travel ? 10 : 0)
+    } else if (clock > 20) {
       clock = 0
-      light = daylightAt(garden.sun())
+      hour = garden.hour()
+      showHour()
       applyDaylight()
     }
     frames++
@@ -706,12 +729,20 @@ export function mountGarden(host: HTMLElement) {
   reduced.addEventListener("change", setRunning)
   const unsubscribe = garden.subscribe(() => {
     const next = garden.season()
-    light = daylightAt(garden.sun())
+    const wanted = garden.hour()
     if (next !== season) {
       season = next
+      hour = wanted
+      travel = null
       applySeason()
       prewarm()
+    } else if (Math.abs(wanted - hour) > 0.01) {
+      // Forward through the clock, so the sun sets or rises on the way.
+      const span = (((wanted - hour) % 24) + 24) % 24
+      if (running) travel = { from: hour, span, t: 0 }
+      else hour = wanted
     }
+    showHour()
     applyDaylight()
     if (ready && !running) render()
   })
