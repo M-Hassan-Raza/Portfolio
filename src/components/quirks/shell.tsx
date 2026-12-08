@@ -1,5 +1,5 @@
 import type { ReactNode } from "react"
-import { garden, seasons } from "@/lib/garden"
+import { garden, moments, seasons } from "@/lib/garden"
 import { profile } from "#content"
 import { documents } from "@/lib/content/catalog"
 import type { EggId } from "@/lib/quirks"
@@ -652,6 +652,37 @@ const commands: Command[] = [
         window.location.pathname === "/"
           ? `${known[0]!.toUpperCase()}${known.slice(1)}. Close this and look.`
           : `${known[0]!.toUpperCase()}${known.slice(1)}. The garden is on the home page.`,
+        "soft"
+      )
+    },
+  },
+  {
+    names: ["time"],
+    run: (args, shell) => {
+      const wanted = args[0]?.toLowerCase()
+      const known = moments.find((moment) => moment === wanted)
+      if (!wanted) {
+        const sun = garden.sun()
+        shell.print(
+          sun.elevation > 0
+            ? "The sun is up in the garden."
+            : "It is night in the garden.",
+          "soft"
+        )
+        shell.print(`usage: time <${moments.join("|")}>`, "faint")
+        return
+      }
+      if (!known) {
+        shell.print(`time: no such time: ${wanted}`, "error")
+        return
+      }
+      garden.setMoment(known)
+      shell.print(
+        known === "now"
+          ? "Back to your own clock."
+          : window.location.pathname === "/"
+            ? `${known[0]!.toUpperCase()}${known.slice(1)}. Close this and look.`
+            : `${known[0]!.toUpperCase()}${known.slice(1)}. The garden is on the home page.`,
         "soft"
       )
     },

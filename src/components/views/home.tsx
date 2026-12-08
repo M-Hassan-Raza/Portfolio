@@ -25,7 +25,8 @@ export function HomeView({
       {/* Hero: a name, one line, and the garden. */}
       <section
         aria-labelledby="home-title"
-        className="relative isolate flex min-h-[46rem] flex-col sm:h-[min(100svh,64rem)]"
+        data-sky-scope=""
+        className="relative isolate flex min-h-[46rem] flex-col text-ink sm:h-[min(100svh,64rem)]"
       >
         <div className="relative z-raised frame flex flex-col items-center gap-5 pt-32 text-center sm:pt-36">
           <h1 id="home-title" className="type-display">

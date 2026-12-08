@@ -1,0 +1,168 @@
+/*
+ * The pond: a mirror bent by analytic ring ripples and the breeze, with the
+ * sun or moon glinting on it. Whatever touches the water calls ripple().
+ */
+import * as THREE from "three"
+import { Reflector } from "three/addons/objects/Reflector.js"
+import { FOG_FAR, FOG_NEAR, groundHeight } from "./kit"
+
+const RIPPLES = 24
+
+const vertex = /* glsl */ `
+uniform mat4 textureMatrix;
+varying vec4 vUv;
+varying vec3 vWorld;
+varying float vDepth;
+void main() {
+  vUv = textureMatrix * vec4(position, 1.0);
+  vec4 world = modelMatrix * vec4(position, 1.0);
+  vWorld = world.xyz;
+  vec4 mv = viewMatrix * world;
+  vDepth = -mv.z;
+  gl_Position = projectionMatrix * mv;
+}
+`
+
+const fragment = /* glsl */ `
+uniform vec3 color;
+uniform sampler2D tDiffuse;
+uniform vec3 uSkyReflect;
+uniform vec3 uFogColor;
+uniform vec3 uLightDir;
+uniform vec3 uLightColor;
+uniform float uFogNear;
+uniform float uFogFar;
+uniform float uTime;
+uniform vec2 uWind;
+uniform vec4 uRipples[${RIPPLES}];
+varying vec4 vUv;
+varying vec3 vWorld;
+varying float vDepth;
+
+vec2 ripples(vec2 xz) {
+  vec2 g = vec2(0.0);
+  for (int i = 0; i < ${RIPPLES}; i++) {
+    vec4 r = uRipples[i];
+    float age = uTime - r.z;
+    if (r.w <= 0.0 || age < 0.0 || age > 8.0) continue;
+    vec2 d = xz - r.xy;
+    float dist = length(d) + 1e-4;
+    float x = dist - age * 0.38;
+    float env = exp(-x * x * 9.0) * exp(-age * 0.55) * r.w / (1.0 + dist * 2.5);
+    g += d / dist * env * cos(x * 30.0) * 0.32;
+  }
+  return g;
+}
+
+void main() {
+  vec2 g = ripples(vWorld.xz);
+  // The breeze roughens the surface a little, more when it gusts, and less
+  // far away, where the detail would only shimmer.
+  float rough = (0.003 + length(uWind) * 0.04) / (1.0 + vDepth * 0.02);
+  vec2 p = vWorld.xz;
+  g += rough * vec2(
+    sin(p.x * 2.3 + uTime * 0.7) + sin(p.y * 3.7 - uTime * 0.9 + p.x)
+      + 0.5 * sin(p.x * 7.1 - p.y * 3.3 + uTime * 1.7),
+    cos(p.y * 2.9 + uTime * 0.6) + sin(p.x * 4.1 + uTime * 1.1)
+      + 0.5 * cos(p.y * 6.3 + p.x * 2.9 - uTime * 1.5)
+  );
+  vec3 n = normalize(vec3(-g.x, 1.0, -g.y));
+  vec3 view = normalize(cameraPosition - vWorld);
+  float fresnel = 0.3 + 0.7 * pow(1.0 - max(dot(n, view), 0.0), 4.0);
+  #ifdef REFLECT
+    vec4 uv = vUv;
+    uv.xy += n.xz * uv.w * 0.05;
+    vec3 reflection = texture2DProj(tDiffuse, uv).rgb;
+  #else
+    vec3 reflection = uSkyReflect;
+  #endif
+  vec3 c = mix(color, reflection, fresnel);
+  // A glint of the sun or moon, broken up by the ripples.
+  vec3 h = normalize(uLightDir + view);
+  float glint = pow(max(dot(n, h), 0.0), 900.0) * 6.0 + pow(max(dot(n, h), 0.0), 90.0) * 0.12;
+  c += uLightColor * glint;
+  float fog = smoothstep(uFogNear, uFogFar, vDepth);
+  gl_FragColor = vec4(mix(c, uFogColor, fog), 1.0);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+}
+`
+
+export type Pond = ReturnType<typeof createPond>
+
+export function createPond(options: {
+  reflect: boolean
+  time: { value: number }
+  wind: { value: THREE.Vector2 }
+}) {
+  const ripples = Array.from(
+    { length: RIPPLES },
+    () => new THREE.Vector4(0, 0, -99, 0)
+  )
+  let cursor = 0
+  const shader = {
+    name: "GardenWater",
+    uniforms: {
+      color: { value: new THREE.Color() },
+      tDiffuse: { value: null },
+      textureMatrix: { value: new THREE.Matrix4() },
+      uSkyReflect: { value: new THREE.Color() },
+      uFogColor: { value: new THREE.Color() },
+      uLightDir: { value: new THREE.Vector3(0, 1, 0) },
+      uLightColor: { value: new THREE.Color() },
+      uFogNear: { value: FOG_NEAR },
+      uFogFar: { value: FOG_FAR },
+      uTime: options.time,
+      uWind: options.wind,
+      uRipples: { value: ripples },
+    },
+    vertexShader: vertex,
+    fragmentShader: fragment,
+  }
+  const geometry = new THREE.PlaneGeometry(320, 320)
+  let reflector: Reflector | null = null
+  let mesh: THREE.Mesh
+  if (options.reflect) {
+    reflector = new Reflector(geometry, {
+      shader: { ...shader, fragmentShader: `#define REFLECT\n${fragment}` },
+      textureWidth: 512,
+      textureHeight: 512,
+      clipBias: 0.003,
+      multisample: 4,
+    })
+    mesh = reflector
+  } else {
+    mesh = new THREE.Mesh(geometry, new THREE.ShaderMaterial(shader))
+  }
+  mesh.rotation.x = -Math.PI / 2
+  // Reflector clones uniforms; keep live references to its own copies.
+  const uniforms = (mesh.material as THREE.ShaderMaterial).uniforms
+  uniforms.uTime = options.time
+  uniforms.uWind = options.wind
+  uniforms.uRipples = { value: ripples }
+
+  return {
+    mesh,
+    uniforms: uniforms as {
+      [K in keyof typeof shader.uniforms]: {
+        value: (typeof shader.uniforms)[K]["value"]
+      }
+    },
+    ripple(x: number, z: number, amp: number) {
+      if (groundHeight(x, z) > 0) return
+      ripples[cursor]!.set(x, z, options.time.value, amp)
+      cursor = (cursor + 1) % RIPPLES
+    },
+    /** The reflection renders at a fraction of the canvas: water softens it anyway. */
+    resize(width: number, height: number) {
+      reflector
+        ?.getRenderTarget()
+        .setSize(Math.round(width * 0.6), Math.round(height * 0.6))
+    },
+    dispose() {
+      geometry.dispose()
+      ;(mesh.material as THREE.Material).dispose()
+      reflector?.dispose()
+    },
+  }
+}

@@ -187,22 +187,29 @@
   --ascii-blend: multiply;
   --ascii-mask: none;
 
-  /* ── The home page garden (src/components/garden/scene.ts) ─────────── */
-  /* The horizon is the paper, so the scene dissolves into the page. */
-  --garden-horizon: var(--paper);
-  --garden-sky: oklch(0.83 0.03 240);
-  --garden-water: oklch(0.5 0.035 225);
-  --garden-mountain-near: oklch(0.66 0.025 235);
-  --garden-mountain-far: oklch(0.8 0.018 235);
-  --garden-sun: oklch(0.97 0.03 80);
-  --garden-sky-light: oklch(0.9 0.03 235);
-  --garden-ground-light: oklch(0.62 0.03 70);
+  /* ── The home page garden (src/components/garden/) ──────────────────── */
+  /*
+   * The garden keeps the visitor's own time, whatever the theme: its light
+   * blends through these four moments by the sun's height.
+   */
+  --garden-day-sky: oklch(0.8 0.045 236);
+  --garden-day-horizon: oklch(0.95 0.014 84);
+  --garden-day-light: oklch(0.985 0.022 85);
+  --garden-golden-sky: oklch(0.74 0.055 258);
+  --garden-golden-horizon: oklch(0.88 0.07 62);
+  --garden-golden-light: oklch(0.86 0.12 62);
+  --garden-twilight-sky: oklch(0.38 0.065 272);
+  --garden-twilight-horizon: oklch(0.64 0.07 22);
+  --garden-twilight-light: oklch(0.62 0.06 300);
+  --garden-night-sky: oklch(0.17 0.04 266);
+  --garden-night-horizon: oklch(0.29 0.04 256);
+  --garden-night-light: oklch(0.84 0.045 250);
+  /* What things are made of. */
   --garden-bark: oklch(0.36 0.025 50);
   --garden-stone: oklch(0.62 0.012 75);
   --garden-moss: oklch(0.52 0.08 135);
   --garden-snow: oklch(0.985 0.006 240);
   --garden-lantern-glow: oklch(0.86 0.14 72);
-  --garden-rope: oklch(0.7 0.06 80);
   --garden-pine-1: oklch(0.36 0.06 155);
   --garden-pine-2: oklch(0.42 0.07 145);
   --garden-pine-3: oklch(0.3 0.05 165);
@@ -217,8 +224,12 @@
   --garden-maple-3: oklch(0.48 0.17 25);
 }
 
-/* Night: the paper goes near-black, the ink goes cream, blocks stay loud. */
-.dark {
+/*
+ * Night: the paper goes near-black, the ink goes cream, blocks stay loud.
+ * The home hero also takes night ink when the garden behind it is dark.
+ */
+.dark,
+[data-sky-scope][data-sky="night"] {
   --paper: oklch(0.165 0.006 55);
   --paper-raised: oklch(0.215 0.008 55);
   --paper-sunk: oklch(0.245 0.009 55);
@@ -260,20 +271,6 @@
   --destructive-tint-hover: oklch(0.28 0.08 33);
   --code-surface: var(--paper-raised);
   --ascii-blend: screen;
-
-  /* Night in the garden: moonlight, and the lantern does the rest. */
-  --garden-sky: oklch(0.24 0.04 262);
-  --garden-water: oklch(0.2 0.03 250);
-  --garden-mountain-near: oklch(0.23 0.025 258);
-  --garden-mountain-far: oklch(0.2 0.02 258);
-  --garden-sun: oklch(0.82 0.04 250);
-  --garden-sky-light: oklch(0.42 0.05 255);
-  --garden-ground-light: oklch(0.22 0.02 60);
-  --garden-bark: oklch(0.3 0.02 50);
-  --garden-stone: oklch(0.5 0.012 75);
-  --garden-moss: oklch(0.4 0.06 140);
-  --garden-snow: oklch(0.9 0.02 250);
-  --garden-rope: oklch(0.52 0.04 80);
 }
 
 /*
@@ -350,7 +347,8 @@
  * near-black ink in both themes, like paper laid on a painted wall.
  */
 .surface-block,
-.print-scope {
+.print-scope,
+[data-sky-scope][data-sky="day"] {
   --paper: var(--paper-fixed);
   --paper-raised: var(--paper-fixed-raised);
   --paper-sunk: var(--paper-fixed-sunk);
@@ -370,7 +368,8 @@
  * Reading settings (src/lib/preferences.ts). More contrast folds the soft
  * greys into full ink and darkens hairlines; the OS can ask for it too.
  */
-:root[data-contrast="more"] {
+:root[data-contrast="more"],
+:root[data-contrast="more"] [data-sky-scope][data-sky] {
   --ink-soft: var(--ink);
   --ink-faint: var(--ink);
   --line: var(--line-strong);
