@@ -546,7 +546,7 @@ export function mountGarden(host: HTMLElement) {
       plane.set(UP, 0)
       if (raycaster.ray.intersectPlane(plane, hit)) pond.ripple(hit.x, hit.z, 1)
     }
-    if (!running) render()
+    if (ready && !running) render()
   }
   canvas.addEventListener("pointermove", onMove)
   canvas.addEventListener("pointerleave", onLeave)
@@ -587,7 +587,8 @@ export function mountGarden(host: HTMLElement) {
 
   /* Simulation. */
   let clock = 0
-  const step = (dt: number) => {
+  /** Advance the garden; `warming` skips the snow, which already starts spread through the air. */
+  const step = (dt: number, warming = false) => {
     time += dt
     wind.uTime.value = time
     // Gusts arrive every so often, rise over a couple of seconds, then ebb.
@@ -607,7 +608,7 @@ export function mountGarden(host: HTMLElement) {
     else air.push.velocity.multiplyScalar(Math.exp(-6 * dt))
 
     if (season === "winter") {
-      snow.update(dt, time, air)
+      if (!warming) snow.update(dt, time, air)
       let regrow = false
       for (const c of cushions) {
         if (c.fill < 1) {
@@ -630,7 +631,7 @@ export function mountGarden(host: HTMLElement) {
 
   // Start mid-scene: leaves already on the ground, snow already falling.
   const prewarm = () => {
-    for (let i = 0; i < 40 * 30; i++) step(1 / 30)
+    for (let i = 0; i < 40 * 30; i++) step(1 / 30, true)
   }
 
   // Keep up with the clock, and give up some sharpness if frames run slow.
@@ -661,9 +662,14 @@ export function mountGarden(host: HTMLElement) {
     render()
   }
   let visible = false
+  let ready = false
+  let disposed = false
   const setRunning = () => {
     const on =
-      visible && !reduced.matches && document.visibilityState === "visible"
+      ready &&
+      visible &&
+      !reduced.matches &&
+      document.visibilityState === "visible"
     if (on === running) return
     running = on
     last = 0
@@ -675,12 +681,19 @@ export function mountGarden(host: HTMLElement) {
   applyDaylight()
   resize()
   prewarm()
-  render()
-  canvas.style.opacity = "1"
+  // Compile every shader off the main thread where the driver allows, then
+  // show the first frame; the page stays responsive while the garden loads.
+  void renderer.compileAsync(scene, camera).then(() => {
+    if (disposed) return
+    ready = true
+    render()
+    canvas.style.opacity = "1"
+    setRunning()
+  })
 
   const resizeObserver = new ResizeObserver(() => {
     resize()
-    if (!running) render()
+    if (ready && !running) render()
   })
   resizeObserver.observe(host)
   const intersection = new IntersectionObserver(([entry]) => {
@@ -700,10 +713,11 @@ export function mountGarden(host: HTMLElement) {
       prewarm()
     }
     applyDaylight()
-    if (!running) render()
+    if (ready && !running) render()
   })
 
   return () => {
+    disposed = true
     unsubscribe()
     renderer.setAnimationLoop(null)
     resizeObserver.disconnect()

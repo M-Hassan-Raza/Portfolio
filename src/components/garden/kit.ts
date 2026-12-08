@@ -56,6 +56,9 @@ export function fbm2(x: number, y: number, octaves = 4) {
   return sum / total
 }
 
+/** The island never rises above this; anything higher can't be touching it. */
+export const GROUND_TOP = 0.4
+
 /** Height of the island at (x, z). Below zero is pond. */
 export function groundHeight(x: number, z: number) {
   const angle = Math.atan2(z, x)

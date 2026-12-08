@@ -1,10 +1,18 @@
 /* Things that fall: snow, leaves and petals, moved by one shared wind. */
 import * as THREE from "three"
-import { FOG_FAR, FOG_NEAR, UP, V, groundHeight, random } from "./kit"
+import {
+  FOG_FAR,
+  FOG_NEAR,
+  GROUND_TOP,
+  UP,
+  V,
+  groundHeight,
+  random,
+} from "./kit"
 import { leafShapes } from "./tree"
 
 export type Air = {
-  /** Wind velocity in m/s at height y. */
+  /** Wind velocity in m/s at height y. It must grow linearly with y. */
   wind: (y: number, out: THREE.Vector3) => THREE.Vector3
   /** The cursor's push: a point in the air and its velocity. */
   push: { point: THREE.Vector3; velocity: THREE.Vector3; active: boolean }
@@ -127,6 +135,9 @@ export class Snow {
     const p = this.position
     const v = this.velocity
     const wind = new V()
+    // The wind is linear in height, so two samples give it everywhere.
+    const low = air.wind(0, new V())
+    const rise = air.wind(1, new V()).sub(low)
     const k = 1 - Math.exp(-2.2 * dt)
     for (let i = 0; i < this.flakes + this.clumps; i++) {
       const o = i * 3
@@ -134,7 +145,7 @@ export class Snow {
       const x = p[o]!
       const y = p[o + 1]!
       const z = p[o + 2]!
-      air.wind(y, wind)
+      wind.copy(low).addScaledVector(rise, y)
       if (this.heavy[i]) {
         // A clump is heavy: gravity, a little drag, barely any wind.
         v[o + 1]! -= 9.8 * dt
@@ -172,6 +183,7 @@ export class Snow {
       p[o + 2] = z + v[o + 2]! * dt
       if (p[o] > 11) p[o] = p[o] - 22
       if (p[o] < -11) p[o] = p[o] + 22
+      if (p[o + 1]! > GROUND_TOP) continue
       const ground = groundHeight(p[o], p[o + 2]!)
       if (p[o + 1]! < Math.max(ground, 0)) {
         if (this.heavy[i]) {
