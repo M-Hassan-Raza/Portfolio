@@ -174,6 +174,35 @@
   --ascii-wght: 460;
   --ascii-blend: multiply;
   --ascii-mask: none;
+
+  /* ── The home page garden (src/components/garden/scene.ts) ─────────── */
+  /* The horizon is the paper, so the scene dissolves into the page. */
+  --garden-horizon: var(--paper);
+  --garden-sky: oklch(0.83 0.03 240);
+  --garden-water: oklch(0.5 0.035 225);
+  --garden-mountain-near: oklch(0.66 0.025 235);
+  --garden-mountain-far: oklch(0.8 0.018 235);
+  --garden-sun: oklch(0.97 0.03 80);
+  --garden-sky-light: oklch(0.9 0.03 235);
+  --garden-ground-light: oklch(0.62 0.03 70);
+  --garden-bark: oklch(0.36 0.025 50);
+  --garden-stone: oklch(0.62 0.012 75);
+  --garden-moss: oklch(0.52 0.08 135);
+  --garden-snow: oklch(0.985 0.006 240);
+  --garden-lantern-glow: oklch(0.86 0.14 72);
+  --garden-rope: oklch(0.7 0.06 80);
+  --garden-pine-1: oklch(0.36 0.06 155);
+  --garden-pine-2: oklch(0.42 0.07 145);
+  --garden-pine-3: oklch(0.3 0.05 165);
+  --garden-sakura-1: oklch(0.9 0.06 350);
+  --garden-sakura-2: oklch(0.84 0.09 355);
+  --garden-sakura-3: oklch(0.95 0.03 340);
+  --garden-summer-1: oklch(0.6 0.14 135);
+  --garden-summer-2: oklch(0.52 0.13 145);
+  --garden-summer-3: oklch(0.68 0.14 125);
+  --garden-maple-1: oklch(0.58 0.2 32);
+  --garden-maple-2: oklch(0.66 0.18 50);
+  --garden-maple-3: oklch(0.48 0.17 25);
 }
 
 /* Night: the paper goes near-black, the ink goes cream, blocks stay loud. */
@@ -218,6 +247,20 @@
   --destructive-tint-hover: oklch(0.28 0.08 33);
   --code-surface: var(--paper-raised);
   --ascii-blend: screen;
+
+  /* Night in the garden: moonlight, and the lantern does the rest. */
+  --garden-sky: oklch(0.24 0.04 262);
+  --garden-water: oklch(0.2 0.03 250);
+  --garden-mountain-near: oklch(0.23 0.025 258);
+  --garden-mountain-far: oklch(0.2 0.02 258);
+  --garden-sun: oklch(0.82 0.04 250);
+  --garden-sky-light: oklch(0.42 0.05 255);
+  --garden-ground-light: oklch(0.22 0.02 60);
+  --garden-bark: oklch(0.3 0.02 50);
+  --garden-stone: oklch(0.5 0.012 75);
+  --garden-moss: oklch(0.4 0.06 140);
+  --garden-snow: oklch(0.9 0.02 250);
+  --garden-rope: oklch(0.52 0.04 80);
 }
 
 /*

@@ -64,7 +64,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-sticky h-0 print:hidden">
       <div className="frame pt-3">
-        <div className="flex h-15 items-center justify-between gap-4 rounded-full border-2 border-ink bg-paper-raised py-2 pr-2 pl-5 text-ink shadow-rest">
+        <div className="flex h-15 items-center justify-between gap-4 rounded-full border border-line bg-paper-raised py-2 pr-2 pl-5 text-ink">
           <Link
             to="/"
             aria-label={`${profile.name}, home`}

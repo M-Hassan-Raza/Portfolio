@@ -1,4 +1,5 @@
 import type { ReactNode } from "react"
+import { garden, seasons } from "@/lib/garden"
 import { profile } from "#content"
 import { documents } from "@/lib/content/catalog"
 import type { EggId } from "@/lib/quirks"
@@ -630,6 +631,29 @@ const commands: Command[] = [
     run: (_, shell, raw) => {
       if (/barrel\s*roll/.test(raw)) shell.play("roll")
       else shell.print(`zsh: command not found: ${raw.split(" ")[0]}`, "error")
+    },
+  },
+  {
+    names: ["season"],
+    run: (args, shell) => {
+      const wanted = args[0]?.toLowerCase()
+      const known = seasons.find((season) => season === wanted)
+      if (!wanted) {
+        shell.print(`The garden is in ${garden.season()}.`, "soft")
+        shell.print(`usage: season <${seasons.join("|")}>`, "faint")
+        return
+      }
+      if (!known) {
+        shell.print(`season: no such season: ${wanted}`, "error")
+        return
+      }
+      garden.setSeason(known)
+      shell.print(
+        window.location.pathname === "/"
+          ? `${known[0]!.toUpperCase()}${known.slice(1)}. Close this and look.`
+          : `${known[0]!.toUpperCase()}${known.slice(1)}. The garden is on the home page.`,
+        "soft"
+      )
     },
   },
   {

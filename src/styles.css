@@ -1412,3 +1412,14 @@
   font-size: calc(100cqi / (var(--ascii-cols) * var(--ascii-adv)));
   line-height: calc(var(--ascii-adv) * 2);
 }
+
+/* The garden fades into the page at its edges, top and bottom. */
+.garden-mask {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    black 14%,
+    black 82%,
+    transparent 100%
+  );
+}
