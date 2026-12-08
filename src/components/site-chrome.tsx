@@ -3,7 +3,6 @@ import { Link, useRouterState } from "@tanstack/react-router"
 import { ArrowUp, BookOpenText, Keyboard, Menu, Search } from "lucide-react"
 import { Suspense, lazy, useState } from "react"
 import { profile } from "#content"
-import type { Surface } from "@/lib/studio"
 import { cn } from "@/lib/utils"
 import { ThemeToggle } from "./system/theme-toggle"
 import {
@@ -13,12 +12,12 @@ import {
 import { useQuirks } from "./system/quirks"
 import { PillAnchor, PillLink } from "./studio/pill"
 
-export const navItems: { label: string; path: string; block: Surface }[] = [
-  { label: "Work", path: "/projects/", block: "persimmon" },
-  { label: "Writing", path: "/blog/", block: "indigo" },
-  { label: "Open source", path: "/open-source/", block: "moss" },
-  { label: "Books", path: "/books/", block: "straw" },
-  { label: "About", path: "/about/", block: "wisteria" },
+export const navItems: { label: string; path: string }[] = [
+  { label: "Work", path: "/projects/" },
+  { label: "Writing", path: "/blog/" },
+  { label: "Open source", path: "/open-source/" },
+  { label: "Books", path: "/books/" },
+  { label: "About", path: "/about/" },
 ]
 
 function useActivePath() {
@@ -56,12 +55,62 @@ function SearchButton({ className }: { className?: string }) {
   )
 }
 
+/*
+ * One pill sits under the links and glides to the current section, taking
+ * that section's tone on the way. The current link's callback ref measures
+ * it (and keeps measuring while fonts settle), so the pill follows without
+ * an effect. Off any section, the pill fades where it stands.
+ */
+function MainNav({ pathname }: { pathname: string }) {
+  const current = navItems.find((item) => pathname.startsWith(item.path))
+  const follow = (link: HTMLAnchorElement | null) => {
+    const list = link?.closest("ul")
+    if (!link || !list) return
+    const place = () => {
+      list.style.setProperty("--pill-x", `${link.offsetLeft}px`)
+      list.style.setProperty("--pill-w", `${link.offsetWidth}px`)
+    }
+    place()
+    // Glide only after the first placement, so the pill doesn't slide in on load.
+    requestAnimationFrame(() => (list.dataset.pill = ""))
+    const resize = new ResizeObserver(place)
+    resize.observe(link)
+    return () => resize.disconnect()
+  }
+  return (
+    <nav aria-label="Main" className="hidden md:block">
+      <ul
+        data-block={current ? blockForSection(current.path) : undefined}
+        data-on={current ? "" : undefined}
+        className="nav-pills relative flex items-center gap-1"
+      >
+        <li aria-hidden="true" className="nav-pill" />
+        {navItems.map((item) => {
+          const active = item === current
+          return (
+            <li key={item.path}>
+              <Link
+                ref={active ? follow : undefined}
+                to={item.path}
+                aria-current={active ? "page" : undefined}
+                className="relative flex h-10 items-center rounded-full px-3.5 text-[0.9375rem] font-medium text-ink-soft transition-colors duration-200 hover:bg-paper-sunk hover:text-ink aria-[current=page]:text-on-block aria-[current=page]:hover:bg-transparent"
+              >
+                {item.label}
+              </Link>
+            </li>
+          )
+        })}
+      </ul>
+    </nav>
+  )
+}
+
 export function SiteHeader() {
   const pathname = useActivePath()
   return (
     <header className="sticky top-0 z-sticky h-0 print:hidden">
       <div className="frame pt-3">
-        <div className="flex h-15 items-center justify-between gap-4 rounded-full border border-line bg-paper-raised py-2 pr-2 pl-5 text-ink">
+        <div className="header-float flex h-15 items-center justify-between gap-4 rounded-full border border-line bg-paper-raised py-2 pr-2 pl-5 text-ink">
           <Link
             to="/"
             aria-label={`${profile.name}, home`}
@@ -69,25 +118,7 @@ export function SiteHeader() {
           >
             <Wordmark />
           </Link>
-          <nav aria-label="Main" className="hidden md:block">
-            <ul className="flex items-center gap-1">
-              {navItems.map((item) => {
-                const active = pathname.startsWith(item.path)
-                return (
-                  <li key={item.path}>
-                    <Link
-                      to={item.path}
-                      data-block={item.block}
-                      aria-current={active ? "page" : undefined}
-                      className="flex h-10 items-center rounded-full px-3.5 text-[0.9375rem] font-medium text-ink-soft transition-colors duration-200 hover:bg-paper-sunk hover:text-ink aria-[current=page]:bg-block aria-[current=page]:text-on-block"
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                )
-              })}
-            </ul>
-          </nav>
+          <MainNav pathname={pathname} />
           <div className="flex items-center gap-2">
             <SearchButton className="hidden sm:flex" />
             <ThemeToggle />

@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router"
+import { blockForSection } from "@/lib/studio"
 import { ArrowUpRight, Search, X } from "lucide-react"
 import type { CSSProperties } from "react"
 import { Wordmark, navItems } from "./site-chrome"
@@ -9,10 +10,7 @@ import {
 import { MenuSheet, MenuSheetClose } from "./system/menu-sheet"
 import { ThemeToggle } from "./system/theme-toggle"
 
-const items = [
-  ...navItems,
-  { label: "How I work", path: "/contact/", block: "sakura" as const },
-]
+const items = [...navItems, { label: "How I work", path: "/contact/" }]
 
 /** The full-height menu on small screens. Loaded on first open (site-chrome.tsx). */
 export default function MobileMenuSheet({
@@ -55,7 +53,7 @@ export default function MobileMenuSheet({
             {items.map((item, index) => (
               <li
                 key={item.path}
-                data-block={item.block}
+                data-block={blockForSection(item.path)}
                 style={{ "--i": index } as CSSProperties}
                 className="menu-drop border-b border-line"
               >

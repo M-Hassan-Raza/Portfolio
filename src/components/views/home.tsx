@@ -1,5 +1,6 @@
 import { page } from "@/lib/studio"
 import { Link } from "@tanstack/react-router"
+import { ArrowRight } from "lucide-react"
 import { profile } from "#content"
 import type { Document } from "@/lib/content/types"
 import { requireDocument } from "@/lib/content/catalog"
@@ -117,13 +118,19 @@ function Quiet({
 
 function Row({ to, title, note }: { to: string; title: string; note: string }) {
   return (
-    <li className="border-t border-line last:border-b">
+    <li className="border-t border-line transition-colors duration-300 last:border-b hover:border-line-strong">
       <Link
         to={page(to)}
         className="group flex min-h-11 flex-col gap-1 py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-10"
       >
-        <span className="type-h3 group-hover:underline group-hover:decoration-line group-hover:underline-offset-4">
-          {title}
+        <span className="flex items-baseline gap-2 type-h3">
+          <span className="transition-transform duration-500 ease-settle group-hover:translate-x-1 group-focus-visible:translate-x-1">
+            {title}
+          </span>
+          <ArrowRight
+            aria-hidden="true"
+            className="size-4 shrink-0 -translate-x-2 self-center text-ink-faint opacity-0 transition duration-500 ease-settle group-hover:translate-x-1 group-hover:opacity-100 group-focus-visible:translate-x-1 group-focus-visible:opacity-100"
+          />
         </span>
         <span className="text-[0.95rem] text-ink-soft sm:max-w-[22rem] sm:text-right">
           {note}

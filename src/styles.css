@@ -542,6 +542,47 @@
   transition-duration: 90ms;
 }
 
+/* The floating header settles a soft shadow under itself once the page moves. */
+@supports (animation-timeline: scroll()) {
+  .header-float {
+    animation: header-lift linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 140px;
+  }
+}
+@keyframes header-lift {
+  to {
+    box-shadow: var(--shadow-lift);
+  }
+}
+
+/* The nav pill glides to the current section (MainNav in site-chrome.tsx). */
+.nav-pill {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: var(--pill-w, 0);
+  border-radius: 9999px;
+  background: var(--block);
+  opacity: 0;
+  transform: translateX(var(--pill-x, 0));
+  pointer-events: none;
+}
+.nav-pills[data-pill] .nav-pill {
+  transition:
+    transform 520ms var(--ease-settle),
+    width 520ms var(--ease-settle),
+    background-color 520ms ease,
+    opacity 240ms ease;
+}
+.nav-pills[data-on] .nav-pill {
+  opacity: 1;
+}
+/* Off every section it simply goes; there is no tone left to fade in. */
+.nav-pills:not([data-on]) .nav-pill {
+  transition: none;
+}
+
 /* ── Hover floods the row ──────────────────────────────────────────────── */
 .wipe {
   position: relative;
@@ -853,6 +894,7 @@
   .spine,
   .pressable,
   .wipe::before,
+  .nav-pill,
   .ascii-frame {
     transition: opacity 120ms ease !important;
   }
@@ -1153,10 +1195,16 @@
   text-decoration-color: var(--block-text);
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
-  transition: text-decoration-thickness 160ms var(--ease-out-quint);
+  transition:
+    text-decoration-thickness 260ms var(--ease-settle),
+    text-underline-offset 260ms var(--ease-settle),
+    text-decoration-color 260ms ease;
 }
+/* Hover swells the underline into a soft wash of the piece's tone. */
 .prose-site :where(a):not(:where(h2 a, h3 a, h4 a, .not-prose *)):hover {
   text-decoration-thickness: 0.4em;
+  text-decoration-color: var(--block);
+  text-underline-offset: 1px;
   text-decoration-skip-ink: none;
 }
 .prose-site :where(strong) {
@@ -1187,6 +1235,9 @@
   background: var(--paper-sunk);
   border-radius: 0.35em;
   padding: 0.12em 0.4em;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 .prose-site :where(code):not(:where(pre code))::before,
 .prose-site :where(code):not(:where(pre code))::after {
@@ -1211,6 +1262,13 @@
 .prose-site :where(table) {
   font-family: var(--font-sans-family);
   font-size: 0.85em;
+}
+.prose-site .table-scroll {
+  overflow-x: auto;
+  margin-block: 2em;
+}
+.prose-site .table-scroll > table {
+  margin: 0;
 }
 .prose-site :where(th) {
   font-weight: 600;

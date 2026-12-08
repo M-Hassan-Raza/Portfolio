@@ -27,6 +27,14 @@ function ProofList() {
     </ul>
   )
 }
+/** Wide tables scroll inside the column instead of widening the page. */
+function ProseTable(props: ComponentProps<"table">) {
+  return (
+    <div className="table-scroll">
+      <table {...props} />
+    </div>
+  )
+}
 /** Authored covers print at card size, so they use the legible half-density art. */
 function ProseCover(props: ComponentProps<typeof AsciiCover>) {
   return <AsciiCover {...props} asset={coverAsset(props.asset)} />
@@ -37,6 +45,7 @@ const components = {
   OssCount,
   ProofList,
   pre: CodeBlock,
+  table: ProseTable,
 }
 
 /**
