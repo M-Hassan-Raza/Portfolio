@@ -6,7 +6,7 @@ import { ContentBody } from "@/components/content/body"
 import { Settle } from "@/components/studio/motion"
 import { PillAnchor, PillLink } from "@/components/studio/pill"
 import { SectionHeading } from "@/components/studio/section-heading"
-import { TiltCard } from "@/components/studio/tilt-card"
+import { PaperCard } from "@/components/studio/paper-card"
 
 const resumePdf = "/assets/muhammad-hassan-raza-resume.pdf"
 
@@ -35,15 +35,12 @@ export function AboutView({
   document: Extract<Document, { kind: "about" }>
 }) {
   return (
-    <div data-block="violet" className="flex flex-col gap-20 pb-24 sm:gap-28">
+    <div data-block="wisteria" className="flex flex-col gap-20 pb-24 sm:gap-28">
       <header className="surface-block">
         <div className="frame flex flex-col pt-32 pb-14 sm:pt-40 sm:pb-20">
           <div className="flex flex-col gap-6">
             <h1 className="type-label">{document.title}</h1>
-            <p
-              className="text-[clamp(4rem,11vw,10.5rem)] leading-[0.86] font-extrabold tracking-[-0.055em] text-block-deep [font-stretch:86%]"
-              style={{ fontVariationSettings: '"opsz" 96' }}
-            >
+            <p className="text-[clamp(4rem,11vw,10.5rem)] leading-[0.95] font-light tracking-[-0.02em] text-block-deep">
               Hi, I’m Hassan.
             </p>
             <p className="max-w-2xl type-lede">
@@ -79,10 +76,7 @@ export function AboutView({
         <ol className="grid gap-8 md:grid-cols-2 md:gap-x-10 md:gap-y-12">
           {profile.experience.map((entry, index) => (
             <Settle as="li" key={`${entry.title}-${entry.start}`} index={index}>
-              <TiltCard
-                tilt={[-1.5, 1.25, -0.75, 1.75, -1.25][index % 5]}
-                className="flex h-full flex-col gap-3 bg-paper-raised p-6 text-ink sm:p-7"
-              >
+              <PaperCard className="flex h-full flex-col gap-3 bg-paper-raised p-6 text-ink sm:p-7">
                 <p className="flex items-baseline justify-between gap-4">
                   <span className="type-numeral text-[3.5rem] text-block-text">
                     {entry.start.match(/\d{4}/)?.[0] ?? entry.start}
@@ -97,20 +91,20 @@ export function AboutView({
                   {entry.title}
                   <span className="text-ink-soft">, {entry.org}</span>
                 </h3>
-                <p className="font-serif text-[1.02rem] leading-relaxed text-ink-soft">
+                <p className="text-[1.02rem] leading-relaxed text-ink-soft">
                   {entry.summary}
                 </p>
-              </TiltCard>
+              </PaperCard>
             </Settle>
           ))}
         </ol>
-        <p className="max-w-read font-serif text-[1.15rem] text-ink-soft">
+        <p className="max-w-read text-[1.15rem] text-ink-soft">
           {profile.early_roles}
         </p>
       </section>
 
       <section
-        data-block="violet"
+        data-block="wisteria"
         aria-labelledby="record"
         className="surface-block"
       >
@@ -142,25 +136,19 @@ export function AboutView({
         <ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
           {values.map((value, index) => (
             <Settle as="li" key={value.title} index={index}>
-              <TiltCard
-                tiltIndex={index}
-                className="flex h-full flex-col gap-3 bg-paper-raised p-6 text-ink"
-              >
+              <PaperCard className="flex h-full flex-col gap-3 bg-paper-raised p-6 text-ink">
                 <h3 className="type-h3">{value.title}</h3>
-                <p className="font-serif text-[1.02rem] leading-relaxed text-ink-soft">
+                <p className="text-[1.02rem] leading-relaxed text-ink-soft">
                   {value.body}
                 </p>
-              </TiltCard>
+              </PaperCard>
             </Settle>
           ))}
         </ul>
       </section>
 
       <section className="frame grid gap-8 lg:grid-cols-2">
-        <TiltCard
-          tilt={-0.75}
-          className="flex flex-col gap-6 bg-paper-raised p-7 text-ink sm:p-9"
-        >
+        <PaperCard className="flex flex-col gap-6 bg-paper-raised p-7 text-ink sm:p-9">
           <h2 id="teaching" className="type-h2">
             Teaching
           </h2>
@@ -173,7 +161,7 @@ export function AboutView({
                 <p className="font-bold">
                   {entry.title}, {entry.org}
                 </p>
-                <p className="font-serif text-ink-soft">{entry.summary}</p>
+                <p className="text-ink-soft">{entry.summary}</p>
               </li>
             ))}
           </ol>
@@ -186,11 +174,8 @@ export function AboutView({
             More on teaching
             <ArrowRight aria-hidden="true" />
           </PillLink>
-        </TiltCard>
-        <TiltCard
-          tilt={1}
-          className="flex flex-col gap-6 bg-paper-raised p-7 text-ink sm:p-9"
-        >
+        </PaperCard>
+        <PaperCard className="flex flex-col gap-6 bg-paper-raised p-7 text-ink sm:p-9">
           <h2 id="education" className="type-h2">
             Education
           </h2>
@@ -201,9 +186,7 @@ export function AboutView({
                 <p className="font-bold">
                   {entry.degree}, {entry.school}
                 </p>
-                {entry.note && (
-                  <p className="font-serif text-ink-soft">{entry.note}</p>
-                )}
+                {entry.note && <p className="text-ink-soft">{entry.note}</p>}
               </li>
             ))}
           </ul>
@@ -216,7 +199,7 @@ export function AboutView({
             The full resume
             <ArrowRight aria-hidden="true" />
           </PillLink>
-        </TiltCard>
+        </PaperCard>
       </section>
     </div>
   )

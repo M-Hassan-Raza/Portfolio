@@ -63,7 +63,7 @@ export function ThemeToggle({ className }: { className?: string }) {
         data-dark={dark ? "" : undefined}
         data-flipped={flipped ? "" : undefined}
         className={cn(
-          "theme-toggle pressable-flat relative grid size-9 cursor-pointer place-items-center overflow-hidden rounded-full border-[1.5px] border-ink text-ink hover:bg-paper-sunk",
+          "theme-toggle pressable-flat relative grid size-9 cursor-pointer place-items-center overflow-hidden rounded-full border border-line text-ink hover:bg-paper-sunk",
           className
         )}
       >
@@ -89,13 +89,13 @@ export function ThemeToggle({ className }: { className?: string }) {
           onAnimationEnd={() => {
             if (note === "leaving") setNote(null)
           }}
-          className="dizzy-note absolute top-full right-0 mt-4 flex w-max flex-col rounded-[14px] border-2 border-ink bg-paper-raised px-4 py-2.5 text-sm text-ink shadow-small"
+          className="dizzy-note absolute top-full right-0 mt-4 flex w-max flex-col rounded-[14px] border border-line bg-paper-raised px-4 py-2.5 text-sm text-ink shadow-small"
         >
           <span
             aria-hidden="true"
-            className="absolute -top-[9px] right-3 size-4 rotate-45 border-t-2 border-l-2 border-ink bg-paper-raised"
+            className="absolute -top-[9px] right-3 size-4 rotate-45 border-t border-l border-line bg-paper-raised"
           />
-          <span className="font-extrabold">Can't decide? Same.</span>
+          <span className="font-semibold">Can't decide? Same.</span>
           <span className="text-ink-soft">
             Type <span className="font-mono">theme system</span> in the
             terminal.

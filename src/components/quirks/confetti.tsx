@@ -15,7 +15,7 @@ export function Confetti({ onDone }: { onDone: () => void }) {
       const speed = height * (0.55 + Math.random() * 0.5)
       return {
         shape: shapeNames[index % shapeNames.length] ?? "circle",
-        block: blockNames[index % blockNames.length] ?? "tomato",
+        block: blockNames[index % blockNames.length] ?? "persimmon",
         size: 16 + Math.random() * 26,
         x: Math.cos(angle) * speed,
         peak: Math.sin(angle) * speed,

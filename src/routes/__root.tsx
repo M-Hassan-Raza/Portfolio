@@ -9,7 +9,6 @@ import { ContentBody } from "@/components/content/body"
 import { preferencesBootScript } from "@/lib/preferences"
 import { deviceBootScript, enterBootScript } from "@/lib/boot"
 import appCss from "../styles.css?url"
-import bricolageLatin from "@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2?url"
 
 export const Route = createRootRoute({
   head: () => ({
@@ -20,12 +19,12 @@ export const Route = createRootRoute({
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      // Every page sets its headline and body in Bricolage. Preloading the
-      // Latin file starts it with the stylesheet instead of after it, so the
-      // fallback-to-Bricolage swap lands sooner on slow connections.
+      // Every page is set in Satoshi. Preloading it starts the download with
+      // the stylesheet instead of after it, so the fallback swap lands sooner
+      // on slow connections.
       {
         rel: "preload",
-        href: bricolageLatin,
+        href: "/fonts/Satoshi-Variable.woff2",
         as: "font",
         type: "font/woff2",
         crossOrigin: "anonymous",

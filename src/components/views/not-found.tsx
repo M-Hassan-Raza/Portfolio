@@ -5,13 +5,16 @@ import { pillVariants } from "@/components/studio/pill"
 import { Scribble } from "@/components/studio/scribble"
 
 /**
- * A tomato block, a 404 as wide as the page, and one ink circle drawing
+ * A persimmon block, a 404 as wide as the page, and one ink circle drawing
  * itself round it. Plain anchors and a CSS-only draw, so the same markup
  * works in the standalone, script-free 404.html.
  */
 export function NotFoundView({ body }: { body?: ReactNode }) {
   return (
-    <section data-block="tomato" className="surface-block flex flex-1 flex-col">
+    <section
+      data-block="persimmon"
+      className="surface-block flex flex-1 flex-col"
+    >
       <div className="frame flex flex-col gap-10 pt-32 pb-20 sm:pt-36">
         <div className="relative px-[4%] text-block-deep">
           <FitText text="404" rise />
@@ -42,7 +45,7 @@ export function NotFoundView({ body }: { body?: ReactNode }) {
             </div>
           </div>
           {body && (
-            <div className="-rotate-1 rounded-xl border-2 border-ink bg-paper-raised p-6 text-ink shadow-rest sm:p-8">
+            <div className="rounded-xl border border-line bg-paper-raised p-6 text-ink shadow-rest sm:p-8">
               {body}
             </div>
           )}

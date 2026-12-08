@@ -14,11 +14,11 @@ import { useQuirks } from "./system/quirks"
 import { PillAnchor, PillLink } from "./studio/pill"
 
 export const navItems: { label: string; path: string; block: Surface }[] = [
-  { label: "Work", path: "/projects/", block: "tomato" },
-  { label: "Writing", path: "/blog/", block: "ultramarine" },
-  { label: "Open source", path: "/open-source/", block: "grass" },
-  { label: "Books", path: "/books/", block: "lemon" },
-  { label: "About", path: "/about/", block: "violet" },
+  { label: "Work", path: "/projects/", block: "persimmon" },
+  { label: "Writing", path: "/blog/", block: "indigo" },
+  { label: "Open source", path: "/open-source/", block: "moss" },
+  { label: "Books", path: "/books/", block: "straw" },
+  { label: "About", path: "/about/", block: "wisteria" },
 ]
 
 function useActivePath() {
@@ -27,10 +27,7 @@ function useActivePath() {
 
 export function Wordmark() {
   return (
-    <span
-      className="text-[1.3rem] leading-none font-extrabold tracking-[-0.045em] [font-stretch:90%]"
-      style={{ fontVariationSettings: '"opsz" 48' }}
-    >
+    <span className="text-[1.3rem] leading-none font-medium tracking-[-0.03em]">
       Hassan Raza
     </span>
   )
@@ -47,7 +44,7 @@ function SearchButton({ className }: { className?: string }) {
       aria-label="Search the site"
       aria-keyshortcuts="Meta+K"
       className={cn(
-        "pressable-flat flex h-9 cursor-pointer items-center gap-2 rounded-full border-[1.5px] border-ink pr-1.5 pl-3 text-sm font-semibold text-ink hover:bg-paper-sunk",
+        "pressable-flat flex h-9 cursor-pointer items-center gap-2 rounded-full border border-line pr-1.5 pl-3 text-sm font-semibold text-ink hover:bg-paper-sunk",
         className
       )}
     >
@@ -223,7 +220,7 @@ export function SiteFooter() {
   const section = blockForSection(pathname)
   return (
     <footer
-      data-block={section === "ink" ? "tomato" : section}
+      data-block={section === "ink" ? "persimmon" : section}
       className="print-scope flex flex-col gap-14 border-t-2 border-footer-rule bg-ink-fixed pt-16 pb-12 text-paper-fixed print:hidden"
     >
       <div className="frame grid gap-12 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
@@ -274,7 +271,7 @@ export function SiteFooter() {
         ))}
       </div>
       <div className="frame flex flex-wrap items-center justify-between gap-4 text-sm">
-        <p>Made in Lahore. Set in Bricolage Grotesque and Fraunces.</p>
+        <p>Made in Lahore.</p>
         <FooterTools />
       </div>
     </footer>

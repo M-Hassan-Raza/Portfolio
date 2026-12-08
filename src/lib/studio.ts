@@ -4,30 +4,30 @@
  */
 
 export const blockNames = [
-  "tomato",
-  "ultramarine",
-  "grass",
-  "lemon",
-  "violet",
-  "pink",
+  "persimmon",
+  "indigo",
+  "moss",
+  "straw",
+  "wisteria",
+  "sakura",
 ] as const
 export type BlockName = (typeof blockNames)[number]
 export type Surface = BlockName | "paper" | "ink"
 
-/** Section colour: work tomato, writing ultramarine, open source grass, books lemon, about violet, contact pink. */
+/** Section colour: work persimmon, writing indigo, open source moss, books straw, about wisteria, contact sakura. */
 const sectionPrefixes: [string, Surface][] = [
-  ["/projects/", "tomato"],
-  ["/blog/", "ultramarine"],
-  ["/archives/", "ultramarine"],
-  ["/tags/", "ultramarine"],
-  ["/categories/", "ultramarine"],
-  ["/search/", "ultramarine"],
-  ["/open-source/", "grass"],
-  ["/books/", "lemon"],
-  ["/about/", "violet"],
-  ["/resume/", "violet"],
-  ["/teaching/", "violet"],
-  ["/contact/", "pink"],
+  ["/projects/", "persimmon"],
+  ["/blog/", "indigo"],
+  ["/archives/", "indigo"],
+  ["/tags/", "indigo"],
+  ["/categories/", "indigo"],
+  ["/search/", "indigo"],
+  ["/open-source/", "moss"],
+  ["/books/", "straw"],
+  ["/about/", "wisteria"],
+  ["/resume/", "wisteria"],
+  ["/teaching/", "wisteria"],
+  ["/contact/", "sakura"],
 ]
 
 export function blockForSection(pathname: string): Surface {
@@ -49,27 +49,23 @@ export function hashOf(text: string) {
 
 /** Hand-picked where it matters; everything else is a stable hash of the path. */
 const curated: Record<string, BlockName> = {
-  "/projects/obelisk/": "ultramarine",
-  "/projects/polaris/": "lemon",
-  "/projects/october/": "pink",
-  "/projects/anatomia/": "grass",
-  "/projects/risq/": "tomato",
-  "/projects/bonnet/": "violet",
-  "/blog/war-stories-from-production/": "tomato",
-  "/blog/langgraph-multi-agent-middleware/": "violet",
-  "/blog/llms-cant-save-bad-ux/": "pink",
-  "/blog/best-way-to-learn-a-codebase/": "grass",
+  "/projects/obelisk/": "indigo",
+  "/projects/polaris/": "straw",
+  "/projects/october/": "sakura",
+  "/projects/anatomia/": "moss",
+  "/projects/risq/": "persimmon",
+  "/projects/bonnet/": "wisteria",
+  "/blog/war-stories-from-production/": "persimmon",
+  "/blog/langgraph-multi-agent-middleware/": "wisteria",
+  "/blog/llms-cant-save-bad-ux/": "sakura",
+  "/blog/best-way-to-learn-a-codebase/": "moss",
 }
 
 /** The block a single piece (essay, project) wears everywhere it appears. */
 export function blockFor(key: string): BlockName {
-  return curated[key] ?? blockNames[hashOf(key) % blockNames.length] ?? "tomato"
-}
-
-/** The fixed tilt sequence. Cards pick by index, never by chance. */
-const tilts = [-2.5, 1.5, -1, 2.5, -1.75, 2] as const
-export function tiltAt(index: number) {
-  return tilts[index % tilts.length] ?? 0
+  return (
+    curated[key] ?? blockNames[hashOf(key) % blockNames.length] ?? "persimmon"
+  )
 }
 
 /** Widens a literal site path for router links that point at content pages. */

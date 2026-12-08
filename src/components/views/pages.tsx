@@ -23,7 +23,7 @@ import { useCopy } from "@/components/system/copy"
 import { BlockHero } from "@/components/studio/block-hero"
 import { PillAnchor } from "@/components/studio/pill"
 import { MetaPill, Stamp } from "@/components/studio/tag"
-import { TiltCard, TiltCardAnchor } from "@/components/studio/tilt-card"
+import { PaperCard, PaperCardAnchor } from "@/components/studio/paper-card"
 import { ReadingLayout } from "./article"
 
 /** Any plain page: a block in its section's colour and a calm reading column. */
@@ -70,14 +70,14 @@ function CopyEmail({ email }: { email: string }) {
     <div className="flex flex-wrap items-center gap-4">
       <a
         href={`mailto:${email}`}
-        className="text-[clamp(2rem,5vw+0.5rem,4.25rem)] leading-none font-extrabold tracking-[-0.045em] [font-stretch:90%] underline decoration-[0.08em] underline-offset-[0.14em] hover:decoration-[0.16em]"
+        className="text-[clamp(2rem,5vw+0.5rem,4.25rem)] leading-none font-light tracking-[-0.02em] underline decoration-[0.08em] underline-offset-[0.14em] hover:decoration-[0.16em]"
       >
         {email}
       </a>
       <button
         type="button"
         onClick={() => void copy(email, "Email copied")}
-        className="pressable grid size-13 cursor-pointer place-items-center rounded-full border-2 border-ink bg-paper-raised text-ink"
+        className="pressable grid size-13 cursor-pointer place-items-center rounded-full border border-line bg-paper-raised text-ink"
         aria-label={copied ? "Email copied" : "Copy email address"}
       >
         {copied ? (
@@ -113,9 +113,9 @@ const elsewhere = [
 
 export function ContactView({ document }: { document: Document }) {
   return (
-    <div data-block="pink" className="flex flex-col gap-16 pb-24 sm:gap-24">
+    <div data-block="sakura" className="flex flex-col gap-16 pb-24 sm:gap-24">
       <BlockHero
-        block="pink"
+        block="sakura"
         title={document.title}
         size="xl"
         lede={document.description}
@@ -128,23 +128,22 @@ export function ContactView({ document }: { document: Document }) {
           <CopyEmail email={profile.email} />
         </div>
         <ul className="grid gap-6 sm:grid-cols-3">
-          {elsewhere.map((item, index) => (
+          {elsewhere.map((item) => (
             <li key={item.label}>
-              <TiltCardAnchor
+              <PaperCardAnchor
                 href={item.href}
-                tiltIndex={index}
                 className="flex h-full items-start justify-between gap-4 bg-paper-raised p-6 text-ink"
               >
                 <span className="flex flex-col gap-1.5">
                   <span className="type-h3">{item.label}</span>
-                  <span className="font-serif text-ink-soft">{item.note}</span>
+                  <span className="text-ink-soft">{item.note}</span>
                 </span>
                 <item.icon
                   aria-hidden="true"
                   className="size-5 shrink-0"
                   strokeWidth={2.4}
                 />
-              </TiltCardAnchor>
+              </PaperCardAnchor>
             </li>
           ))}
         </ul>
@@ -158,8 +157,12 @@ export function ContactView({ document }: { document: Document }) {
 
 export function ResumeView({ document }: { document: Document }) {
   return (
-    <div data-block="violet" className="flex flex-col gap-16 pb-24 sm:gap-20">
-      <BlockHero block="violet" title={document.title} lede={profile.now.scope}>
+    <div data-block="wisteria" className="flex flex-col gap-16 pb-24 sm:gap-20">
+      <BlockHero
+        block="wisteria"
+        title={document.title}
+        lede={profile.now.scope}
+      >
         <PillAnchor
           href="/assets/muhammad-hassan-raza-resume.pdf"
           size="lg"
@@ -174,12 +177,9 @@ export function ResumeView({ document }: { document: Document }) {
       </BlockHero>
       <div className="frame grid gap-12 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-16">
         <aside className="lg:sticky lg:top-28 lg:self-start">
-          <TiltCard
-            tilt={-1}
-            className="flex flex-col gap-4 bg-paper-raised p-6 text-ink"
-          >
+          <PaperCard className="flex flex-col gap-4 bg-paper-raised p-6 text-ink">
             <p className="type-h3">{profile.name}</p>
-            <p className="font-serif text-ink-soft">
+            <p className="text-ink-soft">
               {profile.now.role}, {profile.now.org}
             </p>
             <ul className="flex flex-col gap-2.5 text-sm font-semibold">
@@ -215,7 +215,7 @@ export function ResumeView({ document }: { document: Document }) {
                 </a>
               </li>
             </ul>
-          </TiltCard>
+          </PaperCard>
         </aside>
         <div className="flex min-w-0 flex-col gap-14">
           {document.hasBody && (
@@ -237,17 +237,17 @@ export function ResumeView({ document }: { document: Document }) {
                     <h3 className="type-h3">
                       {entry.title}, {entry.org}
                     </h3>
-                    <p className="font-serif leading-relaxed text-ink-soft">
+                    <p className="leading-relaxed text-ink-soft">
                       {entry.summary}
                     </p>
                   </div>
                 </li>
               ))}
             </ol>
-            <p className="font-serif text-ink-soft">{profile.early_roles}</p>
+            <p className="text-ink-soft">{profile.early_roles}</p>
           </ResumeSection>
           <ResumeSection title="Open source">
-            <p className="font-serif text-ink-soft">
+            <p className="text-ink-soft">
               {ossStats.merged} merged pull requests across {ossStats.projects}{" "}
               projects.{" "}
               <Link
@@ -268,7 +268,7 @@ export function ResumeView({ document }: { document: Document }) {
                   <p className="type-label text-ink-soft tabular">
                     {entry.start} to {entry.end}
                   </p>
-                  <p className="font-serif text-ink-soft">
+                  <p className="text-ink-soft">
                     <span className="font-sans font-bold text-ink">
                       {entry.title}, {entry.org}.
                     </span>{" "}
@@ -286,7 +286,7 @@ export function ResumeView({ document }: { document: Document }) {
                   className="grid gap-2 sm:grid-cols-[9rem_1fr] sm:gap-6"
                 >
                   <p className="type-label text-ink-soft">{entry.dates}</p>
-                  <p className="font-serif text-ink-soft">
+                  <p className="text-ink-soft">
                     <span className="font-sans font-bold text-ink">
                       {entry.degree}, {entry.school}.
                     </span>{" "}
@@ -312,9 +312,9 @@ export function ResumeView({ document }: { document: Document }) {
           </ResumeSection>
           <ResumeSection title="Awards">
             <ul className="flex flex-wrap gap-4">
-              {profile.awards.map((award, index) => (
+              {profile.awards.map((award) => (
                 <li key={award}>
-                  <Stamp rotate={index % 2 === 0 ? -2.5 : 2}>{award}</Stamp>
+                  <Stamp>{award}</Stamp>
                 </li>
               ))}
             </ul>

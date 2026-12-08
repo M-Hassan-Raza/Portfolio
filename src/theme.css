@@ -1,20 +1,30 @@
 /*
- * Direction: Mix. Editorial's loud colour blocks, playful's chunky type and
- * sticker cards. Cream paper and near-black ink everywhere, six saturated
- * blocks for sections and pieces. Paper and ink swap in dark mode; the
- * blocks never do. Every colour the site uses is a name in this file.
+ * Direction: a quiet garden. Washi paper and sumi ink, Satoshi throughout,
+ * and six muted traditional tones for sections and pieces: persimmon,
+ * indigo, moss, straw, wisteria and sakura. Paper and ink swap in dark
+ * mode. Every colour the site uses is a name in this file.
  */
-@import "@fontsource-variable/bricolage-grotesque/standard.css";
-@import "@fontsource-variable/fraunces/full.css";
-@import "@fontsource-variable/fraunces/full-italic.css";
+/* Satoshi, self-hosted (scripts/fetch-fonts.sh puts it in static/fonts). */
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/Satoshi-Variable.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/Satoshi-VariableItalic.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: italic;
+  font-display: swap;
+}
 /* Only downloaded when a visitor turns on the hyperlegible font. */
 @import "@fontsource-variable/atkinson-hyperlegible-next/index.css";
 
 :root {
-  --font-sans-family:
-    "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans-family: "Satoshi", ui-sans-serif, system-ui, sans-serif;
   --font-heading-family: var(--font-sans-family);
-  --font-serif-family: "Fraunces Variable", ui-serif, Georgia, serif;
   /* Code blocks only. The design itself never sets mono. */
   --font-mono-family:
     ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
@@ -40,48 +50,49 @@
   --ink-fixed: oklch(0.19 0.008 55);
   --ink-fixed-soft: oklch(0.36 0.012 58);
 
-  /* ── Six blocks: block / deep (type on block) / tint / on / text ───── */
-  --tomato: oklch(0.66 0.23 34);
-  --tomato-deep: oklch(0.36 0.14 33);
-  --tomato-tint: oklch(0.92 0.05 35);
-  --on-tomato: var(--ink-fixed);
-  --tomato-text: oklch(0.56 0.22 34);
+  /* ── Six tones: block / deep (type on block) / tint / on / text ────── */
+  --persimmon: oklch(0.74 0.085 50);
+  --persimmon-deep: oklch(0.38 0.07 45);
+  --persimmon-tint: oklch(0.945 0.022 55);
+  --on-persimmon: var(--ink-fixed);
+  --persimmon-text: oklch(0.52 0.1 45);
 
-  --ultramarine: oklch(0.47 0.29 268);
-  --ultramarine-deep: oklch(0.24 0.14 270);
-  --ultramarine-tint: oklch(0.9 0.05 275);
-  --on-ultramarine: var(--paper-fixed);
-  --ultramarine-text: oklch(0.47 0.29 268);
+  --indigo: oklch(0.5 0.065 255);
+  --indigo-deep: oklch(0.27 0.05 258);
+  --indigo-tint: oklch(0.935 0.018 250);
+  --on-indigo: var(--paper-fixed);
+  --indigo-text: oklch(0.45 0.075 255);
 
-  --grass: oklch(0.72 0.18 152);
-  --grass-deep: oklch(0.3 0.08 152);
-  --grass-tint: oklch(0.94 0.06 155);
-  --on-grass: var(--ink-fixed);
-  --grass-text: oklch(0.5 0.14 152);
+  --moss: oklch(0.72 0.06 135);
+  --moss-deep: oklch(0.33 0.045 138);
+  --moss-tint: oklch(0.945 0.022 135);
+  --on-moss: var(--ink-fixed);
+  --moss-text: oklch(0.47 0.07 140);
 
-  --lemon: oklch(0.93 0.17 102);
-  --lemon-deep: oklch(0.38 0.08 95);
-  --lemon-tint: oklch(0.97 0.07 102);
-  --on-lemon: var(--ink-fixed);
-  --lemon-text: oklch(0.5 0.1 95);
+  --straw: oklch(0.88 0.05 88);
+  --straw-deep: oklch(0.4 0.045 82);
+  --straw-tint: oklch(0.965 0.022 90);
+  --on-straw: var(--ink-fixed);
+  --straw-text: oklch(0.5 0.06 80);
 
-  --violet: oklch(0.47 0.25 290);
-  --violet-deep: oklch(0.23 0.13 290);
-  --violet-tint: oklch(0.9 0.05 295);
-  --on-violet: var(--paper-fixed);
-  --violet-text: oklch(0.47 0.25 290);
+  --wisteria: oklch(0.7 0.055 300);
+  --wisteria-deep: oklch(0.32 0.05 300);
+  --wisteria-tint: oklch(0.945 0.018 300);
+  --on-wisteria: var(--ink-fixed);
+  --wisteria-text: oklch(0.5 0.075 300);
 
-  --pink: oklch(0.77 0.2 340);
-  --pink-deep: oklch(0.4 0.17 345);
-  --pink-tint: oklch(0.93 0.05 340);
-  --on-pink: var(--ink-fixed);
-  --pink-text: oklch(0.55 0.22 345);
+  --sakura: oklch(0.86 0.045 350);
+  --sakura-deep: oklch(0.42 0.07 352);
+  --sakura-tint: oklch(0.955 0.018 350);
+  --on-sakura: var(--ink-fixed);
+  --sakura-text: oklch(0.55 0.09 352);
 
   /* Scribbles are ink on paper and the block's deep shade on a block. */
   --pop: var(--ink);
   --ring-soft: var(--line);
-  /* Hard sticker shadow: always ink, so it swaps with the theme. */
-  --sticker-shade: var(--ink);
+  /* Soft shade under lifted paper. */
+  --shade: oklch(0.3 0.02 60 / 0.28);
+  --shade-soft: oklch(0.3 0.02 60 / 0.08);
   --overlay: oklch(0.19 0.008 55 / 0.55);
   /* The footer is always ink; at night it needs a rule to part from the page. */
   --footer-rule: var(--ink-fixed);
@@ -119,11 +130,11 @@
 
   --destructive: oklch(0.55 0.22 30);
   --destructive-foreground: var(--paper-fixed);
-  --destructive-tint: var(--tomato-tint);
+  --destructive-tint: var(--persimmon-tint);
   --destructive-tint-hover: oklch(0.88 0.07 35);
-  --destructive-ring: var(--tomato);
-  --destructive-border: var(--tomato);
-  --destructive-soft-foreground: var(--tomato-deep);
+  --destructive-ring: var(--persimmon);
+  --destructive-border: var(--persimmon);
+  --destructive-soft-foreground: var(--persimmon-deep);
 
   --border: var(--line);
   --border-soft: var(--line);
@@ -145,10 +156,10 @@
   --signal: var(--ink);
   --signal-foreground: var(--paper);
   --signal-hover: var(--ink-hover);
-  --signal-tint: var(--lemon-tint);
+  --signal-tint: var(--straw-tint);
   --signal-tint-foreground: var(--ink-fixed);
 
-  --selection: var(--lemon);
+  --selection: var(--straw);
   --selection-foreground: var(--ink-fixed);
   --grid-line: var(--line);
   --code-surface: var(--paper-sunk);
@@ -157,20 +168,21 @@
   --shiki-foreground: var(--code-foreground);
   --shiki-background: var(--code-surface);
   --shiki-token-comment: var(--ink-faint);
-  --shiki-token-keyword: var(--violet-text);
-  --shiki-token-constant: var(--ultramarine-text);
-  --shiki-token-string: var(--grass-text);
-  --shiki-token-string-expression: var(--grass-text);
-  --shiki-token-function: var(--tomato-text);
+  --shiki-token-keyword: var(--wisteria-text);
+  --shiki-token-constant: var(--indigo-text);
+  --shiki-token-string: var(--moss-text);
+  --shiki-token-string-expression: var(--moss-text);
+  --shiki-token-function: var(--persimmon-text);
   --shiki-token-parameter: var(--ink-soft);
   --shiki-token-punctuation: var(--ink-faint);
-  --shiki-token-link: var(--ultramarine-text);
+  --shiki-token-link: var(--indigo-text);
 
   --ascii-ink: var(--ink);
   --ascii-ink-accent: var(--ink);
   --ascii-faint: var(--ink-faint);
-  --ascii-plate: var(--ink-fixed);
-  --ascii-plate-ink: var(--paper-fixed);
+  /* Photo covers print faintly, like pencil on washi. */
+  --ascii-plate: var(--paper-sunk);
+  --ascii-plate-ink: var(--ink-soft);
   --ascii-wght: 460;
   --ascii-blend: multiply;
   --ascii-mask: none;
@@ -218,27 +230,28 @@
   --line: oklch(0.32 0.01 55);
   --line-strong: oklch(0.42 0.012 60);
 
-  --tomato: oklch(0.64 0.23 33);
-  --tomato-tint: oklch(0.23 0.06 33);
-  --tomato-text: oklch(0.7 0.19 35);
-  --ultramarine: oklch(0.5 0.28 268);
-  --ultramarine-tint: oklch(0.22 0.09 272);
-  --ultramarine-text: oklch(0.72 0.14 272);
-  --grass: oklch(0.7 0.17 152);
-  --grass-tint: oklch(0.24 0.05 155);
-  --grass-text: oklch(0.78 0.15 152);
-  --lemon: oklch(0.89 0.16 102);
-  --lemon-tint: oklch(0.27 0.05 100);
-  --lemon-text: oklch(0.9 0.15 102);
-  --violet: oklch(0.52 0.24 290);
-  --violet-tint: oklch(0.21 0.08 292);
-  --violet-text: oklch(0.74 0.14 292);
-  --pink: oklch(0.74 0.19 340);
-  --pink-tint: oklch(0.24 0.07 340);
-  --pink-text: oklch(0.8 0.15 340);
+  --persimmon: oklch(0.62 0.075 50);
+  --persimmon-tint: oklch(0.26 0.03 50);
+  --persimmon-text: oklch(0.76 0.08 50);
+  --indigo: oklch(0.46 0.06 255);
+  --indigo-tint: oklch(0.25 0.03 255);
+  --indigo-text: oklch(0.76 0.06 255);
+  --moss: oklch(0.6 0.055 135);
+  --moss-tint: oklch(0.26 0.025 135);
+  --moss-text: oklch(0.76 0.06 135);
+  --straw: oklch(0.76 0.05 88);
+  --straw-tint: oklch(0.28 0.025 88);
+  --straw-text: oklch(0.84 0.06 88);
+  --wisteria: oklch(0.58 0.05 300);
+  --wisteria-tint: oklch(0.25 0.025 300);
+  --wisteria-text: oklch(0.77 0.06 300);
+  --sakura: oklch(0.74 0.045 350);
+  --sakura-tint: oklch(0.27 0.025 350);
+  --sakura-text: oklch(0.82 0.06 352);
 
   --overlay: oklch(0.08 0.004 55 / 0.72);
-  --sticker-shade: var(--ink);
+  --shade: oklch(0.02 0 0 / 0.6);
+  --shade-soft: oklch(0.02 0 0 / 0.3);
   --pop: var(--ink);
   --ring-soft: var(--line);
   --footer-rule: var(--line-strong);
@@ -266,8 +279,8 @@
 /*
  * One mechanism for per-section and per-piece colour: set data-block on any
  * element and everything inside can say bg-block, text-block-deep, ...
- * Work tomato, writing ultramarine, open source grass, books lemon,
- * about violet, contact pink. Each essay and project wears its own.
+ * Work persimmon, writing indigo, open source moss, books straw,
+ * about wisteria, contact sakura. Each essay and project wears its own.
  */
 :root,
 [data-block="ink"] {
@@ -289,52 +302,52 @@
   --on-block: var(--ink);
   --block-text: var(--ink);
 }
-[data-block="tomato"] {
-  --block: var(--tomato);
-  --block-deep: var(--tomato-deep);
-  --block-tint: var(--tomato-tint);
-  --on-block: var(--on-tomato);
-  --block-text: var(--tomato-text);
+[data-block="persimmon"] {
+  --block: var(--persimmon);
+  --block-deep: var(--persimmon-deep);
+  --block-tint: var(--persimmon-tint);
+  --on-block: var(--on-persimmon);
+  --block-text: var(--persimmon-text);
 }
-[data-block="ultramarine"] {
-  --block: var(--ultramarine);
-  --block-deep: var(--ultramarine-deep);
-  --block-tint: var(--ultramarine-tint);
-  --on-block: var(--on-ultramarine);
-  --block-text: var(--ultramarine-text);
+[data-block="indigo"] {
+  --block: var(--indigo);
+  --block-deep: var(--indigo-deep);
+  --block-tint: var(--indigo-tint);
+  --on-block: var(--on-indigo);
+  --block-text: var(--indigo-text);
 }
-[data-block="grass"] {
-  --block: var(--grass);
-  --block-deep: var(--grass-deep);
-  --block-tint: var(--grass-tint);
-  --on-block: var(--on-grass);
-  --block-text: var(--grass-text);
+[data-block="moss"] {
+  --block: var(--moss);
+  --block-deep: var(--moss-deep);
+  --block-tint: var(--moss-tint);
+  --on-block: var(--on-moss);
+  --block-text: var(--moss-text);
 }
-[data-block="lemon"] {
-  --block: var(--lemon);
-  --block-deep: var(--lemon-deep);
-  --block-tint: var(--lemon-tint);
-  --on-block: var(--on-lemon);
-  --block-text: var(--lemon-text);
+[data-block="straw"] {
+  --block: var(--straw);
+  --block-deep: var(--straw-deep);
+  --block-tint: var(--straw-tint);
+  --on-block: var(--on-straw);
+  --block-text: var(--straw-text);
 }
-[data-block="violet"] {
-  --block: var(--violet);
-  --block-deep: var(--violet-deep);
-  --block-tint: var(--violet-tint);
-  --on-block: var(--on-violet);
-  --block-text: var(--violet-text);
+[data-block="wisteria"] {
+  --block: var(--wisteria);
+  --block-deep: var(--wisteria-deep);
+  --block-tint: var(--wisteria-tint);
+  --on-block: var(--on-wisteria);
+  --block-text: var(--wisteria-text);
 }
-[data-block="pink"] {
-  --block: var(--pink);
-  --block-deep: var(--pink-deep);
-  --block-tint: var(--pink-tint);
-  --on-block: var(--on-pink);
-  --block-text: var(--pink-text);
+[data-block="sakura"] {
+  --block: var(--sakura);
+  --block-deep: var(--sakura-deep);
+  --block-tint: var(--sakura-tint);
+  --on-block: var(--on-sakura);
+  --block-text: var(--sakura-text);
 }
 
 /*
  * Anything printed on a block (cards, buttons, spines) is cream paper and
- * near-black ink in both themes, the way a sticker on a painted wall would be.
+ * near-black ink in both themes, like paper laid on a painted wall.
  */
 .surface-block,
 .print-scope {
@@ -347,7 +360,8 @@
   --ink-soft: var(--ink-fixed-soft);
   --ink-faint: oklch(0.5 0.014 62);
   --line: oklch(0.85 0.016 80);
-  --sticker-shade: var(--ink-fixed);
+  --shade: oklch(0.3 0.02 60 / 0.28);
+  --shade-soft: oklch(0.3 0.02 60 / 0.08);
   --ascii-blend: multiply;
   --ink-tone: oklch(0.58 0.012 60);
 }
@@ -377,9 +391,8 @@
   }
 }
 
-/* Atkinson Hyperlegible replaces both the grotesque and the serif. */
+/* Atkinson Hyperlegible replaces Satoshi everywhere. */
 :root[data-font="legible"] {
   --font-sans-family:
     "Atkinson Hyperlegible Next Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-serif-family: var(--font-sans-family);
 }

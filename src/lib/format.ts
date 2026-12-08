@@ -54,11 +54,6 @@ export function formatLahoreTime(date: Date) {
   return lahoreTime.format(date)
 }
 
-/** "01", "02" ... for index columns that encode a real order. */
-export function padIndex(index: number, width = 2) {
-  return String(index).padStart(width, "0")
-}
-
 /** Groups items by a key while keeping first-seen order. */
 export function groupBy<T>(items: readonly T[], key: (item: T) => string) {
   const groups = new Map<string, T[]>()

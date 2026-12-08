@@ -27,7 +27,7 @@ export function SearchView({
         <label htmlFor="site-search" className="type-label text-ink-soft">
           Search writing and work
         </label>
-        <div className="flex h-16 items-center gap-3 rounded-full border-2 border-ink bg-paper-raised px-6 shadow-rest focus-within:shadow-lift focus-within:outline-3 focus-within:outline-offset-3 focus-within:outline-ring">
+        <div className="flex h-16 items-center gap-3 rounded-full border border-line bg-paper-raised px-6 shadow-rest focus-within:shadow-lift focus-within:outline-3 focus-within:outline-offset-3 focus-within:outline-ring">
           <Search
             aria-hidden="true"
             className="size-5 shrink-0 text-ink-soft"
@@ -43,13 +43,13 @@ export function SearchView({
           />
         </div>
       </div>
-      <p role="status" className="font-serif text-lg text-ink-soft">
+      <p role="status" className="text-lg text-ink-soft">
         {query.trim()
           ? `${results.length} ${results.length === 1 ? "result" : "results"} for “${query.trim()}”`
           : "Type a word. Project names work well."}
       </p>
       {query.trim() && results.length === 0 ? (
-        <EmptyBlock block="ultramarine" title="Nothing. Yet.">
+        <EmptyBlock block="indigo" title="Nothing. Yet.">
           Nothing matches that. Try a project name.
         </EmptyBlock>
       ) : (
@@ -73,7 +73,7 @@ export function SearchView({
                   {item.date ? ` · ${formatDate(item.date)}` : ""}
                 </span>
                 <h2 className="type-h3 text-[1.6rem]">{item.title}</h2>
-                <p className="wipe-soft line-clamp-2 font-serif text-ink-soft">
+                <p className="wipe-soft line-clamp-2 text-ink-soft">
                   {item.description}
                 </p>
               </Link>

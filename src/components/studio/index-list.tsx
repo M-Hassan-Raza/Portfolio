@@ -24,7 +24,7 @@ export type IndexRow = {
 
 /**
  * Titles stacked tight between ink rules. Hovering (or focusing) a row floods
- * it with that piece's own colour and floats its cover, as a tilted sticker,
+ * it with that piece's own colour and floats its cover, as a small paper card,
  * near the cursor. Touch devices just tap through.
  *
  * Hover only re-renders the floating cover, never the rows, and the cover is
@@ -120,7 +120,7 @@ export function IndexList({
           )}
         >
           {active?.cover && (
-            <div className="-rotate-3 rounded-xl border-2 border-ink bg-paper-raised p-1.5 shadow-rest">
+            <div className="rounded-xl border border-line bg-paper-raised p-1.5 shadow-rest">
               <CoverFrame
                 asset={active.cover}
                 alt={active.label}
@@ -154,10 +154,9 @@ const Row = memo(function IndexListRow({
           className={cn(
             "flex min-w-0 items-start gap-2",
             size === "large"
-              ? "text-[clamp(1.9rem,3.4vw+0.6rem,3.5rem)] leading-[0.98] font-extrabold tracking-[-0.04em] [font-stretch:90%]"
-              : "text-[clamp(1.35rem,1.4vw+0.8rem,1.9rem)] leading-[1.1] font-bold tracking-[-0.03em] [font-stretch:94%]"
+              ? "text-[clamp(1.9rem,3.4vw+0.6rem,3.5rem)] leading-[0.98] font-light tracking-[-0.02em]"
+              : "text-[clamp(1.35rem,1.4vw+0.8rem,1.9rem)] leading-[1.1] font-bold tracking-[-0.02em]"
           )}
-          style={{ fontVariationSettings: '"opsz" 72' }}
         >
           <span className="min-w-0 text-balance">{row.title}</span>
           {row.year && (
@@ -174,7 +173,7 @@ const Row = memo(function IndexListRow({
               </span>
             )}
             {row.note && (
-              <span className="wipe-soft max-w-[36ch] font-serif text-[0.975rem] leading-snug text-ink-soft">
+              <span className="wipe-soft max-w-[36ch] text-[0.975rem] leading-snug text-ink-soft">
                 {row.note}
               </span>
             )}

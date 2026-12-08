@@ -37,7 +37,7 @@ export function CoverFrame({
     <div
       data-block={block}
       className={cn(
-        "relative grid place-items-center overflow-hidden rounded-lg border-2 border-ink",
+        "relative grid place-items-center overflow-hidden rounded-lg border border-line",
         tone === "print" && "cover-print bg-paper-sunk",
         tone === "block" && "cover-print-block bg-block",
         tone === "deep" && "cover-print-deep bg-block-deep",

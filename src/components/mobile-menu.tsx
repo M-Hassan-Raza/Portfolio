@@ -11,7 +11,7 @@ import { ThemeToggle } from "./system/theme-toggle"
 
 const items = [
   ...navItems,
-  { label: "How I work", path: "/contact/", block: "pink" as const },
+  { label: "How I work", path: "/contact/", block: "sakura" as const },
 ]
 
 /** The full-height menu on small screens. Loaded on first open (site-chrome.tsx). */
@@ -43,7 +43,7 @@ export default function MobileMenuSheet({
               <button
                 type="button"
                 aria-label="Close menu"
-                className="pressable-flat grid size-11 cursor-pointer place-items-center rounded-full border-2 border-ink text-ink"
+                className="pressable-flat grid size-11 cursor-pointer place-items-center rounded-full border border-line text-ink"
               />
             }
           >
@@ -65,7 +65,7 @@ export default function MobileMenuSheet({
                   aria-current={
                     pathname.startsWith(item.path) ? "page" : undefined
                   }
-                  className="wipe flex items-center justify-between px-2 py-3 text-[2.4rem] leading-none font-extrabold tracking-[-0.045em] [font-stretch:88%] aria-[current=page]:bg-block aria-[current=page]:text-on-block"
+                  className="wipe flex items-center justify-between px-2 py-3 text-[2.4rem] leading-none font-light tracking-[-0.02em] aria-[current=page]:bg-block aria-[current=page]:text-on-block"
                 >
                   <span>{item.label}</span>
                   <ArrowUpRight
@@ -87,7 +87,7 @@ export default function MobileMenuSheet({
             }}
             onPointerDown={preloadCommandPalette}
             onFocus={preloadCommandPalette}
-            className="pressable flex h-12 flex-1 cursor-pointer items-center gap-2 rounded-full border-2 border-ink bg-paper-raised px-4 font-semibold text-ink"
+            className="pressable flex h-12 flex-1 cursor-pointer items-center gap-2 rounded-full border border-line bg-paper-raised px-4 font-semibold text-ink"
           >
             <Search aria-hidden="true" className="size-4" strokeWidth={2.4} />
             Search the site

@@ -42,10 +42,9 @@ export function BlockHero({
             className={cn(
               "text-block-deep",
               size === "xl"
-                ? "text-[clamp(4rem,13vw,12.5rem)] leading-[0.84] font-extrabold tracking-[-0.055em] [font-stretch:86%]"
+                ? "text-[clamp(4rem,13vw,12.5rem)] leading-[0.95] font-light tracking-[-0.02em]"
                 : "type-display-xl"
             )}
-            style={{ fontVariationSettings: '"opsz" 96' }}
           >
             {title}
           </Heading>

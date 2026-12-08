@@ -60,7 +60,7 @@ export function StatBlock({
           )
         })}
         {value > 24 && (
-          <li className="grid aspect-square place-items-center rounded-full bg-block-deep text-sm font-extrabold text-block">
+          <li className="grid aspect-square place-items-center rounded-full bg-block-deep text-sm font-semibold text-block">
             +
           </li>
         )}

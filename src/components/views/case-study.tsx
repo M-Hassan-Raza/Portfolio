@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react"
 import type { ReactNode } from "react"
 import type { Document } from "@/lib/content/types"
 import { projects } from "@/lib/content/catalog"
-import { padIndex, yearOf } from "@/lib/format"
+import { yearOf } from "@/lib/format"
 import { blockFor, page } from "@/lib/studio"
 import { cn } from "@/lib/utils"
 import { Comments } from "@/components/content/comments"
@@ -11,7 +11,7 @@ import { Corners } from "@/components/studio/corners"
 import { CoverFrame } from "@/components/studio/cover-card"
 import { FitText } from "@/components/studio/fit-text"
 import { Settle } from "@/components/studio/motion"
-import { TiltCard } from "@/components/studio/tilt-card"
+import { PaperCard } from "@/components/studio/paper-card"
 import { NextBlock, ReadingLayout, TagRow } from "./article"
 
 type Project = Extract<Document, { kind: "project" }>
@@ -19,7 +19,7 @@ type Project = Extract<Document, { kind: "project" }>
 /**
  * A case study opens like a magazine cover: the project's own block, its name
  * poured edge to edge in tone-on-tone, facts in the four corners, and the
- * cover breaking out of the bottom as a tilted card.
+ * cover breaking out of the bottom as a paper card.
  */
 export function CaseStudyView({ document }: { document: Project }) {
   const block = blockFor(document.path)
@@ -46,7 +46,7 @@ export function CaseStudyView({ document }: { document: Project }) {
                 to={page("/projects/")}
                 className="underline-offset-4 hover:underline"
               >
-                Case study {padIndex(index + 1)}, all work
+                All work
               </Link>,
               document.projectLabel ?? "Project",
             ]}
@@ -73,7 +73,7 @@ export function CaseStudyView({ document }: { document: Project }) {
           </div>
           {cover && (
             <div className="grid md:grid-cols-12">
-              <figure className="-mb-20 rotate-[-1.5deg] rounded-xl border-2 border-ink bg-paper-raised p-2 shadow-rest md:col-span-10 md:col-start-2 lg:col-span-8 lg:col-start-3">
+              <figure className="-mb-20 rounded-xl border border-line bg-paper-raised p-2 shadow-rest md:col-span-10 md:col-start-2 lg:col-span-8 lg:col-start-3">
                 <CoverFrame
                   asset={cover.ascii}
                   alt={cover.alt}
@@ -88,7 +88,7 @@ export function CaseStudyView({ document }: { document: Project }) {
         </div>
       </header>
       {cover?.caption && (
-        <p className="frame pt-24 text-center font-serif text-[0.95rem] text-ink-soft">
+        <p className="frame pt-24 text-center text-[0.95rem] text-ink-soft">
           {cover.caption}
         </p>
       )}
@@ -130,23 +130,15 @@ export function CaseStudyView({ document }: { document: Project }) {
             <h2 id="outcomes" className="type-h2">
               What came of it
             </h2>
-            <ol className="grid gap-6 md:grid-cols-3">
+            <ul className="grid gap-6 md:grid-cols-3">
               {document.outcomes.map((outcome, position) => (
                 <Settle as="li" key={outcome} index={position}>
-                  <TiltCard
-                    tiltIndex={position}
-                    className="flex h-full flex-col gap-4 bg-paper-raised p-6 text-ink"
-                  >
-                    <span className="type-numeral text-[3.5rem] text-block-text">
-                      {padIndex(position + 1)}
-                    </span>
-                    <span className="font-serif text-[1.1rem] leading-snug">
-                      {outcome}
-                    </span>
-                  </TiltCard>
+                  <PaperCard className="flex h-full bg-paper-raised p-6 text-[1.1rem] leading-snug text-ink">
+                    {outcome}
+                  </PaperCard>
                 </Settle>
               ))}
-            </ol>
+            </ul>
           </section>
         )}
 

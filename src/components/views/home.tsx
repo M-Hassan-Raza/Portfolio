@@ -28,13 +28,10 @@ export function HomeView({
         className="relative isolate flex min-h-[46rem] flex-col sm:h-[min(100svh,64rem)]"
       >
         <div className="relative z-raised frame flex flex-col items-center gap-5 pt-32 text-center sm:pt-36">
-          <h1
-            id="home-title"
-            className="font-serif text-[clamp(2.6rem,4vw+1rem,4.25rem)] leading-none font-light tracking-[-0.02em]"
-          >
+          <h1 id="home-title" className="type-display">
             {home.hero.title}
           </h1>
-          <p className="max-w-[34rem] font-serif text-[1.15rem] leading-relaxed text-ink-soft">
+          <p className="max-w-[34rem] type-lede text-[1.15rem] text-ink-soft">
             {home.hero.summary}
           </p>
         </div>
@@ -72,7 +69,7 @@ export function HomeView({
           ))}
         </Quiet>
 
-        <p className="font-serif text-[1.15rem] leading-relaxed text-ink-soft">
+        <p className="text-[1.15rem] leading-relaxed text-ink-soft">
           I take on a little outside work: architecture and AI reviews, and
           hands-on builds. Write to{" "}
           <a
@@ -124,7 +121,7 @@ function Row({ to, title, note }: { to: string; title: string; note: string }) {
         to={page(to)}
         className="group flex min-h-11 flex-col gap-1 py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-10"
       >
-        <span className="font-serif text-[1.35rem] leading-snug group-hover:underline group-hover:decoration-line group-hover:underline-offset-4">
+        <span className="type-h3 group-hover:underline group-hover:decoration-line group-hover:underline-offset-4">
           {title}
         </span>
         <span className="text-[0.95rem] text-ink-soft sm:max-w-[22rem] sm:text-right">

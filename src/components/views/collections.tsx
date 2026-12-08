@@ -19,7 +19,7 @@ import { PillAnchor } from "@/components/studio/pill"
 import { SectionHeading } from "@/components/studio/section-heading"
 import { Shelf } from "@/components/studio/shelf"
 import { MetaPill } from "@/components/studio/tag"
-import { TiltCardLink } from "@/components/studio/tilt-card"
+import { PaperCardLink } from "@/components/studio/paper-card"
 
 type Collection = Extract<Document, { kind: "collection" }>
 
@@ -79,7 +79,7 @@ function WorkIndex({ document }: { document: Collection }) {
   return (
     <div className="flex flex-col gap-20 pb-24 sm:gap-28">
       <BlockHero
-        block="tomato"
+        block="persimmon"
         kicker={`${projects.length} projects, newest first`}
         title={document.title}
         lede={document.description}
@@ -96,7 +96,7 @@ function WorkIndex({ document }: { document: Collection }) {
         />
         {lead && (
           <Settle>
-            <ProjectCard project={lead} index={0} lead />
+            <ProjectCard project={lead} lead />
           </Settle>
         )}
         <ul className="grid gap-10 md:grid-cols-2 md:gap-x-12 md:gap-y-14">
@@ -107,7 +107,7 @@ function WorkIndex({ document }: { document: Collection }) {
               index={index}
               className={cn(index % 2 === 1 && "md:translate-y-16")}
             >
-              <ProjectCard project={project} index={index + 1} />
+              <ProjectCard project={project} />
             </Settle>
           ))}
         </ul>
@@ -147,7 +147,7 @@ function WritingIndex({ document }: { document: Collection }) {
   return (
     <div className="flex flex-col gap-20 pb-24 sm:gap-28">
       <BlockHero
-        block="ultramarine"
+        block="indigo"
         kicker={`${articles.length} essays, newest first`}
         title={document.title}
         lede={document.description}
@@ -183,7 +183,6 @@ function WritingIndex({ document }: { document: Collection }) {
                 <EssayCard
                   entry={requireDocument(reference.page)}
                   note={reference.note}
-                  index={index}
                   number={index + 1}
                 />
               </Settle>
@@ -222,7 +221,7 @@ function WritingIndex({ document }: { document: Collection }) {
         {visible.length > 0 ? (
           <IndexList rows={visible.map((entry) => entryRow(entry))} />
         ) : (
-          <EmptyBlock block="ultramarine" title="Nothing here. Yet.">
+          <EmptyBlock block="indigo" title="Nothing here. Yet.">
             No essays under this topic so far.
           </EmptyBlock>
         )}
@@ -246,7 +245,7 @@ function TopicPill({
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        "pressable-flat h-10 shrink-0 cursor-pointer rounded-full border-2 border-ink px-4 text-sm font-semibold whitespace-nowrap",
+        "pressable-flat h-10 shrink-0 cursor-pointer rounded-full border border-line px-4 text-sm font-semibold whitespace-nowrap",
         active
           ? "bg-ink text-paper"
           : "bg-paper-raised text-ink hover:bg-paper-sunk"
@@ -259,16 +258,15 @@ function TopicPill({
 
 function FeaturedEssay({ entry }: { entry: Document }) {
   return (
-    <TiltCardLink
+    <PaperCardLink
       to={entry.path}
-      tilt={-0.75}
       block={blockFor(entry.path)}
       className="grid items-stretch gap-2 bg-paper-raised p-2.5 text-ink lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]"
     >
       <div className="flex flex-col items-start justify-end gap-5 p-5 sm:p-8">
         <MetaPill tone="ink">Newest</MetaPill>
         <h2 className="type-title">{entry.title}</h2>
-        <p className="font-serif text-[1.2rem] leading-snug text-ink-soft">
+        <p className="text-[1.2rem] leading-snug text-ink-soft">
           {entry.description}
         </p>
         <div className="flex w-full flex-wrap items-center gap-2 pt-2">
@@ -276,7 +274,7 @@ function FeaturedEssay({ entry }: { entry: Document }) {
             <MetaPill>{formatDate(entry.publishedAt)}</MetaPill>
           )}
           <MetaPill>{formatReadingTime(entry.readingMinutes)} read</MetaPill>
-          <span className="ml-auto grid size-11 place-items-center rounded-full bg-ink text-paper transition-transform duration-300 ease-(--ease-pop) group-hover:rotate-45">
+          <span className="ml-auto grid size-11 place-items-center rounded-full bg-ink text-paper transition-transform duration-300 ease-out group-hover:translate-x-1">
             <ArrowUpRight
               aria-hidden="true"
               className="size-5"
@@ -290,7 +288,7 @@ function FeaturedEssay({ entry }: { entry: Document }) {
         alt={entry.cover?.alt ?? entry.title}
         aspect="aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-80"
       />
-    </TiltCardLink>
+    </PaperCardLink>
   )
 }
 
@@ -301,13 +299,13 @@ function BooksIndex({ document }: { document: Collection }) {
   return (
     <div className="flex flex-col gap-16 pb-24 sm:gap-24">
       <BlockHero
-        block="lemon"
+        block="straw"
         kicker={`${shelves.length} shelves, ${total} books`}
         title={document.title}
         lede={document.description}
       />
       <Intro document={document} />
-      <div data-block="lemon" className="frame flex flex-col gap-20 sm:gap-24">
+      <div data-block="straw" className="frame flex flex-col gap-20 sm:gap-24">
         {shelves.map(({ shelf, books }, index) => (
           <section
             key={shelf.path}
@@ -323,7 +321,7 @@ function BooksIndex({ document }: { document: Collection }) {
                   {shelf.title}
                 </Link>
               </h2>
-              <p className="font-serif text-[1.05rem] text-ink-soft">
+              <p className="text-[1.05rem] text-ink-soft">
                 {shelf.description}
               </p>
               <Link

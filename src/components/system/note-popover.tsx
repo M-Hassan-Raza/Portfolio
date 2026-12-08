@@ -38,7 +38,7 @@ export function NotePopover({
         side={side}
         sideOffset={14}
         className={cn(
-          "w-72 gap-3 rounded-lg border-2 border-ink bg-paper-raised p-5 text-ink shadow-rest ring-0",
+          "w-72 gap-3 rounded-lg border border-line bg-paper-raised p-5 text-ink shadow-rest ring-0",
           className
         )}
       >

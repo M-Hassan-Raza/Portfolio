@@ -32,17 +32,17 @@ export function Stamp({
 const sandwichLayers = [
   // Bread, ham, tomato, lettuce, bread: built from the bottom up.
   {
-    block: "text-lemon",
+    block: "text-straw",
     node: <rect x="18" y="104" width="164" height="22" rx="6" />,
   },
   {
-    block: "text-pink",
+    block: "text-sakura",
     node: (
       <path d="M10 98 Q30 88 50 98 T90 98 T130 98 T170 98 Q186 92 190 98 L188 106 L12 106 Z" />
     ),
   },
   {
-    block: "text-tomato",
+    block: "text-persimmon",
     node: (
       <g>
         <ellipse cx="52" cy="90" rx="24" ry="8" />
@@ -52,13 +52,13 @@ const sandwichLayers = [
     ),
   },
   {
-    block: "text-grass",
+    block: "text-moss",
     node: (
       <path d="M8 84 C18 70 26 90 38 78 S58 88 70 76 S92 88 104 76 S126 88 138 76 S160 88 172 76 S188 84 192 82 L190 90 L10 90 Z" />
     ),
   },
   {
-    block: "text-lemon",
+    block: "text-straw",
     node: (
       <path d="M18 78 V46 C18 26 34 20 50 26 C62 12 86 12 100 22 C114 12 138 12 150 26 C166 20 182 26 182 46 V78 Q182 82 178 82 H22 Q18 82 18 78 Z" />
     ),
@@ -125,7 +125,7 @@ export function Teapot() {
         // A few wobbles, then it sits still: no loop left running.
         transition={{ duration: 1.6, repeat: 3, repeatDelay: 0.6 }}
       >
-        <g className="text-violet" fill="currentColor">
+        <g className="text-wisteria" fill="currentColor">
           <path d="M40 112 C14 104 18 82 8 70 L20 64 C28 80 36 92 58 98 Z" />
           <path
             d="M150 92 C186 88 190 140 146 140"
@@ -137,7 +137,7 @@ export function Teapot() {
           <ellipse cx="100" cy="116" rx="60" ry="50" />
           <rect x="62" y="156" width="76" height="12" rx="6" />
         </g>
-        <g className="text-pink" fill="currentColor">
+        <g className="text-sakura" fill="currentColor">
           <path d="M60 76 Q100 46 140 76 Z" />
           <circle cx="100" cy="54" r="9" />
           <rect x="50" y="108" width="100" height="12" rx="6" />

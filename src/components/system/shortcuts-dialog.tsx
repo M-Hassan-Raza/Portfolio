@@ -59,8 +59,8 @@ export function ShortcutsDialog({
         ))}
       </div>
       <section
-        data-block="lemon"
-        className="flex flex-col gap-3 rounded-[18px] border-2 border-ink bg-block-tint p-5"
+        data-block="straw"
+        className="flex flex-col gap-3 rounded-[18px] border border-line bg-block-tint p-5"
       >
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h3 className="type-label">Not on this list</h3>

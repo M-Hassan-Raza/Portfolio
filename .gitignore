@@ -13,3 +13,6 @@ dist/
 .content-collections/
 src/routeTree.gen.ts
 src/lib/cn-tables.gen.js
+
+# Satoshi is self-hosted but not ours to redistribute; scripts/fetch-fonts.sh fetches it.
+static/fonts/Satoshi-*.woff2

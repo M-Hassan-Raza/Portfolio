@@ -30,7 +30,7 @@ export function BackLink({
   return (
     <Link
       to={to}
-      className="pressable group inline-flex h-10 items-center gap-2 self-start rounded-full border-2 border-ink bg-paper-raised pr-4 pl-1.5 text-sm font-semibold text-ink"
+      className="pressable group inline-flex h-10 items-center gap-2 self-start rounded-full border border-line bg-paper-raised pr-4 pl-1.5 text-sm font-semibold text-ink"
     >
       <span className="grid size-7 place-items-center rounded-full bg-ink text-paper transition-transform duration-300 ease-(--ease-pop) group-hover:-translate-x-0.5">
         <ArrowLeft aria-hidden="true" className="size-3.5" strokeWidth={2.6} />
@@ -55,7 +55,7 @@ export function TagRow({
         <li key={tag}>
           <Link
             to={taxonomyPath("tags", tag)}
-            className="pressable-flat inline-flex h-9 items-center rounded-full border-2 border-ink px-4 text-sm font-semibold text-ink hover:bg-block hover:text-on-block"
+            className="pressable-flat inline-flex h-9 items-center rounded-full border border-line px-4 text-sm font-semibold text-ink hover:bg-block hover:text-on-block"
           >
             {tag}
           </Link>
@@ -65,7 +65,7 @@ export function TagRow({
   )
 }
 
-/** Reading layout: an optional sticky ToC rail and a 680px Fraunces column. */
+/** Reading layout: an optional sticky ToC rail and a 680px reading column. */
 export function ReadingLayout({
   document,
   children,
@@ -119,7 +119,7 @@ export function NextBlock({ kind, next }: { kind: string; next: Document }) {
       <span className="frame flex flex-col gap-6 py-16 sm:py-24">
         <span className="flex items-center justify-between gap-4 type-label">
           <span>{kind}</span>
-          <span className="grid size-12 place-items-center rounded-full border-2 border-ink-fixed bg-paper-fixed-raised text-ink-fixed shadow-small transition-transform duration-300 ease-(--ease-pop) group-hover:translate-x-1.5">
+          <span className="border-line-fixed grid size-12 place-items-center rounded-full border bg-paper-fixed-raised text-ink-fixed shadow-small transition-transform duration-300 ease-(--ease-pop) group-hover:translate-x-1.5">
             <ArrowRight
               aria-hidden="true"
               className="size-5"
@@ -208,7 +208,7 @@ export function ArticleView({ document }: { document: Article }) {
         lede={document.description}
         cover={
           cover && (
-            <div className="rotate-2 rounded-xl border-2 border-ink bg-paper-raised p-2 shadow-rest">
+            <div className="rounded-xl border border-line bg-paper-raised p-2 shadow-rest">
               <CoverFrame asset={cover.ascii} alt={cover.alt} />
             </div>
           )
