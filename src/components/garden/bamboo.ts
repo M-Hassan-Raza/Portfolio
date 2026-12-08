@@ -72,12 +72,13 @@ export function bambooMaterial(
   const color = options.dry
     ? materials.bamboo
         .clone()
-        .lerp(materials.wood, 0.5)
-        .lerp(materials.gravel, 0.3)
+        .lerp(materials.wood, 0.6)
+        .lerp(materials.gravel, 0.1)
     : materials.bamboo
   const material = new THREE.MeshStandardMaterial({
     color,
-    roughness: 0.42,
+    // Fresh culms have a waxy shine; dried canes have lost it.
+    roughness: options.dry ? 0.8 : 0.42,
     side: THREE.DoubleSide,
   })
   material.onBeforeCompile = (shader) => {
