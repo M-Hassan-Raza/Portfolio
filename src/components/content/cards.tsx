@@ -60,9 +60,6 @@ export function ProjectCard({
           lead && "md:justify-end md:p-7"
         )}
       >
-        {project.projectLabel && (
-          <p className="type-label text-ink-soft">{project.projectLabel}</p>
-        )}
         <h3 className={cn(lead ? "type-h2" : "type-h3 text-[1.6rem]")}>
           {project.title}
         </h3>

@@ -16,7 +16,6 @@ export function ShelfPage({ document }: { document: Document }) {
     <div data-block="straw" className="flex flex-col gap-16 pb-24 sm:gap-20">
       <BlockHero
         block="straw"
-        kicker={shelf ? `${shelf.books.length} books` : "Books"}
         title={document.title}
         lede={document.description}
       />
@@ -35,15 +34,12 @@ export function ShelfPage({ document }: { document: Document }) {
         <nav aria-label="Other shelves" className="flex flex-col gap-8">
           <SectionHeading title="Other shelves" />
           <ul className="grid gap-6 sm:grid-cols-3">
-            {others.map(({ shelf: other, books }) => (
+            {others.map(({ shelf: other }) => (
               <li key={other.path}>
                 <PaperCardLink
                   to={other.path}
                   className="flex h-full flex-col gap-2 bg-paper-raised p-6 text-ink"
                 >
-                  <span className="type-label text-ink-soft">
-                    {books.length} books
-                  </span>
                   <span className="flex items-center justify-between gap-2 type-h3">
                     {other.title}
                     <ArrowRight

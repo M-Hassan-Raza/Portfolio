@@ -80,7 +80,6 @@ function WorkIndex({ document }: { document: Collection }) {
     <div className="flex flex-col gap-20 pb-24 sm:gap-28">
       <BlockHero
         block="persimmon"
-        kicker={`${projects.length} projects, newest first`}
         title={document.title}
         lede={document.description}
         scene={{ name: "gravel" }}
@@ -149,7 +148,6 @@ function WritingIndex({ document }: { document: Collection }) {
     <div className="flex flex-col gap-20 pb-24 sm:gap-28">
       <BlockHero
         block="indigo"
-        kicker={`${articles.length} essays, newest first`}
         title={document.title}
         lede={document.description}
       >
@@ -296,12 +294,10 @@ function FeaturedEssay({ entry }: { entry: Document }) {
 /* ── Books ──────────────────────────────────────────────────────────── */
 
 function BooksIndex({ document }: { document: Collection }) {
-  const total = shelves.reduce((sum, { books }) => sum + books.length, 0)
   return (
     <div className="flex flex-col gap-16 pb-24 sm:gap-24">
       <BlockHero
         block="straw"
-        kicker={`${shelves.length} shelves, ${total} books`}
         title={document.title}
         lede={document.description}
       />
@@ -314,9 +310,6 @@ function BooksIndex({ document }: { document: Collection }) {
             className="grid items-end gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)] lg:gap-14"
           >
             <div className="flex flex-col items-start gap-3">
-              <p className="type-label text-ink-soft">
-                Shelf {index + 1} · {books.length} books
-              </p>
               <h2 id={`shelf-${index}`} className="type-h2">
                 <Link to={shelf.path} className="hover:underline">
                   {shelf.title}

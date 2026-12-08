@@ -50,7 +50,6 @@ export function Spine({ book, index }: { book: Book; index: number }) {
       }
     >
       <div className="flex flex-col gap-1">
-        <p className="type-label text-ink-soft">{book.shelf.title}</p>
         <p className="type-h3">{book.title}</p>
         <p className="text-sm text-ink-soft">{book.author}</p>
       </div>

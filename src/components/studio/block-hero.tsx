@@ -13,7 +13,6 @@ import type { SceneChoice } from "@/components/garden/spots"
  */
 export function BlockHero({
   block,
-  kicker,
   title,
   lede,
   children,
@@ -23,7 +22,6 @@ export function BlockHero({
   className,
 }: {
   block: Surface
-  kicker?: ReactNode
   title: ReactNode
   lede?: ReactNode
   children?: ReactNode
@@ -45,7 +43,6 @@ export function BlockHero({
         )}
       >
         <div className="flex min-w-0 flex-col gap-6">
-          {kicker && <div className="type-label">{kicker}</div>}
           <Heading className="type-display-xl text-block-deep">{title}</Heading>
           {lede && (
             <div className="max-w-[40rem] type-lede text-on-block">{lede}</div>
