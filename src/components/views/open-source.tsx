@@ -16,6 +16,7 @@ const numberFormat = new Intl.NumberFormat("en-US")
 const logos: Record<string, string> = {
   "fallow-rs/fallow": "fallow.svg",
   "fallow-rs/fallow-skills": "fallow.svg",
+  "TanStack/highlight": "tanstack.png",
   "ludo-technologies/pyscn": "pyscn.svg",
   "arvidn/libtorrent": "libtorrent.svg",
   "arvidn/libtorrent-webui": "libtorrent.svg",
