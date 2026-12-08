@@ -119,7 +119,7 @@ export function NextBlock({ kind, next }: { kind: string; next: Document }) {
       <span className="frame flex flex-col gap-6 py-16 sm:py-24">
         <span className="flex items-center justify-between gap-4 type-label">
           <span>{kind}</span>
-          <span className="border-line-fixed grid size-12 place-items-center rounded-full border bg-paper-fixed-raised text-ink-fixed shadow-small transition-transform duration-300 ease-(--ease-pop) group-hover:translate-x-1.5">
+          <span className="grid size-12 place-items-center rounded-full border border-line bg-paper-raised text-ink shadow-small transition-transform duration-300 ease-(--ease-pop) group-hover:translate-x-1.5">
             <ArrowRight
               aria-hidden="true"
               className="size-5"

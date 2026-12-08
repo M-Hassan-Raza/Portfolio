@@ -22,7 +22,7 @@ export function NotFoundView({ body }: { body?: ReactNode }) {
             variant="circle"
             css
             strokeWidth={5}
-            className="absolute -inset-x-[1%] -top-[12%] -bottom-[16%] h-[128%] w-[102%] text-ink-fixed"
+            className="absolute -inset-x-[1%] -top-[12%] -bottom-[16%] h-[128%] w-[102%] text-ink"
           />
         </div>
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-start">
