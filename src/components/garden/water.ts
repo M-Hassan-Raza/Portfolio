@@ -5,7 +5,7 @@
 import * as THREE from "three"
 import { Reflector } from "three/addons/objects/Reflector.js"
 import type { Ground } from "./kit"
-import { FOG_FAR, FOG_NEAR } from "./kit"
+import { FOG_FAR, FOG_NEAR, waterAt } from "./kit"
 import type { Daylight } from "./sky"
 
 const RIPPLES = 24
@@ -107,10 +107,14 @@ export function createPond(options: {
   reflect: boolean
   time: { value: number }
   wind: { value: THREE.Vector2 }
-  /** Ripples start only where this is below zero. */
+  /** Ripples start only where this is under water. */
   ground: Ground
   /** How much of what's beneath shows when looking straight down: 0 is a mirror. */
   clarity?: number
+  /** The surface's outline, flat in XY; a pond to the horizon by default. */
+  shape?: THREE.BufferGeometry
+  /** Where the mist starts and is total, when the scene sets its own. */
+  fog?: { near: number; far: number }
 }) {
   const ripples = Array.from(
     { length: RIPPLES },
@@ -127,8 +131,8 @@ export function createPond(options: {
       uFogColor: { value: new THREE.Color() },
       uLightDir: { value: new THREE.Vector3(0, 1, 0) },
       uLightColor: { value: new THREE.Color() },
-      uFogNear: { value: FOG_NEAR },
-      uFogFar: { value: FOG_FAR },
+      uFogNear: { value: options.fog?.near ?? FOG_NEAR },
+      uFogFar: { value: options.fog?.far ?? FOG_FAR },
       uTime: options.time,
       uWind: options.wind,
       uRipples: { value: ripples },
@@ -137,7 +141,7 @@ export function createPond(options: {
     vertexShader: vertex,
     fragmentShader: fragment,
   }
-  const geometry = new THREE.PlaneGeometry(320, 320)
+  const geometry = options.shape ?? new THREE.PlaneGeometry(320, 320)
   let reflector: Reflector | null = null
   let mesh: THREE.Mesh
   if (options.reflect) {
@@ -169,7 +173,7 @@ export function createPond(options: {
       }
     },
     ripple(x: number, z: number, amp: number) {
-      if (options.ground.height(x, z) > 0) return
+      if (options.ground.height(x, z) >= waterAt(options.ground, x, z)) return
       ripples[cursor]!.set(x, z, options.time.value, amp)
       cursor = (cursor + 1) % RIPPLES
     },

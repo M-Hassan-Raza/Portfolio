@@ -62,10 +62,21 @@ export function groundHeight(x: number, z: number) {
 }
 
 /**
- * What falling things land on: its height at (x, z), where below zero is
- * water, and its highest point, above which nothing can be touching it.
+ * What falling things land on: its height at (x, z), its highest point,
+ * above which nothing can be touching it, and the water's surface at (x, z)
+ * where there is water; -Infinity where there is none. Without `water`,
+ * a pond's surface lies at zero everywhere.
  */
-export type Ground = { height: (x: number, z: number) => number; top: number }
+export type Ground = {
+  height: (x: number, z: number) => number
+  top: number
+  water?: (x: number, z: number) => number
+}
+
+/** The water's surface at (x, z), or -Infinity where it's dry. */
+export function waterAt(ground: Ground, x: number, z: number) {
+  return ground.water ? ground.water(x, z) : 0
+}
 
 /** The home island. */
 export const island: Ground = { height: groundHeight, top: 0.4 }
@@ -87,6 +98,26 @@ export function tokenReader() {
     return color.setRGB(r / 255, g / 255, b / 255, THREE.SRGBColorSpace)
   }
 }
+
+/** Value noise for shaders: gardenHash, gardenNoise and gardenFbm, in [0, 1]. */
+export const noiseGlsl = /* glsl */ `
+float gardenHash(vec2 p) {
+  return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+}
+float gardenNoise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(
+    mix(gardenHash(i), gardenHash(i + vec2(1.0, 0.0)), f.x),
+    mix(gardenHash(i + vec2(0.0, 1.0)), gardenHash(i + vec2(1.0, 1.0)), f.x),
+    f.y
+  );
+}
+float gardenFbm(vec2 p) {
+  return gardenNoise(p) * 0.5 + gardenNoise(p * 2.03 + 7.1) * 0.3 + gardenNoise(p * 4.01 + 3.7) * 0.2;
+}
+`
 
 /** A grey texture painted per pixel: value(u, v) in [0, 1] becomes alpha or grey. */
 export function paintTexture(
@@ -260,6 +291,8 @@ export function readMaterials() {
       ink: read("--garden-koi-ink"),
     },
     gravel: read("--garden-gravel"),
+    bamboo: read("--garden-bamboo"),
+    wood: read("--garden-wood"),
     canopy: {
       winter: trio("pine"),
       spring: trio("sakura"),

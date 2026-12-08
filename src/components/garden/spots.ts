@@ -12,6 +12,8 @@ export type SceneChoice =
   | { name: "koi"; fish: number[] }
   /** Work: a raked gravel garden. */
   | { name: "gravel" }
+  /** Writing: a stone water basin fed by a bamboo spout. */
+  | { name: "basin" }
 
 type Loader<TChoice extends SceneChoice> = () => Promise<{
   create: (stage: Stage, choice: TChoice) => ReturnType<SpotFactory>
@@ -23,6 +25,7 @@ const loaders: {
   island: () => import("./spots/island"),
   koi: () => import("./spots/koi"),
   gravel: () => import("./spots/gravel"),
+  basin: () => import("./spots/basin"),
 }
 
 /** Loads the scene's code and returns a factory the stage can call. */

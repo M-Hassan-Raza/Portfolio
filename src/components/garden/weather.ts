@@ -2,7 +2,7 @@
 import * as THREE from "three"
 import { random } from "@/lib/random"
 import type { Ground } from "./kit"
-import { FOG_FAR, FOG_NEAR, UP, V, lerp } from "./kit"
+import { FOG_FAR, FOG_NEAR, UP, V, lerp, waterAt } from "./kit"
 import type { Daylight } from "./sky"
 import { leafShapes } from "./tree"
 
@@ -181,9 +181,10 @@ export class Snow {
       if (p[o] < -11) p[o] = p[o] + 22
       if (p[o + 1]! > this.ground.top) continue
       const ground = this.ground.height(p[o], p[o + 2]!)
-      if (p[o + 1]! < Math.max(ground, 0)) {
+      const water = waterAt(this.ground, p[o], p[o + 2]!)
+      if (p[o + 1]! < Math.max(ground, water)) {
         if (this.heavy[i]) {
-          if (ground < 0) this.ripple(p[o], p[o + 2]!, 0.9)
+          if (ground < water) this.ripple(p[o], p[o + 2]!, 0.9)
           this.park(i)
         } else this.spawn(i, false)
       }
@@ -370,20 +371,21 @@ export class Leaves {
           this.q.premultiply(this.q2)
         }
         const ground = this.ground.height(p.x, p.z)
-        if (p.y <= Math.max(ground, 0) + 0.01) {
+        const water = waterAt(this.ground, p.x, p.z)
+        if (p.y <= Math.max(ground, water) + 0.01) {
           this.rest[i]!.setFromAxisAngle(UP, this.rand() * Math.PI * 2)
           this.q2.setFromAxisAngle(
             this.target.set(1, 0, 0),
             (this.rand() - 0.5) * 0.25
           )
           this.rest[i]!.premultiply(this.q2)
-          if (ground > 0) {
+          if (ground >= water) {
             this.state[i] = Leaf.Ground
             p.y = ground + 0.012
             this.timer[i] = 30 + this.rand() * 30
           } else {
             this.state[i] = Leaf.Water
-            p.y = 0.006
+            p.y = water + 0.006
             this.timer[i] = 22 + this.rand() * 16
             this.ripple(p.x, p.z, 0.55)
           }
@@ -398,7 +400,8 @@ export class Leaves {
           p.z += this.wind.z * 0.06 * dt
           this.q2.setFromAxisAngle(UP, this.turn[i]! * 0.15 * dt)
           this.rest[i]!.premultiply(this.q2)
-          if (this.ground.height(p.x, p.z) > -0.02) {
+          const surface = waterAt(this.ground, p.x, p.z)
+          if (this.ground.height(p.x, p.z) > surface - 0.02) {
             p.x -= this.wind.x * 0.06 * dt
             p.z -= this.wind.z * 0.06 * dt
           }
@@ -408,9 +411,10 @@ export class Leaves {
           p.x += this.wind.x * 0.05 * dt
           p.z += this.wind.z * 0.05 * dt
           p.y = this.ground.height(p.x, p.z) + 0.012
-          if (p.y < 0.012) {
+          const surface = waterAt(this.ground, p.x, p.z)
+          if (p.y < surface + 0.012) {
             this.state[i] = Leaf.Water
-            p.y = 0.006
+            p.y = surface + 0.006
             this.ripple(p.x, p.z, 0.3)
           }
         }

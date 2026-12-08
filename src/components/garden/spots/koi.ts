@@ -14,7 +14,7 @@ import * as THREE from "three"
 import { random } from "@/lib/random"
 import type { Season } from "@/lib/garden"
 import type { Ground } from "../kit"
-import { UP, V, blob, fbm2, flatShape, lerp, smooth } from "../kit"
+import { UP, V, blob, fbm2, flatShape, lerp, noiseGlsl, smooth } from "../kit"
 import type { Spot, Stage } from "../stage"
 import { leafShapes } from "../tree"
 import { createPond } from "../water"
@@ -393,22 +393,7 @@ uniform vec3 uPebble;
 uniform vec3 uSilt;
 uniform float uSnowy;
 varying vec3 vBed;
-float bedHash(vec2 p) {
-  return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
-}
-float bedNoise(vec2 p) {
-  vec2 i = floor(p);
-  vec2 f = fract(p);
-  f = f * f * (3.0 - 2.0 * f);
-  return mix(
-    mix(bedHash(i), bedHash(i + vec2(1.0, 0.0)), f.x),
-    mix(bedHash(i + vec2(0.0, 1.0)), bedHash(i + vec2(1.0, 1.0)), f.x),
-    f.y
-  );
-}
-float bedFbm(vec2 p) {
-  return bedNoise(p) * 0.5 + bedNoise(p * 2.03 + 7.1) * 0.3 + bedNoise(p * 4.01 + 3.7) * 0.2;
-}
+${noiseGlsl}
 float caustic(vec2 uv, float t) {
   // After joltz0r's tileable water caustic.
   vec2 p = mod(uv * 6.2831853, 6.2831853) - 250.0;
@@ -427,10 +412,10 @@ float caustic(vec2 uv, float t) {
         "#include <color_fragment>",
         /* glsl */ `#include <color_fragment>
 float depthHere = -vBed.y;
-vec3 bankColor = uBank * mix(0.84 + 0.24 * bedFbm(vBed.xz * 1.4), 0.96 + 0.04 * bedFbm(vBed.xz * 2.5), uSnowy);
+vec3 bankColor = uBank * mix(0.84 + 0.24 * gardenFbm(vBed.xz * 1.4), 0.96 + 0.04 * gardenFbm(vBed.xz * 2.5), uSnowy);
 bankColor = mix(bankColor, uWet, smoothstep(-0.12, 0.02, depthHere) * 0.5);
 float deep = smoothstep(0.05, 0.6, depthHere);
-vec3 bedColor = mix(uPebble, uSilt, deep) * (0.85 + 0.3 * bedFbm(vBed.xz * 6.0) * (1.0 - deep));
+vec3 bedColor = mix(uPebble, uSilt, deep) * (0.85 + 0.3 * gardenFbm(vBed.xz * 6.0) * (1.0 - deep));
 diffuseColor.rgb = mix(bankColor, bedColor, smoothstep(-0.02, 0.06, depthHere));`
       )
       .replace(

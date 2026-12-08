@@ -150,6 +150,7 @@ function WritingIndex({ document }: { document: Collection }) {
         block="indigo"
         title={document.title}
         lede={document.description}
+        scene={{ name: "basin" }}
       >
         <PillAnchor href="/blog/index.xml" variant="paper" size="md">
           <Rss aria-hidden="true" />

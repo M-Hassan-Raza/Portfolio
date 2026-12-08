@@ -56,6 +56,8 @@ export type View = {
   focus: THREE.Vector3
   /** The area the sun's shadows cover, around a centre. */
   shade: { center: THREE.Vector3; size: number }
+  /** Where the mist starts and is total, for a scene closer in than the usual. */
+  fog?: { near: number; far: number }
 }
 
 export type Spot = {
@@ -221,6 +223,7 @@ async function build(
     gust: () => gust,
   })
   const { view } = spot
+  if (view.fog) Object.assign(scene.fog, view.fog)
   sun.target.position.copy(view.shade.center)
   Object.assign(sun.shadow.camera, {
     left: -view.shade.size,
