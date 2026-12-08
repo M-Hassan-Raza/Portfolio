@@ -4,7 +4,9 @@
  */
 import * as THREE from "three"
 import { Reflector } from "three/addons/objects/Reflector.js"
-import { FOG_FAR, FOG_NEAR, groundHeight } from "./kit"
+import type { Ground } from "./kit"
+import { FOG_FAR, FOG_NEAR } from "./kit"
+import type { Daylight } from "./sky"
 
 const RIPPLES = 24
 
@@ -94,6 +96,8 @@ export function createPond(options: {
   reflect: boolean
   time: { value: number }
   wind: { value: THREE.Vector2 }
+  /** Ripples start only where this is below zero. */
+  ground: Ground
 }) {
   const ripples = Array.from(
     { length: RIPPLES },
@@ -149,9 +153,23 @@ export function createPond(options: {
       }
     },
     ripple(x: number, z: number, amp: number) {
-      if (groundHeight(x, z) > 0) return
+      if (options.ground.height(x, z) > 0) return
       ripples[cursor]!.set(x, z, options.time.value, amp)
       cursor = (cursor + 1) % RIPPLES
+    },
+    /** Tints the water by the sky, and glints the sun by day or the moon by night. */
+    daylight(light: Daylight) {
+      uniforms
+        .color!.value.copy(light.horizon)
+        .lerp(light.sky, 0.55)
+        .multiplyScalar(0.4)
+      uniforms.uSkyReflect!.value.copy(light.sky).lerp(light.horizon, 0.5)
+      uniforms.uFogColor!.value.copy(light.horizon)
+      const moonUp = light.night > 0.5
+      uniforms.uLightDir!.value.copy(moonUp ? light.moonDir : light.sunDir)
+      uniforms
+        .uLightColor!.value.copy(light.light)
+        .multiplyScalar(moonUp ? 0.6 : light.sunDir.y > 0 ? 1 : 0)
     },
     /** The reflection renders at a fraction of the canvas: water softens it anyway. */
     resize(width: number, height: number) {

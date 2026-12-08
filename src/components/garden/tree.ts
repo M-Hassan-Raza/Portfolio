@@ -1,6 +1,7 @@
 /* The tree, its foliage and snow, the wind that bends them, and the lantern. */
 import * as THREE from "three"
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js"
+import type { Materials } from "./kit"
 import {
   UP,
   V,
@@ -9,8 +10,10 @@ import {
   fbm2,
   groundHeight,
   lerp,
+  paintTexture,
   taperedTube,
 } from "./kit"
+import type { Daylight } from "./sky"
 
 /* ── Wind in the vertex shader ─────────────────────────────────────────── */
 
@@ -355,6 +358,81 @@ export function buildLantern(
   const tuft = add(blob(13, 3, 0.4), snow, 0.83)
   tuft.scale.set(0.07, 0.04, 0.07)
   return { group, snow: [cap, ledge, tuft] }
+}
+
+/**
+ * A lit snow-viewing lantern: the stone, a candle glow that flickers, the
+ * light it throws into the snow and a halo in the mist. Clicking it puts it
+ * out; brighter as night falls.
+ */
+export function createLantern(
+  materials: Materials,
+  stone: THREE.Material,
+  snow: THREE.Material
+) {
+  const glowMaterial = new THREE.MeshBasicMaterial()
+  const { group, snow: caps } = buildLantern(stone, glowMaterial, snow)
+  const light = new THREE.PointLight(0xffffff, 1, 6, 1.6)
+  light.position.set(0, 0.49, 0)
+  group.add(light)
+  const haloTexture = paintTexture(
+    128,
+    128,
+    (u, v) => Math.pow(Math.max(1 - Math.hypot(u - 0.5, v - 0.5) * 2, 0), 2.6),
+    "alpha"
+  )
+  const halo = new THREE.Sprite(
+    new THREE.SpriteMaterial({
+      map: haloTexture,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      transparent: true,
+      fog: false,
+    })
+  )
+  halo.position.copy(light.position)
+  halo.scale.setScalar(1.5)
+  group.add(halo)
+  let lit = true
+  let night = 0
+  let flicker = 1
+  const apply = () => {
+    const on = lit ? 1 : 0
+    glowMaterial.color
+      .copy(lit ? materials.glow : materials.stone)
+      .multiplyScalar(lit ? 1 + 1.6 * night : 0.45)
+    light.color.copy(materials.glow)
+    light.intensity = on * lerp(0.35, 3.2, night) * flicker
+    halo.material.color.copy(materials.glow)
+    halo.material.opacity = on * lerp(0.12, 0.75, night) * flicker
+  }
+  const center = new V()
+  return {
+    group,
+    /** Snow that sits on the lantern, shown only in winter. */
+    snow: caps,
+    /** Where the flame is, for aiming at it. */
+    center: () => light.getWorldPosition(center),
+    toggle() {
+      lit = !lit
+      apply()
+    },
+    daylight(daylight: Daylight) {
+      night = daylight.night
+      apply()
+    },
+    step(time: number) {
+      if (!lit) return
+      flicker =
+        0.94 + 0.04 * Math.sin(time * 7.3) + 0.02 * Math.sin(time * 13.1)
+      apply()
+    },
+    dispose() {
+      glowMaterial.dispose()
+      haloTexture.dispose()
+      halo.material.dispose()
+    },
+  }
 }
 
 /* ── Snow on the pads ──────────────────────────────────────────────────── */

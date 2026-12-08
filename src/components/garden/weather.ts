@@ -1,14 +1,8 @@
 /* Things that fall: snow, leaves and petals, moved by one shared wind. */
 import * as THREE from "three"
-import {
-  FOG_FAR,
-  FOG_NEAR,
-  GROUND_TOP,
-  UP,
-  V,
-  groundHeight,
-  random,
-} from "./kit"
+import type { Ground } from "./kit"
+import { FOG_FAR, FOG_NEAR, UP, V, lerp, random } from "./kit"
+import type { Daylight } from "./sky"
 import { leafShapes } from "./tree"
 
 export type Air = {
@@ -60,7 +54,8 @@ export class Snow {
   constructor(
     private readonly flakes: number,
     private readonly clumps: number,
-    private readonly ripple: (x: number, z: number, amp: number) => void
+    private readonly ripple: (x: number, z: number, amp: number) => void,
+    private readonly ground: Ground
   ) {
     const total = flakes + clumps
     this.position = new Float32Array(total * 3)
@@ -183,8 +178,8 @@ export class Snow {
       p[o + 2] = z + v[o + 2]! * dt
       if (p[o] > 11) p[o] = p[o] - 22
       if (p[o] < -11) p[o] = p[o] + 22
-      if (p[o + 1]! > GROUND_TOP) continue
-      const ground = groundHeight(p[o], p[o + 2]!)
+      if (p[o + 1]! > this.ground.top) continue
+      const ground = this.ground.height(p[o], p[o + 2]!)
       if (p[o + 1]! < Math.max(ground, 0)) {
         if (this.heavy[i]) {
           if (ground < 0) this.ripple(p[o], p[o + 2]!, 0.9)
@@ -193,6 +188,20 @@ export class Snow {
       }
     }
     this.points.geometry.getAttribute("position").needsUpdate = true
+  }
+
+  /** Snow takes a little of the light's colour and dims at night. */
+  daylight(light: Daylight, snow: THREE.Color) {
+    const u = this.material.uniforms
+    u.uColor!.value.copy(snow)
+      .lerp(light.light, 0.15)
+      .multiplyScalar(lerp(1, 0.5, light.night))
+    u.uFogColor!.value.copy(light.horizon)
+  }
+
+  /** Point sizes are in pixels, so they follow the canvas height and the lens. */
+  resize(heightPx: number, halfFov: number) {
+    this.material.uniforms.uScale!.value = heightPx / (2 * Math.tan(halfFov))
   }
 }
 
@@ -234,7 +243,8 @@ export class Leaves {
   constructor(
     private readonly count: number,
     material: THREE.Material,
-    private readonly ripple: (x: number, z: number, amp: number) => void
+    private readonly ripple: (x: number, z: number, amp: number) => void,
+    private readonly ground: Ground
   ) {
     this.mesh = new THREE.InstancedMesh(leafShapes.maple(), material, count)
     this.mesh.castShadow = true
@@ -358,7 +368,7 @@ export class Leaves {
           )
           this.q.premultiply(this.q2)
         }
-        const ground = groundHeight(p.x, p.z)
+        const ground = this.ground.height(p.x, p.z)
         if (p.y <= Math.max(ground, 0) + 0.01) {
           this.rest[i]!.setFromAxisAngle(UP, this.rand() * Math.PI * 2)
           this.q2.setFromAxisAngle(
@@ -387,7 +397,7 @@ export class Leaves {
           p.z += this.wind.z * 0.06 * dt
           this.q2.setFromAxisAngle(UP, this.turn[i]! * 0.15 * dt)
           this.rest[i]!.premultiply(this.q2)
-          if (groundHeight(p.x, p.z) > -0.02) {
+          if (this.ground.height(p.x, p.z) > -0.02) {
             p.x -= this.wind.x * 0.06 * dt
             p.z -= this.wind.z * 0.06 * dt
           }
@@ -396,7 +406,7 @@ export class Leaves {
           // Only a real gust moves a leaf that has settled.
           p.x += this.wind.x * 0.05 * dt
           p.z += this.wind.z * 0.05 * dt
-          p.y = groundHeight(p.x, p.z) + 0.012
+          p.y = this.ground.height(p.x, p.z) + 0.012
           if (p.y < 0.012) {
             this.state[i] = Leaf.Water
             p.y = 0.006

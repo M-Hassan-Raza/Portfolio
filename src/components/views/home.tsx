@@ -37,7 +37,10 @@ export function HomeView({
             {home.hero.summary}
           </p>
         </div>
-        <Garden className="absolute inset-0 z-base" />
+        <Garden
+          scene={{ name: "island" }}
+          className="absolute inset-0 z-base"
+        />
       </section>
 
       <div className="frame-read flex flex-col gap-24 pt-10 pb-32 sm:gap-32">

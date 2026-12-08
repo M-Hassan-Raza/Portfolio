@@ -4,6 +4,7 @@
  * build from.
  */
 import * as THREE from "three"
+import type { Season } from "@/lib/garden"
 import { mergeVertices } from "three/addons/utils/BufferGeometryUtils.js"
 
 export const V = THREE.Vector3
@@ -56,9 +57,6 @@ export function fbm2(x: number, y: number, octaves = 4) {
   return sum / total
 }
 
-/** The island never rises above this; anything higher can't be touching it. */
-export const GROUND_TOP = 0.4
-
 /** Height of the island at (x, z). Below zero is pond. */
 export function groundHeight(x: number, z: number) {
   const angle = Math.atan2(z, x)
@@ -70,6 +68,15 @@ export function groundHeight(x: number, z: number) {
   const swell = 0.03 * Math.sin(x * 2.1) * Math.sin(z * 1.7) * (1 - t)
   return 0.46 * Math.pow(Math.cos((t * Math.PI) / 2), 1.4) - 0.1 + swell
 }
+
+/**
+ * What falling things land on: its height at (x, z), where below zero is
+ * water, and its highest point, above which nothing can be touching it.
+ */
+export type Ground = { height: (x: number, z: number) => number; top: number }
+
+/** The home island. */
+export const island: Ground = { height: groundHeight, top: 0.4 }
 
 /** Reads a CSS colour token, whatever its syntax, as a linear three.js colour. */
 export function tokenReader() {
@@ -241,3 +248,24 @@ export function blob(seed: number, detail = 4, flatten = 0.3, rough = 1) {
   geometry.computeVertexNormals()
   return geometry
 }
+
+/** Colours of things, as opposed to light. Same in both themes. */
+export function readMaterials() {
+  const read = tokenReader()
+  const trio = (name: string) =>
+    [1, 2, 3].map((n) => read(`--garden-${name}-${n}`))
+  return {
+    bark: read("--garden-bark"),
+    stone: read("--garden-stone"),
+    moss: read("--garden-moss"),
+    snow: read("--garden-snow"),
+    glow: read("--garden-lantern-glow"),
+    canopy: {
+      winter: trio("pine"),
+      spring: trio("sakura"),
+      summer: trio("summer"),
+      autumn: trio("maple"),
+    } satisfies Record<Season, THREE.Color[]>,
+  }
+}
+export type Materials = ReturnType<typeof readMaterials>
