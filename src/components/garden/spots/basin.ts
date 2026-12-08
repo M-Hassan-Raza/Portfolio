@@ -18,7 +18,7 @@ import { createMoss } from "../moss"
 import type { Spot, Stage } from "../stage"
 import { createStones } from "../stones"
 import { createLantern, leafShapes } from "../tree"
-import { createPond } from "../water"
+import { createPond, createStream } from "../water"
 import { Leaves, Snow } from "../weather"
 
 /* The basin: where it stands, its rim and the water inside. */
@@ -93,33 +93,6 @@ function basinGeometry() {
   geometry.computeVertexNormals()
   return geometry
 }
-
-const streamVertex = /* glsl */ `
-varying vec2 vUv;
-varying float vFog;
-uniform float uFogNear;
-uniform float uFogFar;
-void main() {
-  vUv = uv;
-  vec4 mv = modelViewMatrix * vec4(position, 1.0);
-  vFog = smoothstep(uFogNear, uFogFar, -mv.z);
-  gl_Position = projectionMatrix * mv;
-}
-`
-const streamFragment = /* glsl */ `
-uniform float uTime;
-uniform vec3 uColor;
-uniform float uFlow;
-varying vec2 vUv;
-void main() {
-  // Bright threads running down the stream, thinning at its edges.
-  float across = abs(vUv.y - 0.5) * 2.0;
-  float threads = 0.55 + 0.45 * sin(vUv.x * 60.0 - uTime * 24.0 + sin(vUv.y * 12.0) * 2.0);
-  float alpha = (1.0 - across * across) * (0.35 + 0.4 * threads) * uFlow;
-  gl_FragColor = vec4(uColor * (0.9 + 0.3 * threads), alpha);
-  #include <colorspace_fragment>
-}
-`
 
 export function create(stage: Stage): Spot {
   const { add, materials, wind, air, low } = stage
@@ -258,42 +231,16 @@ export function create(stage: Stage): Spot {
   )
 
   /* The stream. */
-  const streamPoints: THREE.Vector3[] = []
-  const fall = Math.sqrt((2 * (mouth.y - 0.015 - LEVEL)) / 9.8)
-  for (let i = 0; i <= 12; i++) {
-    const t = (i / 12) * fall
-    streamPoints.push(
-      mouth
-        .clone()
-        .add(new V(0, -0.015, 0))
-        .addScaledVector(flowDir, 0.32 * t)
-        .setY(mouth.y - 0.015 - 4.9 * t * t)
-    )
-  }
-  const landing = streamPoints[12]!.clone()
-  const streamUniforms = {
-    uTime: wind.uTime,
-    uColor: { value: new THREE.Color() },
-    uFlow: { value: 1 },
-    uFogNear: { value: FOG.near },
-    uFogFar: { value: FOG.far },
-  }
-  const stream = new THREE.Mesh(
-    new THREE.TubeGeometry(
-      new THREE.CatmullRomCurve3(streamPoints),
-      24,
-      0.007,
-      6
-    ),
-    new THREE.ShaderMaterial({
-      vertexShader: streamVertex,
-      fragmentShader: streamFragment,
-      uniforms: streamUniforms,
-      transparent: true,
-      depthWrite: false,
-    })
-  )
-  add(stream)
+  const stream = createStream({
+    from: mouth.clone().add(new V(0, -0.015, 0)),
+    velocity: flowDir.clone().multiplyScalar(0.32),
+    to: LEVEL,
+    width: 0.007,
+    time: wind.uTime,
+    fog: FOG,
+  })
+  const landing = stream.landing
+  add(stream.mesh)
 
   /* The ladle, laid across the rim. */
   const ladle = new THREE.Group()
@@ -382,10 +329,7 @@ export function create(stage: Stage): Spot {
       pond.daylight(light)
       lantern.daylight(light)
       snow.daylight(light, materials.snow)
-      streamUniforms.uColor.value
-        .copy(light.sky)
-        .lerp(light.light, 0.5)
-        .multiplyScalar(0.9 + 0.3 * (1 - light.night))
+      stream.daylight(light)
     },
     step(dt, time, warming) {
       lantern.step(time)

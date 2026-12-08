@@ -117,6 +117,7 @@ export function ContactView({ document }: { document: Document }) {
         block="sakura"
         title={document.title}
         lede={document.description}
+        scene={{ name: "scarer" }}
       />
       <section aria-labelledby="reach" className="frame flex flex-col gap-10">
         <div className="flex flex-col gap-4">

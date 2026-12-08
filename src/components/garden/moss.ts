@@ -1,6 +1,7 @@
 /*
  * A moss bank: one sheet over a height function, coloured per pixel so its
- * patches and cushions never staircase along the triangles. Fresh in
+ * patches and cushions never staircase along the triangles, dark where it
+ * runs under water. Fresh in
  * spring, deep in summer, a little tired in autumn, and under snow in
  * winter with moss showing through where it's thin.
  */
@@ -86,7 +87,9 @@ moss *= 0.93 + 0.12 * fine;
 moss = mix(moss, uMoss * uTint * vec3(1.2, 1.22, 0.85), smoothstep(0.7, 0.98, fine) * 0.2);
 float cover = smoothstep(0.28, 0.5, gardenFbm(mp * 1.4 + 2.0) + 0.18);
 vec3 snow = uSnow * (0.9 + 0.1 * mid);
-diffuseColor.rgb = mix(moss, snow, uSnowy * cover);`
+diffuseColor.rgb = mix(moss, snow, uSnowy * cover);
+// Under water, the bank darkens to silt.
+diffuseColor.rgb *= 1.0 - 0.6 * smoothstep(0.015, -0.06, vMoss.y);`
       )
   }
   material.customProgramCacheKey = () => "garden-moss"

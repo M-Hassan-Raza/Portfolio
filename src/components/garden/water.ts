@@ -1,6 +1,7 @@
 /*
  * The pond: a mirror bent by analytic ring ripples and the breeze, with the
  * sun or moon glinting on it. Whatever touches the water calls ripple().
+ * And the thin streams that pour into it.
  */
 import * as THREE from "three"
 import { Reflector } from "three/addons/objects/Reflector.js"
@@ -201,6 +202,106 @@ export function createPond(options: {
       geometry.dispose()
       ;(mesh.material as THREE.Material).dispose()
       reflector?.dispose()
+    },
+  }
+}
+
+const streamVertex = /* glsl */ `
+varying vec2 vUv;
+varying float vFog;
+varying float vHeight;
+uniform float uFogNear;
+uniform float uFogFar;
+void main() {
+  vUv = uv;
+  vec4 world = modelMatrix * vec4(position, 1.0);
+  vHeight = world.y;
+  vec4 mv = viewMatrix * world;
+  vFog = smoothstep(uFogNear, uFogFar, -mv.z);
+  gl_Position = projectionMatrix * mv;
+}
+`
+const streamFragment = /* glsl */ `
+uniform float uTime;
+uniform vec3 uColor;
+uniform vec3 uFogColor;
+uniform float uFlow;
+uniform float uCut;
+varying vec2 vUv;
+varying float vFog;
+varying float vHeight;
+void main() {
+  if (vHeight < uCut) discard;
+  // Bright threads running down the stream, thinning at its edges.
+  float across = abs(vUv.y - 0.5) * 2.0;
+  float threads = 0.55 + 0.45 * sin(vUv.x * 60.0 - uTime * 24.0 + sin(vUv.y * 12.0) * 2.0);
+  float alpha = (1.0 - across * across) * (0.35 + 0.4 * threads) * uFlow;
+  gl_FragColor = vec4(mix(uColor * (0.9 + 0.3 * threads), uFogColor, vFog), alpha * (1.0 - vFog));
+  #include <colorspace_fragment>
+}
+`
+
+export type Stream = ReturnType<typeof createStream>
+
+/**
+ * A thin stream of water falling from a lip with some speed until it
+ * reaches height `to`. `flow` fades it in and out; `cut` hides what falls
+ * below a height, as when it pours into something.
+ */
+export function createStream(options: {
+  from: THREE.Vector3
+  velocity: THREE.Vector3
+  to: number
+  width: number
+  time: { value: number }
+  fog?: { near: number; far: number }
+}) {
+  const { from, velocity, to } = options
+  const fall =
+    (velocity.y + Math.sqrt(velocity.y ** 2 + 2 * 9.8 * (from.y - to))) / 9.8
+  const points = Array.from({ length: 13 }, (_, i) => {
+    const t = (i / 12) * fall
+    return from
+      .clone()
+      .addScaledVector(velocity, t)
+      .setY(from.y + velocity.y * t - 4.9 * t * t)
+  })
+  const uniforms = {
+    uTime: options.time,
+    uColor: { value: new THREE.Color() },
+    uFogColor: { value: new THREE.Color() },
+    uFlow: { value: 1 },
+    uCut: { value: -Infinity },
+    uFogNear: { value: options.fog?.near ?? FOG_NEAR },
+    uFogFar: { value: options.fog?.far ?? FOG_FAR },
+  }
+  const mesh = new THREE.Mesh(
+    new THREE.TubeGeometry(
+      new THREE.CatmullRomCurve3(points),
+      24,
+      options.width,
+      6
+    ),
+    new THREE.ShaderMaterial({
+      vertexShader: streamVertex,
+      fragmentShader: streamFragment,
+      uniforms,
+      transparent: true,
+      depthWrite: false,
+    })
+  )
+  return {
+    mesh,
+    /** Where it meets height `to`. */
+    landing: points[12]!.clone(),
+    flow: uniforms.uFlow,
+    cut: uniforms.uCut,
+    daylight(light: Daylight) {
+      uniforms.uColor.value
+        .copy(light.sky)
+        .lerp(light.light, 0.5)
+        .multiplyScalar(0.9 + 0.3 * (1 - light.night))
+      uniforms.uFogColor.value.copy(light.horizon)
     },
   }
 }
