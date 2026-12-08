@@ -5,8 +5,8 @@ import type { ComponentProps } from "react"
 import { cn } from "@/lib/utils"
 
 /**
- * Pills are the only buttons: ink outline, hard offset shadow, and they
- * press into the page on click. Ink is the primary; paper the secondary;
+ * Pills are the only buttons: quiet, round, and they give a little on
+ * click. Ink is the primary; paper the secondary;
  * block takes the colour of the section it sits in.
  */
 export const pillVariants = cva(
@@ -14,10 +14,10 @@ export const pillVariants = cva(
   {
     variants: {
       variant: {
-        ink: "pressable border-2 border-ink bg-ink text-paper hover:bg-ink-hover",
+        ink: "pressable border border-ink bg-ink text-paper hover:bg-ink-hover",
         paper:
-          "pressable border-2 border-ink bg-paper-raised text-ink hover:bg-paper-hover",
-        block: "pressable border-2 border-ink bg-block text-on-block",
+          "pressable border border-line bg-paper-raised text-ink hover:bg-paper-hover",
+        block: "pressable border border-transparent bg-block text-on-block",
         ghost: "pressable-flat text-ink hover:bg-paper-sunk",
       },
       size: {

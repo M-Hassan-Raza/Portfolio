@@ -2,9 +2,8 @@ import { Suspense, use } from "react"
 import { profile } from "#content"
 import { ossStats } from "#content/oss-stats"
 import { CodeBlock } from "./code-block"
-import { AsciiCover, Screen } from "./ascii-cover"
+import { AsciiCover, Screen, coverAsset } from "./ascii-cover"
 import { cn } from "@/lib/utils"
-import { coverAsset } from "@/components/studio/cover-card"
 import { loadBody } from "@/lib/content/bodies"
 import type { ComponentProps } from "react"
 
@@ -27,6 +26,14 @@ function ProofList() {
     </ul>
   )
 }
+/** Wide tables scroll inside the column instead of widening the page. */
+function ProseTable(props: ComponentProps<"table">) {
+  return (
+    <div className="table-scroll">
+      <table {...props} />
+    </div>
+  )
+}
 /** Authored covers print at card size, so they use the legible half-density art. */
 function ProseCover(props: ComponentProps<typeof AsciiCover>) {
   return <AsciiCover {...props} asset={coverAsset(props.asset)} />
@@ -37,6 +44,7 @@ const components = {
   OssCount,
   ProofList,
   pre: CodeBlock,
+  table: ProseTable,
 }
 
 /**

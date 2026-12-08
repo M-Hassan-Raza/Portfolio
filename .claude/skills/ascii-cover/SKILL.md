@@ -1,11 +1,11 @@
 ---
 name: ascii-cover
-description: Generate ASCII portfolio covers and connect them to MDX.
+description: Generate ASCII book covers and halftoned product screens and connect them to MDX.
 ---
 
 # ASCII cover pipeline
 
-The portfolio loads halftone ASCII through the React `AsciiCover` component. Use this pipeline when adding or replacing a cover.
+The portfolio loads halftone ASCII through the React `AsciiCover` and `Screen` components, for book covers in shelf notes and product screens in case studies (halftoned so no customer data survives). Blog posts and projects don't take ASCII covers: they get a garden print drawn from their path (`src/components/studio/garden-print.tsx`), with nothing to add.
 
 ## Tools
 
@@ -20,7 +20,7 @@ Both are already installed via Homebrew.
 
 | Variant | Use for | Aspect | jp2a args | Output rows |
 |---|---|---|---|---|
-| Wide | Blog covers, project covers, home hero panels | 16:10 | `--width=280 --height=88` | 88 |
+| Wide | Product screens | 16:10 | `--width=280 --height=88` | 88 |
 | Portrait | Book covers | 2:3 | `--width=280 --height=210` | 210 |
 | Square | Profile portrait | 1:1 | `--width=280 --height=140` | 140 |
 
@@ -42,32 +42,28 @@ Both are already installed via Homebrew.
    ```
 4. **Wire it into the page.** Two integration points exist depending on context:
 
-   **Front-matter cover** (blog posts, project pages, book section indexes):
-   ```yaml
-   cover:
-     ascii: "<key>"
-     alt: "Plain-language description"
-   ```
-   Document covers render through `DocumentView`; the homepage reads its cover reference from home metadata.
-
-   **Inline MDX component** (for example, individual books):
+   **Book cover** in a shelf note:
    ```mdx
    <AsciiCover asset="<key>" alt="Alt text" variant="portrait" />
    ```
-   Supported variants are `portrait`, `landscape` (default), and `screen`.
+
+   **Product screen** in a case study:
+   ```mdx
+   <Screen asset="<key>" caption="What the screen shows." />
+   ```
 
 5. **Verify.** Run `pnpm verify`, then inspect the affected page with `pnpm preview` on port 3000 at desktop and mobile widths.
 
 ## Where to put new keys
 
 - `assets/ascii-covers/<key>.txt` — ASCII output
-- One reference in either frontmatter or an MDX component
+- One reference in an MDX component
 
 Don't add the source image to the repo — only the `.txt` ships.
 
 ## Key naming
 
-Keep keys short and stable: book titles → `brotherskaramazov`, `sole`, projects → `<slug>-cover`, blog buckets → `ai`, `engineering`, `craft`, profile → `profile`. If unsure, mirror what's already in `assets/ascii-covers/`.
+Keep keys short and stable: book titles → `brotherskaramazov`, `sole`, product screens → `<project>-<screen>`. If unsure, mirror what's already in `assets/ascii-covers/`.
 
 ## When the result looks wrong
 
@@ -77,6 +73,5 @@ Keep keys short and stable: book titles → `brotherskaramazov`, `sole`, project
 
 ## Reference: known-good covers
 
-- 16:10 blog: `assets/ascii-covers/post-war-stories.txt` (88 rows, 280 cols)
+- 16:10 screen: `assets/ascii-covers/polaris-invoice.txt`
 - 2:3 book: `assets/ascii-covers/sole.txt` (210 rows)
-- 1:1 profile: `assets/ascii-covers/profile.txt` (140 rows)

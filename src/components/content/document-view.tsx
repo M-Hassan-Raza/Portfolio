@@ -63,7 +63,7 @@ export function DocumentView({
       return <OpenSourceView document={document} />
     }
     case "not-found":
-      return <NotFoundView body={<ContentBody path={document.path} />} />
+      return <NotFoundView garden body={<ContentBody path={document.path} />} />
     case "page":
       if (document.path.startsWith("/books/")) {
         const { ShelfPage } = use(views["shelf-page"]())

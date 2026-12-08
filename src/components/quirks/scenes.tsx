@@ -33,7 +33,7 @@ export function KonamiScene({ onDone }: { onDone: () => void }) {
         className="pointer-events-none fixed inset-0 z-popover grid place-items-center px-4"
       >
         <motion.div
-          data-block="lemon"
+          data-block="straw"
           className="flex flex-col items-center gap-2 rounded-[22px] border-2 border-ink bg-block px-8 py-6 text-on-block shadow-lift"
           initial={{ scale: 0, rotate: -16 }}
           animate={{ scale: 1, rotate: -4 }}
@@ -66,7 +66,7 @@ function RuntimeChart() {
             key={index}
             className={
               index === 0
-                ? "flex-1 rounded-t-[4px] bg-grass"
+                ? "flex-1 rounded-t-[4px] bg-moss"
                 : "flex-1 rounded-t-[4px] bg-line-strong"
             }
             style={{ height: `${height}%`, originY: 1 }}
@@ -100,7 +100,7 @@ function Result({ label, value }: { label: string; value: string }) {
       <span className="text-3xl font-extrabold tracking-[-0.03em]">
         {value}
       </span>
-      <span className="text-sm font-semibold text-grass-text">
+      <span className="text-sm font-semibold text-moss-text">
         Beats 100.00%
       </span>
     </div>
@@ -130,7 +130,7 @@ export function LeetcodeScene({ onClose }: { onClose: () => void }) {
       open
       onOpenChange={(open) => !open && onClose()}
       title="Accepted"
-      titleClassName="text-[2.25rem] text-grass-text"
+      titleClassName="text-[2.25rem] text-moss-text"
       description="Submitted by visitor, just now."
       className="sm:max-w-xl"
     >
@@ -174,7 +174,7 @@ function Envelope() {
   } as const
   return (
     <svg
-      data-block="pink"
+      data-block="sakura"
       viewBox="0 -40 260 230"
       className="mx-auto h-auto w-60 overflow-visible"
       role="img"
@@ -394,7 +394,7 @@ export function SecretBadge({
       transition={springs.pop}
     >
       <motion.span
-        data-block="lemon"
+        data-block="straw"
         className="relative grid size-11 place-items-center text-block"
         initial={{ rotate: -120, scale: 0.4 }}
         animate={{ rotate: 0, scale: 1 }}

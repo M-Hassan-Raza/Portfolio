@@ -3,22 +3,22 @@ import { cn } from "@/lib/utils"
 
 /**
  * Advance width in em of each fitted string at the .fit-text settings
- * (Bricolage Grotesque, wght 800, wdth 88, opsz 96, -0.045em), measured once
- * in Chromium. Unknown strings get an estimate.
+ * (Satoshi, wght 300, -0.045em), measured once in Chromium. Unknown strings
+ * get an estimate.
  */
 const measured: Record<string, number> = {
-  "404": 1.435,
-  Obelisk: 2.572,
-  Polaris: 2.385,
-  October: 2.82,
-  Anatomia: 3.384,
-  Bonnet: 2.507,
-  Cogitator: 3.238,
-  RISQ: 1.619,
+  "404": 1.777,
+  Obelisk: 2.815,
+  Polaris: 2.486,
+  October: 3.194,
+  Anatomia: 3.684,
+  Bonnet: 2.796,
+  Cogitator: 3.563,
+  RISQ: 1.987,
 }
 
 export function fitOf(text: string) {
-  return (measured[text] ?? text.length * 0.52) + 0.03
+  return (measured[text] ?? text.length * 0.45) + 0.03
 }
 
 /**

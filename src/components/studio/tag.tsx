@@ -17,7 +17,7 @@ export function MetaPill({
         "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[0.8125rem] font-semibold tabular",
         tone === "outline" && "border-[1.5px] border-current",
         tone === "sunk" && "bg-paper-sunk text-ink-soft",
-        tone === "block" && "border-[1.5px] border-ink bg-block text-on-block",
+        tone === "block" && "border border-line bg-block text-on-block",
         tone === "ink" && "bg-ink text-paper",
         className
       )}
@@ -27,23 +27,20 @@ export function MetaPill({
   )
 }
 
-/** A small label with a hard shadow, stuck at an angle (status, awards). */
+/** A small label pinned to a card's edge (status, awards). */
 export function Stamp({
   children,
-  rotate = -4,
   className,
 }: {
   children: ReactNode
-  rotate?: number
   className?: string
 }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-paper-raised px-3 py-1 type-label whitespace-nowrap text-ink shadow-small",
+        "inline-flex items-center gap-1.5 rounded-full border border-line bg-paper-raised px-3 py-1 type-label whitespace-nowrap text-ink shadow-rest",
         className
       )}
-      style={{ rotate: `${rotate}deg` }}
     >
       {children}
     </span>

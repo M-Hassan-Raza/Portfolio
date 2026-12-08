@@ -1,30 +1,26 @@
 import { Link } from "@tanstack/react-router"
 import { ArrowUpRight } from "lucide-react"
-import { memo, useCallback, useEffect, useRef, useState } from "react"
+import { memo, useCallback, useRef, useState } from "react"
 import type { ReactNode } from "react"
 import type { BlockName } from "@/lib/studio"
 import { useFinePointer, usePrefersReducedMotion } from "@/lib/ascii/media"
-import { preloadArt } from "@/components/ascii/ascii-art"
 import { cn } from "@/lib/utils"
-import { CoverFrame, coverAsset } from "./cover-card"
+import { CoverFrame } from "./cover-card"
 
 export type IndexRow = {
   key: string
   href: string
   title: ReactNode
-  /** Plain title for the floating cover's alt text. */
-  label: string
   block: BlockName
   year?: string
   meta?: ReactNode
   note?: ReactNode
-  cover?: string
   external?: boolean
 }
 
 /**
- * Titles stacked tight between ink rules. Hovering (or focusing) a row floods
- * it with that piece's own colour and floats its cover, as a tilted sticker,
+ * Titles between hairlines. Hovering (or focusing) a row washes it in that
+ * piece's own tone and floats its cover, as a small paper card,
  * near the cursor. Touch devices just tap through.
  *
  * Hover only re-renders the floating cover, never the rows, and the cover is
@@ -48,9 +44,7 @@ export function IndexList({
   const current = useRef<{ x: number; y: number } | null>(null)
   const frame = useRef(0)
 
-  const showThumbs = finePointer && rows.some((row) => row.cover)
-
-  useEffect(() => () => cancelAnimationFrame(frame.current), [])
+  const showThumbs = finePointer
 
   function place() {
     frame.current = 0
@@ -94,17 +88,16 @@ export function IndexList({
 
   return (
     <ul
-      ref={listRef}
-      onPointerEnter={() => {
-        if (!showThumbs) return
-        for (const row of rows) if (row.cover) preloadArt(coverAsset(row.cover))
+      ref={(node) => {
+        listRef.current = node
+        return () => cancelAnimationFrame(frame.current)
       }}
       onPointerMove={onMove}
       onPointerLeave={() => {
         setActive(null)
         current.current = null
       }}
-      className={cn("relative border-t-2 border-ink", className)}
+      className={cn("relative border-t border-line", className)}
     >
       {rows.map((row) => (
         <Row key={row.key} row={row} size={size} onEnter={onEnter} />
@@ -116,16 +109,12 @@ export function IndexList({
           data-block={active?.block}
           className={cn(
             "pointer-events-none absolute top-0 left-0 z-dropdown w-[14rem] transition-opacity duration-150",
-            active?.cover ? "opacity-100" : "opacity-0"
+            active ? "opacity-100" : "opacity-0"
           )}
         >
-          {active?.cover && (
-            <div className="-rotate-3 rounded-xl border-2 border-ink bg-paper-raised p-1.5 shadow-rest">
-              <CoverFrame
-                asset={active.cover}
-                alt={active.label}
-                aspect="aspect-[16/11]"
-              />
+          {active && (
+            <div className="rounded-xl border border-line bg-paper-raised p-1.5 shadow-rest">
+              <CoverFrame seed={active.href} aspect="aspect-[16/11]" />
             </div>
           )}
         </div>
@@ -146,7 +135,7 @@ const Row = memo(function IndexListRow({
   return (
     <li
       data-block={row.block}
-      className="border-b-2 border-ink"
+      className="border-b border-line"
       onPointerEnter={() => onEnter(row)}
     >
       <RowLink row={row}>
@@ -154,10 +143,9 @@ const Row = memo(function IndexListRow({
           className={cn(
             "flex min-w-0 items-start gap-2",
             size === "large"
-              ? "text-[clamp(1.9rem,3.4vw+0.6rem,3.5rem)] leading-[0.98] font-extrabold tracking-[-0.04em] [font-stretch:90%]"
-              : "text-[clamp(1.35rem,1.4vw+0.8rem,1.9rem)] leading-[1.1] font-bold tracking-[-0.03em] [font-stretch:94%]"
+              ? "text-[clamp(1.4rem,1vw+1rem,1.95rem)] leading-[1.12] tracking-[-0.015em]"
+              : "text-[clamp(1.2rem,0.6vw+1rem,1.5rem)] leading-[1.15] font-medium tracking-[-0.01em]"
           )}
-          style={{ fontVariationSettings: '"opsz" 72' }}
         >
           <span className="min-w-0 text-balance">{row.title}</span>
           {row.year && (
@@ -174,7 +162,7 @@ const Row = memo(function IndexListRow({
               </span>
             )}
             {row.note && (
-              <span className="wipe-soft max-w-[36ch] font-serif text-[0.975rem] leading-snug text-ink-soft">
+              <span className="wipe-soft max-w-[36ch] text-[0.975rem] leading-snug text-ink-soft">
                 {row.note}
               </span>
             )}

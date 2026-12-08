@@ -21,7 +21,8 @@ blurbs='{
   "codingjoe/django-health-check": "Health checks for Django apps",
   "evloghq/evlog": "Structured, one-event-per-request logging",
   "django-hijack/django-hijack": "Log in as another user in Django, for support and debugging",
-  "fallow-rs/fallow-skills": "Agent skills for working with Fallow"
+  "fallow-rs/fallow-skills": "Agent skills for working with Fallow",
+  "TanStack/highlight": "Small synchronous syntax highlighter for blogs and docs"
 }'
 
 prs=$(gh search prs --author "$author" --merged --visibility public --limit 1000 \

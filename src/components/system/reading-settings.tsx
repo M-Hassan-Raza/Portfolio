@@ -47,7 +47,7 @@ export function ReadingSettingsDialog({
         <div
           role="group"
           aria-labelledby="text-size-label"
-          className="flex items-center gap-1 rounded-full border-2 border-ink p-1"
+          className="flex items-center gap-1 rounded-full border border-line p-1"
         >
           {textSizes.map((size) => (
             <button
@@ -66,7 +66,7 @@ export function ReadingSettingsDialog({
           ))}
         </div>
       </section>
-      <ul className="flex flex-col border-t-2 border-ink">
+      <ul className="flex flex-col border-t border-line">
         {toggles.map((key) => (
           <li key={key} className="border-b-[1.5px] border-line">
             <PreferenceSwitch
@@ -121,7 +121,7 @@ function PreferenceSwitch({
       </span>
       <span
         aria-hidden="true"
-        className="flex h-7 w-12 shrink-0 items-center rounded-full border-2 border-ink bg-paper p-0.5 transition-colors group-aria-checked:justify-end group-aria-checked:bg-ink"
+        className="flex h-7 w-12 shrink-0 items-center rounded-full border border-line bg-paper p-0.5 transition-colors group-aria-checked:justify-end group-aria-checked:bg-ink"
       >
         <span className="size-5 rounded-full bg-ink group-aria-checked:bg-paper" />
       </span>

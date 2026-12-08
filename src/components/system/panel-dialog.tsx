@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/dialog"
 import { cn } from "@/lib/utils"
 
-/** A paper panel with the sticker edge, centred over the page. */
+/** A paper panel with a hairline edge, centred over the page. */
 export function PanelDialog({
   open,
   onOpenChange,
@@ -30,7 +30,7 @@ export function PanelDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         className={cn(
-          "max-h-[calc(100dvh-2rem)] gap-6 overflow-y-auto rounded-[24px] border-2 border-ink bg-paper-raised p-6 text-ink shadow-rest ring-0 sm:max-w-2xl sm:p-8",
+          "max-h-[calc(100dvh-2rem)] gap-6 overflow-y-auto rounded-[24px] border border-line bg-paper-raised p-6 text-ink shadow-rest ring-0 sm:max-w-2xl sm:p-8",
           className
         )}
       >

@@ -1,20 +1,31 @@
 /*
- * Direction: Mix. Editorial's loud colour blocks, playful's chunky type and
- * sticker cards. Cream paper and near-black ink everywhere, six saturated
- * blocks for sections and pieces. Paper and ink swap in dark mode; the
- * blocks never do. Every colour the site uses is a name in this file.
+ * Direction: a quiet garden on clean paper. Pure white by day, true black
+ * at night, neutral greys between, Satoshi throughout,
+ * and six muted traditional tones for sections and pieces: persimmon,
+ * indigo, moss, straw, wisteria and sakura. Paper and ink swap in dark
+ * mode. Every colour the site uses is a name in this file.
  */
-@import "@fontsource-variable/bricolage-grotesque/standard.css";
-@import "@fontsource-variable/fraunces/full.css";
-@import "@fontsource-variable/fraunces/full-italic.css";
+/* Satoshi, self-hosted (scripts/fetch-fonts.sh puts it in static/fonts). */
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/Satoshi-Variable.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/Satoshi-VariableItalic.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: italic;
+  font-display: swap;
+}
 /* Only downloaded when a visitor turns on the hyperlegible font. */
 @import "@fontsource-variable/atkinson-hyperlegible-next/index.css";
 
 :root {
-  --font-sans-family:
-    "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans-family: "Satoshi", ui-sans-serif, system-ui, sans-serif;
   --font-heading-family: var(--font-sans-family);
-  --font-serif-family: "Fraunces Variable", ui-serif, Georgia, serif;
   /* Code blocks only. The design itself never sets mono. */
   --font-mono-family:
     ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
@@ -22,76 +33,77 @@
   --radius: 0.875rem;
 
   /* ── Paper and ink: the only colours that flip ─────────────────────── */
-  --paper: oklch(0.955 0.014 84);
-  --paper-raised: oklch(0.985 0.008 84);
-  --paper-sunk: oklch(0.922 0.017 82);
-  --paper-hover: oklch(0.938 0.016 83);
-  --ink: oklch(0.19 0.008 55);
-  --ink-hover: oklch(0.3 0.01 55);
-  --ink-soft: oklch(0.43 0.014 58);
-  --ink-faint: oklch(0.56 0.014 62);
-  --line: oklch(0.85 0.016 80);
-  --line-strong: oklch(0.76 0.018 78);
+  --paper: oklch(1 0 0);
+  --paper-raised: oklch(1 0 0);
+  --paper-sunk: oklch(0.975 0 0);
+  --paper-hover: oklch(0.965 0 0);
+  --ink: oklch(0.145 0 0);
+  --ink-hover: oklch(0.27 0 0);
+  --ink-soft: oklch(0.45 0 0);
+  --ink-faint: oklch(0.58 0 0);
+  --line: oklch(0.922 0 0);
+  --line-strong: oklch(0.85 0 0);
 
   /* Mode-independent paper and ink, for anything sitting on a block. */
-  --paper-fixed: oklch(0.955 0.014 84);
-  --paper-fixed-raised: oklch(0.985 0.008 84);
-  --paper-fixed-sunk: oklch(0.922 0.017 82);
-  --ink-fixed: oklch(0.19 0.008 55);
-  --ink-fixed-soft: oklch(0.36 0.012 58);
+  --paper-fixed: oklch(1 0 0);
+  --paper-fixed-raised: oklch(1 0 0);
+  --paper-fixed-sunk: oklch(0.975 0 0);
+  --ink-fixed: oklch(0.145 0 0);
+  --ink-fixed-soft: oklch(0.37 0 0);
 
-  /* ── Six blocks: block / deep (type on block) / tint / on / text ───── */
-  --tomato: oklch(0.66 0.23 34);
-  --tomato-deep: oklch(0.36 0.14 33);
-  --tomato-tint: oklch(0.92 0.05 35);
-  --on-tomato: var(--ink-fixed);
-  --tomato-text: oklch(0.56 0.22 34);
+  /* ── Six tones: block / deep (type on block) / tint / on / text ────── */
+  --persimmon: oklch(0.885 0.04 55);
+  --persimmon-deep: oklch(0.38 0.07 45);
+  --persimmon-tint: oklch(0.945 0.022 55);
+  --on-persimmon: var(--ink-fixed);
+  --persimmon-text: oklch(0.52 0.1 45);
 
-  --ultramarine: oklch(0.47 0.29 268);
-  --ultramarine-deep: oklch(0.24 0.14 270);
-  --ultramarine-tint: oklch(0.9 0.05 275);
-  --on-ultramarine: var(--paper-fixed);
-  --ultramarine-text: oklch(0.47 0.29 268);
+  --indigo: oklch(0.875 0.028 250);
+  --indigo-deep: oklch(0.27 0.05 258);
+  --indigo-tint: oklch(0.935 0.018 250);
+  --on-indigo: var(--ink-fixed);
+  --indigo-text: oklch(0.45 0.075 255);
 
-  --grass: oklch(0.72 0.18 152);
-  --grass-deep: oklch(0.3 0.08 152);
-  --grass-tint: oklch(0.94 0.06 155);
-  --on-grass: var(--ink-fixed);
-  --grass-text: oklch(0.5 0.14 152);
+  --moss: oklch(0.89 0.032 135);
+  --moss-deep: oklch(0.33 0.045 138);
+  --moss-tint: oklch(0.945 0.022 135);
+  --on-moss: var(--ink-fixed);
+  --moss-text: oklch(0.47 0.07 140);
 
-  --lemon: oklch(0.93 0.17 102);
-  --lemon-deep: oklch(0.38 0.08 95);
-  --lemon-tint: oklch(0.97 0.07 102);
-  --on-lemon: var(--ink-fixed);
-  --lemon-text: oklch(0.5 0.1 95);
+  --straw: oklch(0.92 0.036 88);
+  --straw-deep: oklch(0.4 0.045 82);
+  --straw-tint: oklch(0.965 0.022 90);
+  --on-straw: var(--ink-fixed);
+  --straw-text: oklch(0.5 0.06 80);
 
-  --violet: oklch(0.47 0.25 290);
-  --violet-deep: oklch(0.23 0.13 290);
-  --violet-tint: oklch(0.9 0.05 295);
-  --on-violet: var(--paper-fixed);
-  --violet-text: oklch(0.47 0.25 290);
+  --wisteria: oklch(0.88 0.028 300);
+  --wisteria-deep: oklch(0.32 0.05 300);
+  --wisteria-tint: oklch(0.945 0.018 300);
+  --on-wisteria: var(--ink-fixed);
+  --wisteria-text: oklch(0.5 0.075 300);
 
-  --pink: oklch(0.77 0.2 340);
-  --pink-deep: oklch(0.4 0.17 345);
-  --pink-tint: oklch(0.93 0.05 340);
-  --on-pink: var(--ink-fixed);
-  --pink-text: oklch(0.55 0.22 345);
+  --sakura: oklch(0.9 0.03 350);
+  --sakura-deep: oklch(0.42 0.07 352);
+  --sakura-tint: oklch(0.955 0.018 350);
+  --on-sakura: var(--ink-fixed);
+  --sakura-text: oklch(0.55 0.09 352);
 
   /* Scribbles are ink on paper and the block's deep shade on a block. */
   --pop: var(--ink);
   --ring-soft: var(--line);
-  /* Hard sticker shadow: always ink, so it swaps with the theme. */
-  --sticker-shade: var(--ink);
-  --overlay: oklch(0.19 0.008 55 / 0.55);
+  /* Soft shade under lifted paper. */
+  --shade: oklch(0 0 0 / 0.14);
+  --shade-soft: oklch(0 0 0 / 0.05);
+  --overlay: oklch(0 0 0 / 0.4);
   /* The footer is always ink; at night it needs a rule to part from the page. */
   --footer-rule: var(--ink-fixed);
 
   /* The terminal and vim plate: always ink, whatever the theme. */
   --term-plate: var(--ink-fixed);
-  --term-raised: oklch(0.25 0.01 55);
+  --term-raised: oklch(0.24 0 0);
   --term-ink: var(--paper-fixed);
-  --term-soft: oklch(0.7 0.012 78);
-  --term-faint: oklch(0.48 0.01 62);
+  --term-soft: oklch(0.72 0 0);
+  --term-faint: oklch(0.5 0 0);
   --term-prompt: oklch(0.8 0.17 152);
   --term-error: oklch(0.72 0.19 33);
   --term-accent: oklch(0.9 0.16 102);
@@ -119,11 +131,11 @@
 
   --destructive: oklch(0.55 0.22 30);
   --destructive-foreground: var(--paper-fixed);
-  --destructive-tint: var(--tomato-tint);
+  --destructive-tint: var(--persimmon-tint);
   --destructive-tint-hover: oklch(0.88 0.07 35);
-  --destructive-ring: var(--tomato);
-  --destructive-border: var(--tomato);
-  --destructive-soft-foreground: var(--tomato-deep);
+  --destructive-ring: var(--persimmon);
+  --destructive-border: var(--persimmon);
+  --destructive-soft-foreground: var(--persimmon-deep);
 
   --border: var(--line);
   --border-soft: var(--line);
@@ -145,10 +157,10 @@
   --signal: var(--ink);
   --signal-foreground: var(--paper);
   --signal-hover: var(--ink-hover);
-  --signal-tint: var(--lemon-tint);
+  --signal-tint: var(--straw-tint);
   --signal-tint-foreground: var(--ink-fixed);
 
-  --selection: var(--lemon);
+  --selection: var(--straw);
   --selection-foreground: var(--ink-fixed);
   --grid-line: var(--line);
   --code-surface: var(--paper-sunk);
@@ -157,59 +169,127 @@
   --shiki-foreground: var(--code-foreground);
   --shiki-background: var(--code-surface);
   --shiki-token-comment: var(--ink-faint);
-  --shiki-token-keyword: var(--violet-text);
-  --shiki-token-constant: var(--ultramarine-text);
-  --shiki-token-string: var(--grass-text);
-  --shiki-token-string-expression: var(--grass-text);
-  --shiki-token-function: var(--tomato-text);
+  --shiki-token-keyword: var(--wisteria-text);
+  --shiki-token-constant: var(--indigo-text);
+  --shiki-token-string: var(--moss-text);
+  --shiki-token-string-expression: var(--moss-text);
+  --shiki-token-function: var(--persimmon-text);
   --shiki-token-parameter: var(--ink-soft);
   --shiki-token-punctuation: var(--ink-faint);
-  --shiki-token-link: var(--ultramarine-text);
+  --shiki-token-link: var(--indigo-text);
 
   --ascii-ink: var(--ink);
   --ascii-ink-accent: var(--ink);
   --ascii-faint: var(--ink-faint);
-  --ascii-plate: var(--ink-fixed);
-  --ascii-plate-ink: var(--paper-fixed);
+  /* Photo covers print faintly, like pencil on washi. */
+  --ascii-plate: var(--paper-sunk);
+  --ascii-plate-ink: var(--ink-soft);
   --ascii-wght: 460;
   --ascii-blend: multiply;
   --ascii-mask: none;
+
+  /* ── The home page garden (src/components/garden/) ──────────────────── */
+  /*
+   * The garden keeps the visitor's own time, whatever the theme: its light
+   * blends through these four moments by the sun's height.
+   */
+  --garden-day-sky: oklch(0.8 0.045 236);
+  --garden-day-horizon: oklch(0.95 0.014 84);
+  --garden-day-light: oklch(0.985 0.022 85);
+  --garden-golden-sky: oklch(0.74 0.055 258);
+  --garden-golden-horizon: oklch(0.88 0.07 62);
+  --garden-golden-light: oklch(0.86 0.12 62);
+  --garden-twilight-sky: oklch(0.38 0.065 272);
+  --garden-twilight-horizon: oklch(0.64 0.07 22);
+  --garden-twilight-light: oklch(0.62 0.06 300);
+  --garden-night-sky: oklch(0.17 0.04 266);
+  --garden-night-horizon: oklch(0.29 0.04 256);
+  --garden-night-light: oklch(0.84 0.045 250);
+  /* What things are made of. */
+  --garden-bark: oklch(0.36 0.025 50);
+  --garden-stone: oklch(0.62 0.012 75);
+  /* Flat stones: the sunlit face and the cut of carved type. */
+  --garden-stone-lit: oklch(0.7 0.012 78);
+  --garden-stone-shade: oklch(0.47 0.012 70);
+  --garden-moss: oklch(0.52 0.08 135);
+  --garden-snow: oklch(0.985 0.006 240);
+  --garden-lantern-glow: oklch(0.86 0.14 72);
+  --garden-pine-1: oklch(0.36 0.06 155);
+  --garden-pine-2: oklch(0.42 0.07 145);
+  --garden-pine-3: oklch(0.3 0.05 165);
+  --garden-sakura-1: oklch(0.9 0.06 350);
+  --garden-sakura-2: oklch(0.84 0.09 355);
+  --garden-sakura-3: oklch(0.95 0.03 340);
+  --garden-summer-1: oklch(0.6 0.14 135);
+  --garden-summer-2: oklch(0.52 0.13 145);
+  --garden-summer-3: oklch(0.68 0.14 125);
+  --garden-maple-1: oklch(0.58 0.2 32);
+  --garden-maple-2: oklch(0.66 0.18 50);
+  --garden-maple-3: oklch(0.48 0.17 25);
+  --garden-silt: oklch(0.31 0.04 150);
+  --garden-koi-white: oklch(0.95 0.014 85);
+  --garden-koi-red: oklch(0.6 0.19 34);
+  --garden-koi-gold: oklch(0.8 0.13 82);
+  --garden-koi-ink: oklch(0.22 0.012 250);
+  --garden-gravel: oklch(0.87 0.012 85);
+  --garden-bamboo: oklch(0.6 0.11 128);
+  --garden-wood: oklch(0.56 0.04 62);
 }
 
-/* Night: the paper goes near-black, the ink goes cream, blocks stay loud. */
-.dark {
-  --paper: oklch(0.165 0.006 55);
-  --paper-raised: oklch(0.215 0.008 55);
-  --paper-sunk: oklch(0.245 0.009 55);
-  --paper-hover: oklch(0.27 0.01 55);
-  --ink: oklch(0.945 0.014 84);
-  --ink-hover: oklch(0.86 0.014 84);
-  --ink-soft: oklch(0.76 0.014 78);
-  --ink-faint: oklch(0.62 0.012 70);
-  --line: oklch(0.32 0.01 55);
-  --line-strong: oklch(0.42 0.012 60);
+/*
+ * Night: the paper goes true black with near-black surfaces and grey
+ * hairlines, the ink goes off-white, and the six tones sink to dusk shades
+ * with pale type. Warm tones turn to cool slates at night, so nothing reads
+ * brown.
+ * The home hero also takes night ink when the garden behind it is dark.
+ */
+.dark,
+[data-sky-scope][data-sky="night"] {
+  --paper: oklch(0 0 0);
+  --paper-raised: oklch(0.145 0 0);
+  --paper-sunk: oklch(0.18 0 0);
+  --paper-hover: oklch(0.21 0 0);
+  --ink: oklch(0.94 0 0);
+  --ink-hover: oklch(0.86 0 0);
+  --ink-soft: oklch(0.72 0 0);
+  --ink-faint: oklch(0.6 0 0);
+  --line: oklch(0.27 0 0);
+  --line-strong: oklch(0.37 0 0);
 
-  --tomato: oklch(0.64 0.23 33);
-  --tomato-tint: oklch(0.23 0.06 33);
-  --tomato-text: oklch(0.7 0.19 35);
-  --ultramarine: oklch(0.5 0.28 268);
-  --ultramarine-tint: oklch(0.22 0.09 272);
-  --ultramarine-text: oklch(0.72 0.14 272);
-  --grass: oklch(0.7 0.17 152);
-  --grass-tint: oklch(0.24 0.05 155);
-  --grass-text: oklch(0.78 0.15 152);
-  --lemon: oklch(0.89 0.16 102);
-  --lemon-tint: oklch(0.27 0.05 100);
-  --lemon-text: oklch(0.9 0.15 102);
-  --violet: oklch(0.52 0.24 290);
-  --violet-tint: oklch(0.21 0.08 292);
-  --violet-text: oklch(0.74 0.14 292);
-  --pink: oklch(0.74 0.19 340);
-  --pink-tint: oklch(0.24 0.07 340);
-  --pink-text: oklch(0.8 0.15 340);
+  --persimmon: oklch(0.24 0.022 285);
+  --persimmon-deep: oklch(0.86 0.04 40);
+  --persimmon-tint: oklch(0.17 0.016 285);
+  --on-persimmon: var(--ink);
+  --persimmon-text: oklch(0.78 0.06 40);
+  --indigo: oklch(0.25 0.04 258);
+  --indigo-deep: oklch(0.86 0.045 255);
+  --indigo-tint: oklch(0.17 0.026 260);
+  --on-indigo: var(--ink);
+  --indigo-text: oklch(0.78 0.07 255);
+  --moss: oklch(0.25 0.035 160);
+  --moss-deep: oklch(0.86 0.045 150);
+  --moss-tint: oklch(0.17 0.022 165);
+  --on-moss: var(--ink);
+  --moss-text: oklch(0.78 0.065 150);
+  --straw: oklch(0.25 0.022 235);
+  --straw-deep: oklch(0.88 0.05 92);
+  --straw-tint: oklch(0.17 0.016 240);
+  --on-straw: var(--ink);
+  --straw-text: oklch(0.8 0.07 90);
+  --wisteria: oklch(0.25 0.04 300);
+  --wisteria-deep: oklch(0.86 0.045 300);
+  --wisteria-tint: oklch(0.17 0.026 295);
+  --on-wisteria: var(--ink);
+  --wisteria-text: oklch(0.78 0.065 300);
+  --sakura: oklch(0.25 0.035 350);
+  --sakura-deep: oklch(0.86 0.045 350);
+  --sakura-tint: oklch(0.17 0.022 350);
+  --on-sakura: var(--ink);
+  --sakura-text: oklch(0.78 0.06 350);
 
-  --overlay: oklch(0.08 0.004 55 / 0.72);
-  --sticker-shade: var(--ink);
+  --overlay: oklch(0 0 0 / 0.7);
+  --shade: oklch(0.02 0 0 / 0.6);
+  --shade-soft: oklch(0.02 0 0 / 0.3);
   --pop: var(--ink);
   --ring-soft: var(--line);
   --footer-rule: var(--line-strong);
@@ -220,11 +300,27 @@
   --ascii-blend: screen;
 }
 
+/* Garden prints (covers): a woodblock palette made from the block they sit
+   in. By day the sun is vermilion and the hills darken toward the viewer; at
+   night the moon is pale and everything near is a silhouette. */
+.garden-print {
+  --print-sun: oklch(0.64 0.17 33);
+  --print-near: var(--block-deep);
+  --print-foam: var(--block-tint);
+  --print-ink: var(--ink-fixed);
+  --print-snow: var(--paper-fixed-raised);
+}
+.dark .garden-print {
+  --print-sun: oklch(0.9 0.035 90);
+  --print-near: var(--ink-fixed);
+  --print-foam: var(--block);
+}
+
 /*
  * One mechanism for per-section and per-piece colour: set data-block on any
  * element and everything inside can say bg-block, text-block-deep, ...
- * Work tomato, writing ultramarine, open source grass, books lemon,
- * about violet, contact pink. Each essay and project wears its own.
+ * Work persimmon, writing indigo, open source moss, books straw,
+ * about wisteria, contact sakura. Each essay and project wears its own.
  */
 :root,
 [data-block="ink"] {
@@ -233,11 +329,11 @@
   --block-tint: var(--paper-sunk);
   --on-block: var(--paper);
   --block-text: var(--ink);
-  --ink-tone: oklch(0.32 0.01 55);
+  --ink-tone: oklch(0.32 0 0);
 }
 .dark,
 .dark [data-block="ink"] {
-  --ink-tone: oklch(0.8 0.014 80);
+  --ink-tone: oklch(0.8 0 0);
 }
 [data-block="paper"] {
   --block: var(--paper-raised);
@@ -246,79 +342,81 @@
   --on-block: var(--ink);
   --block-text: var(--ink);
 }
-[data-block="tomato"] {
-  --block: var(--tomato);
-  --block-deep: var(--tomato-deep);
-  --block-tint: var(--tomato-tint);
-  --on-block: var(--on-tomato);
-  --block-text: var(--tomato-text);
+[data-block="persimmon"] {
+  --block: var(--persimmon);
+  --block-deep: var(--persimmon-deep);
+  --block-tint: var(--persimmon-tint);
+  --on-block: var(--on-persimmon);
+  --block-text: var(--persimmon-text);
 }
-[data-block="ultramarine"] {
-  --block: var(--ultramarine);
-  --block-deep: var(--ultramarine-deep);
-  --block-tint: var(--ultramarine-tint);
-  --on-block: var(--on-ultramarine);
-  --block-text: var(--ultramarine-text);
+[data-block="indigo"] {
+  --block: var(--indigo);
+  --block-deep: var(--indigo-deep);
+  --block-tint: var(--indigo-tint);
+  --on-block: var(--on-indigo);
+  --block-text: var(--indigo-text);
 }
-[data-block="grass"] {
-  --block: var(--grass);
-  --block-deep: var(--grass-deep);
-  --block-tint: var(--grass-tint);
-  --on-block: var(--on-grass);
-  --block-text: var(--grass-text);
+[data-block="moss"] {
+  --block: var(--moss);
+  --block-deep: var(--moss-deep);
+  --block-tint: var(--moss-tint);
+  --on-block: var(--on-moss);
+  --block-text: var(--moss-text);
 }
-[data-block="lemon"] {
-  --block: var(--lemon);
-  --block-deep: var(--lemon-deep);
-  --block-tint: var(--lemon-tint);
-  --on-block: var(--on-lemon);
-  --block-text: var(--lemon-text);
+[data-block="straw"] {
+  --block: var(--straw);
+  --block-deep: var(--straw-deep);
+  --block-tint: var(--straw-tint);
+  --on-block: var(--on-straw);
+  --block-text: var(--straw-text);
 }
-[data-block="violet"] {
-  --block: var(--violet);
-  --block-deep: var(--violet-deep);
-  --block-tint: var(--violet-tint);
-  --on-block: var(--on-violet);
-  --block-text: var(--violet-text);
+[data-block="wisteria"] {
+  --block: var(--wisteria);
+  --block-deep: var(--wisteria-deep);
+  --block-tint: var(--wisteria-tint);
+  --on-block: var(--on-wisteria);
+  --block-text: var(--wisteria-text);
 }
-[data-block="pink"] {
-  --block: var(--pink);
-  --block-deep: var(--pink-deep);
-  --block-tint: var(--pink-tint);
-  --on-block: var(--on-pink);
-  --block-text: var(--pink-text);
+[data-block="sakura"] {
+  --block: var(--sakura);
+  --block-deep: var(--sakura-deep);
+  --block-tint: var(--sakura-tint);
+  --on-block: var(--on-sakura);
+  --block-text: var(--sakura-text);
 }
 
 /*
- * Anything printed on a block (cards, buttons, spines) is cream paper and
- * near-black ink in both themes, the way a sticker on a painted wall would be.
+ * Print keeps white paper and near-black ink whatever the theme, and so
+ * does the home hero while the garden behind it is in daylight.
  */
-.surface-block,
-.print-scope {
+.print-scope,
+[data-sky-scope][data-sky="day"] {
   --paper: var(--paper-fixed);
   --paper-raised: var(--paper-fixed-raised);
   --paper-sunk: var(--paper-fixed-sunk);
-  --paper-hover: oklch(0.938 0.016 83);
+  --paper-hover: oklch(0.965 0 0);
   --ink: var(--ink-fixed);
-  --ink-hover: oklch(0.3 0.01 55);
+  --ink-hover: oklch(0.27 0 0);
   --ink-soft: var(--ink-fixed-soft);
-  --ink-faint: oklch(0.5 0.014 62);
-  --line: oklch(0.85 0.016 80);
-  --sticker-shade: var(--ink-fixed);
+  --ink-faint: oklch(0.52 0 0);
+  --line: oklch(0.922 0 0);
+  --shade: oklch(0 0 0 / 0.14);
+  --shade-soft: oklch(0 0 0 / 0.05);
   --ascii-blend: multiply;
-  --ink-tone: oklch(0.58 0.012 60);
+  --ink-tone: oklch(0.58 0 0);
 }
 
 /*
  * Reading settings (src/lib/preferences.ts). More contrast folds the soft
  * greys into full ink and darkens hairlines; the OS can ask for it too.
  */
-:root[data-contrast="more"] {
+:root[data-contrast="more"],
+:root[data-contrast="more"] [data-sky-scope][data-sky] {
   --ink-soft: var(--ink);
   --ink-faint: var(--ink);
   --line: var(--line-strong);
 }
-:root[data-contrast="more"] :is(.surface-block, .print-scope) {
+:root[data-contrast="more"] .print-scope {
   --ink-soft: var(--ink-fixed);
   --ink-faint: var(--ink-fixed);
 }
@@ -328,15 +426,14 @@
     --ink-faint: var(--ink);
     --line: var(--line-strong);
   }
-  :root:not([data-contrast]) :is(.surface-block, .print-scope) {
+  :root:not([data-contrast]) .print-scope {
     --ink-soft: var(--ink-fixed);
     --ink-faint: var(--ink-fixed);
   }
 }
 
-/* Atkinson Hyperlegible replaces both the grotesque and the serif. */
+/* Atkinson Hyperlegible replaces Satoshi everywhere. */
 :root[data-font="legible"] {
   --font-sans-family:
     "Atkinson Hyperlegible Next Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-serif-family: var(--font-sans-family);
 }

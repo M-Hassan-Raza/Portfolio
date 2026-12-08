@@ -440,7 +440,7 @@ function greetDevelopers() {
   if (greeted) return
   greeted = true
   const tokens = getComputedStyle(document.documentElement)
-  const block = tokens.getPropertyValue("--tomato").trim()
+  const block = tokens.getPropertyValue("--persimmon").trim()
   const ink = tokens.getPropertyValue("--ink-fixed").trim()
   console.log(
     "%c Hassan Raza %c\n\nPoking around? The source is open: https://github.com/M-Hassan-Raza/Portfolio\nPress ` for a terminal, ? for shortcuts. Some commands aren't listed anywhere; try what you'd type at a prompt.",

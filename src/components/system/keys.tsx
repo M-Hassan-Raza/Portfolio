@@ -13,7 +13,7 @@ export function Keys({
       {keys.map((key, index) => (
         <Kbd
           key={`${key}-${index}`}
-          className="h-6 min-w-6 rounded-[7px] border-[1.5px] border-ink bg-paper px-1.5 text-[0.8125rem] font-bold text-ink shadow-press"
+          className="h-6 min-w-6 rounded-[7px] border border-line bg-paper px-1.5 text-[0.8125rem] font-bold text-ink shadow-press"
         >
           {key}
         </Kbd>

@@ -23,7 +23,7 @@ export function AsciiRain({ onDone }: { onDone: () => void }) {
     if (!canvas || !context) return
     const tokens = getComputedStyle(document.documentElement)
     const plate = tokens.getPropertyValue("--ink-fixed").trim()
-    const glyph = tokens.getPropertyValue("--grass").trim()
+    const glyph = tokens.getPropertyValue("--moss").trim()
     const head = tokens.getPropertyValue("--paper-fixed").trim()
 
     // Fill cost grows with every device pixel; chunky glyphs don't need them all.

@@ -1,13 +1,13 @@
 {
-  "generated": "2026-10-06",
-  "merged": 188,
+  "generated": "2026-12-08",
+  "merged": 209,
   "projects": [
     {
       "fork": false,
       "language": "Rust",
       "name": "fallow",
       "repo": "fallow-rs/fallow",
-      "stars": 5009,
+      "stars": 5477,
       "url": "https://github.com/fallow-rs/fallow",
       "blurb": "Dead-code and dependency analysis for TypeScript and JavaScript",
       "merged": 34,
@@ -223,11 +223,17 @@
       "language": "Go",
       "name": "pyscn",
       "repo": "ludo-technologies/pyscn",
-      "stars": 1089,
+      "stars": 1126,
       "url": "https://github.com/ludo-technologies/pyscn",
       "blurb": "Code-quality analyzer for Python, written in Go",
-      "merged": 32,
+      "merged": 33,
       "prs": [
+        {
+          "title": "Fix duplication score to use source-line density",
+          "url": "https://github.com/ludo-technologies/pyscn/pull/857",
+          "number": 857,
+          "merged": "2026-10-24"
+        },
         {
           "title": "fix(lcom): connect Python protocol dispatch",
           "url": "https://github.com/ludo-technologies/pyscn/pull/824",
@@ -424,10 +430,406 @@
     },
     {
       "fork": false,
+      "language": "Python",
+      "name": "kitty",
+      "repo": "kovidgoyal/kitty",
+      "stars": 36102,
+      "url": "https://github.com/kovidgoyal/kitty",
+      "blurb": "GPU-accelerated terminal emulator",
+      "merged": 32,
+      "prs": [
+        {
+          "title": "Preserve pending wrap when restoring the cursor",
+          "url": "https://github.com/kovidgoyal/kitty/pull/10989",
+          "number": 10989,
+          "merged": "2026-12-02"
+        },
+        {
+          "title": "Fix wide characters colliding with scaled text",
+          "url": "https://github.com/kovidgoyal/kitty/pull/10767",
+          "number": 10767,
+          "merged": "2026-10-29"
+        },
+        {
+          "title": "Reject CLI options missing their required value",
+          "url": "https://github.com/kovidgoyal/kitty/pull/10687",
+          "number": 10687,
+          "merged": "2026-10-18"
+        },
+        {
+          "title": "Fix cursor position reports in origin mode",
+          "url": "https://github.com/kovidgoyal/kitty/pull/10682",
+          "number": 10682,
+          "merged": "2026-10-18"
+        },
+        {
+          "title": "Stop scroll animations when closing a window",
+          "url": "https://github.com/kovidgoyal/kitty/pull/10622",
+          "number": 10622,
+          "merged": "2026-10-06"
+        },
+        {
+          "title": "Fix two documentation commands",
+          "url": "https://github.com/kovidgoyal/kitty/pull/10621",
+          "number": 10621,
+          "merged": "2026-10-06"
+        },
+        {
+          "title": "Preserve Go startup errors in test output",
+          "url": "https://github.com/kovidgoyal/kitty/pull/10617",
+          "number": 10617,
+          "merged": "2026-10-06"
+        },
+        {
+          "title": "Use the running launcher directory in test PATH",
+          "url": "https://github.com/kovidgoyal/kitty/pull/10614",
+          "number": 10614,
+          "merged": "2026-10-06"
+        },
+        {
+          "title": "Run all requested Go test names",
+          "url": "https://github.com/kovidgoyal/kitty/pull/10613",
+          "number": 10613,
+          "merged": "2026-10-06"
+        },
+        {
+          "title": "Fix inverted Cursor.text_blink assignments",
+          "url": "https://github.com/kovidgoyal/kitty/pull/10607",
+          "number": 10607,
+          "merged": "2026-10-05"
+        },
+        {
+          "title": "Preserve new hyperlinks during automatic collection",
+          "url": "https://github.com/kovidgoyal/kitty/pull/10566",
+          "number": 10566,
+          "merged": "2026-09-28"
+        },
+        {
+          "title": "Fix session expansion when option values match the command",
+          "url": "https://github.com/kovidgoyal/kitty/pull/10558",
+          "number": 10558,
+          "merged": "2026-09-28"
+        },
+        {
+          "title": "Preserve transparency across launch color overrides",
+          "url": "https://github.com/kovidgoyal/kitty/pull/10557",
+          "number": 10557,
+          "merged": "2026-09-27"
+        },
+        {
+          "title": "ssh kitten: Preserve SSH option values after --kitten",
+          "url": "https://github.com/kovidgoyal/kitty/pull/10553",
+          "number": 10553,
+          "merged": "2026-09-27"
+        },
+        {
+          "title": "Fix session discovery with goto_session options",
+          "url": "https://github.com/kovidgoyal/kitty/pull/10419",
+          "number": 10419,
+          "merged": "2026-08-28"
+        },
+        {
+          "title": "Fix alpha-mask leak when growing the font canvas",
+          "url": "https://github.com/kovidgoyal/kitty/pull/10418",
+          "number": 10418,
+          "merged": "2026-08-28"
+        },
+        {
+          "title": "Fix EOF handling for empty DnD transfers",
+          "url": "https://github.com/kovidgoyal/kitty/pull/10417",
+          "number": 10417,
+          "merged": "2026-08-28"
+        },
+        {
+          "title": "Fix explicit stdin sources in the DnD kitten",
+          "url": "https://github.com/kovidgoyal/kitty/pull/10416",
+          "number": 10416,
+          "merged": "2026-08-28"
+        },
+        {
+          "title": "Fix empty hints selection handling",
+          "url": "https://github.com/kovidgoyal/kitty/pull/10415",
+          "number": 10415,
+          "merged": "2026-08-28"
+        },
+        {
+          "title": "Fix notification close mode",
+          "url": "https://github.com/kovidgoyal/kitty/pull/10414",
+          "number": 10414,
+          "merged": "2026-08-28"
+        },
+        {
+          "title": "Restore hints named-group program arguments",
+          "url": "https://github.com/kovidgoyal/kitty/pull/10413",
+          "number": 10413,
+          "merged": "2026-08-28"
+        },
+        {
+          "title": "Add an independent DnD copy mode",
+          "url": "https://github.com/kovidgoyal/kitty/pull/10412",
+          "number": 10412,
+          "merged": "2026-08-27"
+        },
+        {
+          "title": "Fix composed animation frame metadata",
+          "url": "https://github.com/kovidgoyal/kitty/pull/10410",
+          "number": 10410,
+          "merged": "2026-08-27"
+        },
+        {
+          "title": "Fix builtin kitten development guide",
+          "url": "https://github.com/kovidgoyal/kitty/pull/10359",
+          "number": 10359,
+          "merged": "2026-08-14"
+        },
+        {
+          "title": "Fix Bash SSH hostname detection",
+          "url": "https://github.com/kovidgoyal/kitty/pull/10358",
+          "number": 10358,
+          "merged": "2026-08-14"
+        },
+        {
+          "title": "Document last non-empty get-text extent",
+          "url": "https://github.com/kovidgoyal/kitty/pull/10357",
+          "number": 10357,
+          "merged": "2026-08-13"
+        },
+        {
+          "title": "Skip disabled Bash command hook",
+          "url": "https://github.com/kovidgoyal/kitty/pull/10354",
+          "number": 10354,
+          "merged": "2026-08-12"
+        },
+        {
+          "title": "Complete session file completion",
+          "url": "https://github.com/kovidgoyal/kitty/pull/10353",
+          "number": 10353,
+          "merged": "2026-08-12"
+        },
+        {
+          "title": "Relink when linker commands change",
+          "url": "https://github.com/kovidgoyal/kitty/pull/10350",
+          "number": 10350,
+          "merged": "2026-08-12"
+        },
+        {
+          "title": "Quote choose-files shell output",
+          "url": "https://github.com/kovidgoyal/kitty/pull/10348",
+          "number": 10348,
+          "merged": "2026-08-12"
+        },
+        {
+          "title": "Avoid interpolating SSH login shell paths in fallback helpers",
+          "url": "https://github.com/kovidgoyal/kitty/pull/10038",
+          "number": 10038,
+          "merged": "2026-05-20"
+        },
+        {
+          "title": "Quote SSH bootstrap symlink moves",
+          "url": "https://github.com/kovidgoyal/kitty/pull/10035",
+          "number": 10035,
+          "merged": "2026-05-19"
+        }
+      ]
+    },
+    {
+      "fork": false,
+      "language": "Python",
+      "name": "calibre",
+      "repo": "kovidgoyal/calibre",
+      "stars": 26649,
+      "url": "https://github.com/kovidgoyal/calibre",
+      "blurb": "The e-book manager most people use",
+      "merged": 30,
+      "prs": [
+        {
+          "title": "Fix expired rendered books never being removed from the server cache",
+          "url": "https://github.com/kovidgoyal/calibre/pull/3529",
+          "number": 3529,
+          "merged": "2026-12-02"
+        },
+        {
+          "title": "Do not count expired digest nonces as failed logins",
+          "url": "https://github.com/kovidgoyal/calibre/pull/3528",
+          "number": 3528,
+          "merged": "2026-12-02"
+        },
+        {
+          "title": "Apply full text search actions to the right library",
+          "url": "https://github.com/kovidgoyal/calibre/pull/3331",
+          "number": 3331,
+          "merged": "2026-10-10"
+        },
+        {
+          "title": "Show the right book when a panel is opened for another library",
+          "url": "https://github.com/kovidgoyal/calibre/pull/3329",
+          "number": 3329,
+          "merged": "2026-10-09"
+        },
+        {
+          "title": "Fix panels redirecting when reloaded or opened from a link",
+          "url": "https://github.com/kovidgoyal/calibre/pull/3328",
+          "number": 3328,
+          "merged": "2026-10-08"
+        },
+        {
+          "title": "Use thumbnails for home page and series covers",
+          "url": "https://github.com/kovidgoyal/calibre/pull/3327",
+          "number": 3327,
+          "merged": "2026-10-08"
+        },
+        {
+          "title": "Fix book list pager at an offset and duplicate startup fetch",
+          "url": "https://github.com/kovidgoyal/calibre/pull/3326",
+          "number": 3326,
+          "merged": "2026-10-08"
+        },
+        {
+          "title": "Fix broken CSS in webui",
+          "url": "https://github.com/kovidgoyal/calibre/pull/3325",
+          "number": 3325,
+          "merged": "2026-10-08"
+        },
+        {
+          "title": "Centralize viewer chrome styling",
+          "url": "https://github.com/kovidgoyal/calibre/pull/3174",
+          "number": 3174,
+          "merged": "2026-06-02"
+        },
+        {
+          "title": "Unify viewer sidebar setting",
+          "url": "https://github.com/kovidgoyal/calibre/pull/3172",
+          "number": 3172,
+          "merged": "2026-06-01"
+        },
+        {
+          "title": "Clean up viewer overlay controls",
+          "url": "https://github.com/kovidgoyal/calibre/pull/3170",
+          "number": 3170,
+          "merged": "2026-05-31"
+        },
+        {
+          "title": "Improve webui scrollbar contrast",
+          "url": "https://github.com/kovidgoyal/calibre/pull/3169",
+          "number": 3169,
+          "merged": "2026-05-31"
+        },
+        {
+          "title": "Refresh saved virtual libraries on library switch",
+          "url": "https://github.com/kovidgoyal/calibre/pull/3168",
+          "number": 3168,
+          "merged": "2026-05-30"
+        },
+        {
+          "title": "Rename custom categories to saved virtual libraries",
+          "url": "https://github.com/kovidgoyal/calibre/pull/3163",
+          "number": 3163,
+          "merged": "2026-05-29"
+        },
+        {
+          "title": "Tighten series cover stack spacing",
+          "url": "https://github.com/kovidgoyal/calibre/pull/3162",
+          "number": 3162,
+          "merged": "2026-05-28"
+        },
+        {
+          "title": "Show custom icons for browse categories",
+          "url": "https://github.com/kovidgoyal/calibre/pull/3161",
+          "number": 3161,
+          "merged": "2026-05-28"
+        },
+        {
+          "title": "Add browse field settings",
+          "url": "https://github.com/kovidgoyal/calibre/pull/3159",
+          "number": 3159,
+          "merged": "2026-05-28"
+        },
+        {
+          "title": "Add custom columns to webui browse",
+          "url": "https://github.com/kovidgoyal/calibre/pull/3157",
+          "number": 3157,
+          "merged": "2026-05-27"
+        },
+        {
+          "title": "Clean up custom category helpers",
+          "url": "https://github.com/kovidgoyal/calibre/pull/3156",
+          "number": 3156,
+          "merged": "2026-05-27"
+        },
+        {
+          "title": "Simplify webui top bar",
+          "url": "https://github.com/kovidgoyal/calibre/pull/3155",
+          "number": 3155,
+          "merged": "2026-05-27"
+        },
+        {
+          "title": "Move book list quick actions to top bar",
+          "url": "https://github.com/kovidgoyal/calibre/pull/3153",
+          "number": 3153,
+          "merged": "2026-05-26"
+        },
+        {
+          "title": "Move cover size control into list toolbar",
+          "url": "https://github.com/kovidgoyal/calibre/pull/3152",
+          "number": 3152,
+          "merged": "2026-05-25"
+        },
+        {
+          "title": "Search all downloaded books offline",
+          "url": "https://github.com/kovidgoyal/calibre/pull/3151",
+          "number": 3151,
+          "merged": "2026-05-24"
+        },
+        {
+          "title": "Fix archive cover paths",
+          "url": "https://github.com/kovidgoyal/calibre/pull/3150",
+          "number": 3150,
+          "merged": "2026-05-24"
+        },
+        {
+          "title": "Confine extra file globs",
+          "url": "https://github.com/kovidgoyal/calibre/pull/3149",
+          "number": 3149,
+          "merged": "2026-05-24"
+        },
+        {
+          "title": "Protect rooted file paths from traversal",
+          "url": "https://github.com/kovidgoyal/calibre/pull/3148",
+          "number": 3148,
+          "merged": "2026-05-23"
+        },
+        {
+          "title": "Parse Connection header tokens",
+          "url": "https://github.com/kovidgoyal/calibre/pull/3146",
+          "number": 3146,
+          "merged": "2026-05-23"
+        },
+        {
+          "title": "Reject invalid HTTP Content-Length framing",
+          "url": "https://github.com/kovidgoyal/calibre/pull/3145",
+          "number": 3145,
+          "merged": "2026-05-22"
+        },
+        {
+          "title": "Fix ignored duplicate moves in content server",
+          "url": "https://github.com/kovidgoyal/calibre/pull/3144",
+          "number": 3144,
+          "merged": "2026-05-22"
+        },
+        {
+          "title": "Respect content server book restrictions in FTS and data file endpoints",
+          "url": "https://github.com/kovidgoyal/calibre/pull/3143",
+          "number": 3143,
+          "merged": "2026-05-22"
+        }
+      ]
+    },
+    {
+      "fork": false,
       "language": "C++",
       "name": "libtorrent",
       "repo": "arvidn/libtorrent",
-      "stars": 6082,
+      "stars": 6151,
       "url": "https://github.com/arvidn/libtorrent",
       "blurb": "The BitTorrent library under qBittorrent and Deluge",
       "merged": 25,
@@ -586,314 +988,26 @@
     },
     {
       "fork": false,
-      "language": "Python",
-      "name": "kitty",
-      "repo": "kovidgoyal/kitty",
-      "stars": 35178,
-      "url": "https://github.com/kovidgoyal/kitty",
-      "blurb": "GPU-accelerated terminal emulator",
-      "merged": 24,
-      "prs": [
-        {
-          "title": "Run all requested Go test names",
-          "url": "https://github.com/kovidgoyal/kitty/pull/10613",
-          "number": 10613,
-          "merged": "2026-10-06"
-        },
-        {
-          "title": "Fix inverted Cursor.text_blink assignments",
-          "url": "https://github.com/kovidgoyal/kitty/pull/10607",
-          "number": 10607,
-          "merged": "2026-10-05"
-        },
-        {
-          "title": "Preserve new hyperlinks during automatic collection",
-          "url": "https://github.com/kovidgoyal/kitty/pull/10566",
-          "number": 10566,
-          "merged": "2026-09-28"
-        },
-        {
-          "title": "Fix session expansion when option values match the command",
-          "url": "https://github.com/kovidgoyal/kitty/pull/10558",
-          "number": 10558,
-          "merged": "2026-09-28"
-        },
-        {
-          "title": "Preserve transparency across launch color overrides",
-          "url": "https://github.com/kovidgoyal/kitty/pull/10557",
-          "number": 10557,
-          "merged": "2026-09-27"
-        },
-        {
-          "title": "ssh kitten: Preserve SSH option values after --kitten",
-          "url": "https://github.com/kovidgoyal/kitty/pull/10553",
-          "number": 10553,
-          "merged": "2026-09-27"
-        },
-        {
-          "title": "Fix session discovery with goto_session options",
-          "url": "https://github.com/kovidgoyal/kitty/pull/10419",
-          "number": 10419,
-          "merged": "2026-08-28"
-        },
-        {
-          "title": "Fix alpha-mask leak when growing the font canvas",
-          "url": "https://github.com/kovidgoyal/kitty/pull/10418",
-          "number": 10418,
-          "merged": "2026-08-28"
-        },
-        {
-          "title": "Fix EOF handling for empty DnD transfers",
-          "url": "https://github.com/kovidgoyal/kitty/pull/10417",
-          "number": 10417,
-          "merged": "2026-08-28"
-        },
-        {
-          "title": "Fix explicit stdin sources in the DnD kitten",
-          "url": "https://github.com/kovidgoyal/kitty/pull/10416",
-          "number": 10416,
-          "merged": "2026-08-28"
-        },
-        {
-          "title": "Fix empty hints selection handling",
-          "url": "https://github.com/kovidgoyal/kitty/pull/10415",
-          "number": 10415,
-          "merged": "2026-08-28"
-        },
-        {
-          "title": "Fix notification close mode",
-          "url": "https://github.com/kovidgoyal/kitty/pull/10414",
-          "number": 10414,
-          "merged": "2026-08-28"
-        },
-        {
-          "title": "Restore hints named-group program arguments",
-          "url": "https://github.com/kovidgoyal/kitty/pull/10413",
-          "number": 10413,
-          "merged": "2026-08-28"
-        },
-        {
-          "title": "Add an independent DnD copy mode",
-          "url": "https://github.com/kovidgoyal/kitty/pull/10412",
-          "number": 10412,
-          "merged": "2026-08-27"
-        },
-        {
-          "title": "Fix composed animation frame metadata",
-          "url": "https://github.com/kovidgoyal/kitty/pull/10410",
-          "number": 10410,
-          "merged": "2026-08-27"
-        },
-        {
-          "title": "Fix builtin kitten development guide",
-          "url": "https://github.com/kovidgoyal/kitty/pull/10359",
-          "number": 10359,
-          "merged": "2026-08-14"
-        },
-        {
-          "title": "Fix Bash SSH hostname detection",
-          "url": "https://github.com/kovidgoyal/kitty/pull/10358",
-          "number": 10358,
-          "merged": "2026-08-14"
-        },
-        {
-          "title": "Document last non-empty get-text extent",
-          "url": "https://github.com/kovidgoyal/kitty/pull/10357",
-          "number": 10357,
-          "merged": "2026-08-13"
-        },
-        {
-          "title": "Skip disabled Bash command hook",
-          "url": "https://github.com/kovidgoyal/kitty/pull/10354",
-          "number": 10354,
-          "merged": "2026-08-12"
-        },
-        {
-          "title": "Complete session file completion",
-          "url": "https://github.com/kovidgoyal/kitty/pull/10353",
-          "number": 10353,
-          "merged": "2026-08-12"
-        },
-        {
-          "title": "Relink when linker commands change",
-          "url": "https://github.com/kovidgoyal/kitty/pull/10350",
-          "number": 10350,
-          "merged": "2026-08-12"
-        },
-        {
-          "title": "Quote choose-files shell output",
-          "url": "https://github.com/kovidgoyal/kitty/pull/10348",
-          "number": 10348,
-          "merged": "2026-08-12"
-        },
-        {
-          "title": "Avoid interpolating SSH login shell paths in fallback helpers",
-          "url": "https://github.com/kovidgoyal/kitty/pull/10038",
-          "number": 10038,
-          "merged": "2026-05-20"
-        },
-        {
-          "title": "Quote SSH bootstrap symlink moves",
-          "url": "https://github.com/kovidgoyal/kitty/pull/10035",
-          "number": 10035,
-          "merged": "2026-05-19"
-        }
-      ]
-    },
-    {
-      "fork": false,
-      "language": "Python",
-      "name": "calibre",
-      "repo": "kovidgoyal/calibre",
-      "stars": 26071,
-      "url": "https://github.com/kovidgoyal/calibre",
-      "blurb": "The e-book manager most people use",
-      "merged": 22,
-      "prs": [
-        {
-          "title": "Centralize viewer chrome styling",
-          "url": "https://github.com/kovidgoyal/calibre/pull/3174",
-          "number": 3174,
-          "merged": "2026-06-02"
-        },
-        {
-          "title": "Unify viewer sidebar setting",
-          "url": "https://github.com/kovidgoyal/calibre/pull/3172",
-          "number": 3172,
-          "merged": "2026-06-01"
-        },
-        {
-          "title": "Clean up viewer overlay controls",
-          "url": "https://github.com/kovidgoyal/calibre/pull/3170",
-          "number": 3170,
-          "merged": "2026-05-31"
-        },
-        {
-          "title": "Improve webui scrollbar contrast",
-          "url": "https://github.com/kovidgoyal/calibre/pull/3169",
-          "number": 3169,
-          "merged": "2026-05-31"
-        },
-        {
-          "title": "Refresh saved virtual libraries on library switch",
-          "url": "https://github.com/kovidgoyal/calibre/pull/3168",
-          "number": 3168,
-          "merged": "2026-05-30"
-        },
-        {
-          "title": "Rename custom categories to saved virtual libraries",
-          "url": "https://github.com/kovidgoyal/calibre/pull/3163",
-          "number": 3163,
-          "merged": "2026-05-29"
-        },
-        {
-          "title": "Tighten series cover stack spacing",
-          "url": "https://github.com/kovidgoyal/calibre/pull/3162",
-          "number": 3162,
-          "merged": "2026-05-28"
-        },
-        {
-          "title": "Show custom icons for browse categories",
-          "url": "https://github.com/kovidgoyal/calibre/pull/3161",
-          "number": 3161,
-          "merged": "2026-05-28"
-        },
-        {
-          "title": "Add browse field settings",
-          "url": "https://github.com/kovidgoyal/calibre/pull/3159",
-          "number": 3159,
-          "merged": "2026-05-28"
-        },
-        {
-          "title": "Add custom columns to webui browse",
-          "url": "https://github.com/kovidgoyal/calibre/pull/3157",
-          "number": 3157,
-          "merged": "2026-05-27"
-        },
-        {
-          "title": "Clean up custom category helpers",
-          "url": "https://github.com/kovidgoyal/calibre/pull/3156",
-          "number": 3156,
-          "merged": "2026-05-27"
-        },
-        {
-          "title": "Simplify webui top bar",
-          "url": "https://github.com/kovidgoyal/calibre/pull/3155",
-          "number": 3155,
-          "merged": "2026-05-27"
-        },
-        {
-          "title": "Move book list quick actions to top bar",
-          "url": "https://github.com/kovidgoyal/calibre/pull/3153",
-          "number": 3153,
-          "merged": "2026-05-26"
-        },
-        {
-          "title": "Move cover size control into list toolbar",
-          "url": "https://github.com/kovidgoyal/calibre/pull/3152",
-          "number": 3152,
-          "merged": "2026-05-25"
-        },
-        {
-          "title": "Search all downloaded books offline",
-          "url": "https://github.com/kovidgoyal/calibre/pull/3151",
-          "number": 3151,
-          "merged": "2026-05-24"
-        },
-        {
-          "title": "Fix archive cover paths",
-          "url": "https://github.com/kovidgoyal/calibre/pull/3150",
-          "number": 3150,
-          "merged": "2026-05-24"
-        },
-        {
-          "title": "Confine extra file globs",
-          "url": "https://github.com/kovidgoyal/calibre/pull/3149",
-          "number": 3149,
-          "merged": "2026-05-24"
-        },
-        {
-          "title": "Protect rooted file paths from traversal",
-          "url": "https://github.com/kovidgoyal/calibre/pull/3148",
-          "number": 3148,
-          "merged": "2026-05-23"
-        },
-        {
-          "title": "Parse Connection header tokens",
-          "url": "https://github.com/kovidgoyal/calibre/pull/3146",
-          "number": 3146,
-          "merged": "2026-05-23"
-        },
-        {
-          "title": "Reject invalid HTTP Content-Length framing",
-          "url": "https://github.com/kovidgoyal/calibre/pull/3145",
-          "number": 3145,
-          "merged": "2026-05-22"
-        },
-        {
-          "title": "Fix ignored duplicate moves in content server",
-          "url": "https://github.com/kovidgoyal/calibre/pull/3144",
-          "number": 3144,
-          "merged": "2026-05-22"
-        },
-        {
-          "title": "Respect content server book restrictions in FTS and data file endpoints",
-          "url": "https://github.com/kovidgoyal/calibre/pull/3143",
-          "number": 3143,
-          "merged": "2026-05-22"
-        }
-      ]
-    },
-    {
-      "fork": false,
       "language": "Shell",
       "name": "Mole",
       "repo": "tw93/Mole",
-      "stars": 69386,
+      "stars": 77582,
       "url": "https://github.com/tw93/Mole",
       "blurb": "Command-line cleanup and maintenance tool for macOS",
-      "merged": 22,
+      "merged": 24,
       "prs": [
+        {
+          "title": "Keep all analyze entries browsable",
+          "url": "https://github.com/tw93/Mole/pull/1764",
+          "number": 1764,
+          "merged": "2026-10-19"
+        },
+        {
+          "title": "Explain kept LaunchAgents in the uninstall summary",
+          "url": "https://github.com/tw93/Mole/pull/1693",
+          "number": 1693,
+          "merged": "2026-10-07"
+        },
         {
           "title": "Keep operation history tied to each run",
           "url": "https://github.com/tw93/Mole/pull/1688",
@@ -1033,11 +1147,17 @@
       "language": "Python",
       "name": "docling",
       "repo": "docling-project/docling",
-      "stars": 68430,
+      "stars": 71628,
       "url": "https://github.com/docling-project/docling",
       "blurb": "Document conversion for AI pipelines, started at IBM Research",
-      "merged": 10,
+      "merged": 11,
       "prs": [
+        {
+          "title": "fix(pptx): respect layout bullet styles",
+          "url": "https://github.com/docling-project/docling/pull/4581",
+          "number": 4581,
+          "merged": "2026-10-08"
+        },
         {
           "title": "fix(uspto): accept CRLF patent headers",
           "url": "https://github.com/docling-project/docling/pull/4111",
@@ -1105,7 +1225,7 @@
       "language": "C++",
       "name": "qBittorrent",
       "repo": "qbittorrent/qBittorrent",
-      "stars": 40594,
+      "stars": 42304,
       "url": "https://github.com/qbittorrent/qBittorrent",
       "blurb": "Open-source BitTorrent client",
       "merged": 8,
@@ -1201,7 +1321,7 @@
       "language": "Python",
       "name": "django-health-check",
       "repo": "codingjoe/django-health-check",
-      "stars": 1426,
+      "stars": 1431,
       "url": "https://github.com/codingjoe/django-health-check",
       "blurb": "Health checks for Django apps",
       "merged": 3,
@@ -1231,7 +1351,7 @@
       "language": "TypeScript",
       "name": "evlog",
       "repo": "evloghq/evlog",
-      "stars": 1885,
+      "stars": 1961,
       "url": "https://github.com/evloghq/evlog",
       "blurb": "Structured, one-event-per-request logging",
       "merged": 2,
@@ -1252,10 +1372,28 @@
     },
     {
       "fork": false,
+      "language": "TypeScript",
+      "name": "highlight",
+      "repo": "TanStack/highlight",
+      "stars": 105,
+      "url": "https://github.com/TanStack/highlight",
+      "blurb": "Small synchronous syntax highlighter for blogs and docs",
+      "merged": 1,
+      "prs": [
+        {
+          "title": "Preserve source text and annotation metadata",
+          "url": "https://github.com/TanStack/highlight/pull/25",
+          "number": 25,
+          "merged": "2026-11-03"
+        }
+      ]
+    },
+    {
+      "fork": false,
       "language": "Python",
       "name": "django-hijack",
       "repo": "django-hijack/django-hijack",
-      "stars": 1747,
+      "stars": 1744,
       "url": "https://github.com/django-hijack/django-hijack",
       "blurb": "Log in as another user in Django, for support and debugging",
       "merged": 1,
@@ -1273,7 +1411,7 @@
       "language": "JavaScript",
       "name": "fallow-skills",
       "repo": "fallow-rs/fallow-skills",
-      "stars": 128,
+      "stars": 147,
       "url": "https://github.com/fallow-rs/fallow-skills",
       "blurb": "Agent skills for working with Fallow",
       "merged": 1,

@@ -66,7 +66,7 @@ export function TableOfContents({
                 aria-hidden="true"
                 className="flex h-[1lh] shrink-0 items-center"
               >
-                <span className="toc-dot size-2.5 rounded-full border-[1.5px] border-ink" />
+                <span className="toc-dot size-2.5 rounded-full border border-line" />
               </span>
               {heading.title}
             </a>

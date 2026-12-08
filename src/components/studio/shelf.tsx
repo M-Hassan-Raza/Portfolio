@@ -30,7 +30,7 @@ export function Spine({ book, index }: { book: Book; index: number }) {
           type="button"
           aria-label={`${book.title} by ${book.author}`}
           className={cn(
-            "spine relative flex shrink-0 cursor-pointer snap-start flex-col items-center justify-between rounded-[5px] border-2 border-ink px-1 py-3",
+            "spine relative flex shrink-0 cursor-pointer snap-start flex-col items-center justify-between rounded-[5px] border border-line px-1 py-3",
             tone
           )}
           style={
@@ -50,11 +50,10 @@ export function Spine({ book, index }: { book: Book; index: number }) {
       }
     >
       <div className="flex flex-col gap-1">
-        <p className="type-label text-ink-soft">{book.shelf.title}</p>
         <p className="type-h3">{book.title}</p>
         <p className="text-sm text-ink-soft">{book.author}</p>
       </div>
-      <p className="font-serif text-[0.975rem] leading-snug text-ink">
+      <p className="text-[0.975rem] leading-snug text-ink">
         {firstSentence(book.review)}
       </p>
       <Link

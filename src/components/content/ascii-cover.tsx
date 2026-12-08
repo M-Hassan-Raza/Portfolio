@@ -1,5 +1,11 @@
+import { manifest } from "virtual:ascii-manifest"
 import { AsciiArt } from "@/components/ascii/ascii-art"
 import type { AsciiEffects } from "@/components/ascii/ascii-art"
+
+/** Prefers the half-density variant, which stays legible at card size. */
+export function coverAsset(asset: string) {
+  return manifest[`${asset}-140`] ? `${asset}-140` : asset
+}
 
 export function AsciiCover({
   asset,

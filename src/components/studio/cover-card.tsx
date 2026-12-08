@@ -1,46 +1,30 @@
-import { manifest } from "virtual:ascii-manifest"
-import { AsciiCover } from "@/components/content/ascii-cover"
 import type { Surface } from "@/lib/studio"
 import { cn } from "@/lib/utils"
-
-/** Prefers the half-density variant, which stays legible at card size. */
-export function coverAsset(asset: string, dense = false) {
-  return !dense && manifest[`${asset}-140`] ? `${asset}-140` : asset
-}
+import { GardenPrint } from "@/components/studio/garden-print"
 
 /**
- * An ASCII cover in a rounded ink frame. `print` is ink on paper and floods
- * with the piece's colour when its card is touched; `block` always wears the
- * colour; `deep` prints the other way round, for covers sitting on their
- * own block.
+ * A piece's cover: its garden print in a rounded frame, in the colours of
+ * `block` (or of the block it sits in). `seed` is the piece's path, so the
+ * picture is the same wherever the piece appears.
  */
 export function CoverFrame({
-  asset,
-  alt,
+  seed,
   block,
-  tone = "print",
   className,
   aspect = "aspect-[16/10]",
   transitionName,
-  dense = false,
 }: {
-  asset?: string
-  alt: string
+  seed: string
   block?: Surface
-  tone?: "print" | "block" | "deep"
   className?: string
   aspect?: string
   transitionName?: string
-  dense?: boolean
 }) {
   return (
     <div
       data-block={block}
       className={cn(
-        "relative grid place-items-center overflow-hidden rounded-lg border-2 border-ink",
-        tone === "print" && "cover-print bg-paper-sunk",
-        tone === "block" && "cover-print-block bg-block",
-        tone === "deep" && "cover-print-deep bg-block-deep",
+        "relative overflow-hidden rounded-lg border border-line bg-block-tint",
         aspect,
         className
       )}
@@ -48,19 +32,7 @@ export function CoverFrame({
         transitionName ? { viewTransitionName: transitionName } : undefined
       }
     >
-      {asset ? (
-        <div className="w-full [&_.ascii-frame]:w-full">
-          <AsciiCover asset={coverAsset(asset, dense)} alt={alt} />
-        </div>
-      ) : (
-        <span
-          role="img"
-          aria-label={alt}
-          className="px-6 text-center type-h2 text-[clamp(2rem,4vw,3.5rem)] text-ink"
-        >
-          {alt}
-        </span>
-      )}
+      <GardenPrint seed={seed} className="absolute inset-0" />
     </div>
   )
 }

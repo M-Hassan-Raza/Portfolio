@@ -131,12 +131,12 @@ function paletteAsCss() {
   const names = [
     "paper",
     "ink",
-    "tomato",
-    "ultramarine",
-    "grass",
-    "lemon",
-    "violet",
-    "pink",
+    "persimmon",
+    "indigo",
+    "moss",
+    "straw",
+    "wisteria",
+    "sakura",
   ]
   const lines = names.map(
     (name) => `  --${name}: ${tokens.getPropertyValue(`--${name}`).trim()};`
@@ -398,7 +398,7 @@ export default function CommandPalette({ open, setOpen }: PaletteState) {
       onOpenChange={(next) => (next ? setOpen(true) : close())}
       title="Search the site"
       description="Jump to writing, work, pull requests or an action."
-      className="top-[14vh] max-w-[calc(100%-2rem)] rounded-[24px]! border-2 border-ink bg-paper-raised shadow-rest ring-0 sm:max-w-xl"
+      className="top-[14vh] max-w-[calc(100%-2rem)] rounded-[24px]! border border-line bg-paper-raised shadow-rest ring-0 sm:max-w-xl"
     >
       <Command
         shouldFilter={false}
@@ -425,7 +425,7 @@ export default function CommandPalette({ open, setOpen }: PaletteState) {
                 <CommandGroup heading="Terminal">
                   <PaletteItem
                     value={`egg ${egg.id}`}
-                    hue="grass"
+                    hue="moss"
                     icon={<SquareTerminal aria-hidden="true" />}
                     meta="Enter"
                     onSelect={() => {
@@ -459,7 +459,7 @@ export default function CommandPalette({ open, setOpen }: PaletteState) {
                         onSelect={() => go(item)}
                         hue={
                           item.kind === "pull-request"
-                            ? "grass"
+                            ? "moss"
                             : item.kind === "page"
                               ? blockForSection(item.path)
                               : blockFor(item.path)

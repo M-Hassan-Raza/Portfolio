@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react"
 import type { ReactNode } from "react"
 import { cn } from "@/lib/utils"
 
-/** Section title with an optional Fraunces aside and one "see all" link. */
+/** Section title with an optional aside and one "see all" link. */
 export function SectionHeading({
   title,
   aside,
@@ -49,7 +49,7 @@ export function ArrowLink({
     <Link
       to={to}
       className={cn(
-        "pressable group inline-flex h-11 items-center gap-2.5 rounded-full border-2 border-ink bg-paper-raised pr-1.5 pl-5 text-[0.9375rem] font-semibold text-ink",
+        "pressable group inline-flex h-11 items-center gap-2.5 rounded-full border border-line bg-paper-raised pr-1.5 pl-5 text-[0.9375rem] font-semibold text-ink",
         className
       )}
     >
