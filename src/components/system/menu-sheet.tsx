@@ -29,7 +29,7 @@ export function MenuSheet({
       <SheetContent
         side="top"
         showCloseButton={false}
-        className="max-h-dvh gap-0 overflow-y-auto border-0 border-b border-line bg-paper text-ink"
+        className="m-2 max-h-[calc(100dvh-1rem)] gap-0 overflow-y-auto rounded-[1.75rem] border border-line bg-paper-raised text-ink shadow-lift"
       >
         <SheetTitle className="sr-only">{title}</SheetTitle>
         <SheetDescription className="sr-only">{description}</SheetDescription>

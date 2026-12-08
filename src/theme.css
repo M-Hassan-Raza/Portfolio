@@ -1,5 +1,6 @@
 /*
- * Direction: a quiet garden. Washi paper and sumi ink, Satoshi throughout,
+ * Direction: a quiet garden on clean paper. Pure white by day, true black
+ * at night, neutral greys between, Satoshi throughout,
  * and six muted traditional tones for sections and pieces: persimmon,
  * indigo, moss, straw, wisteria and sakura. Paper and ink swap in dark
  * mode. Every colour the site uses is a name in this file.
@@ -32,23 +33,23 @@
   --radius: 0.875rem;
 
   /* ── Paper and ink: the only colours that flip ─────────────────────── */
-  --paper: oklch(0.955 0.014 84);
-  --paper-raised: oklch(0.985 0.008 84);
-  --paper-sunk: oklch(0.922 0.017 82);
-  --paper-hover: oklch(0.938 0.016 83);
-  --ink: oklch(0.19 0.008 55);
-  --ink-hover: oklch(0.3 0.01 55);
-  --ink-soft: oklch(0.43 0.014 58);
-  --ink-faint: oklch(0.56 0.014 62);
-  --line: oklch(0.85 0.016 80);
-  --line-strong: oklch(0.76 0.018 78);
+  --paper: oklch(1 0 0);
+  --paper-raised: oklch(1 0 0);
+  --paper-sunk: oklch(0.975 0 0);
+  --paper-hover: oklch(0.965 0 0);
+  --ink: oklch(0.145 0 0);
+  --ink-hover: oklch(0.27 0 0);
+  --ink-soft: oklch(0.45 0 0);
+  --ink-faint: oklch(0.58 0 0);
+  --line: oklch(0.922 0 0);
+  --line-strong: oklch(0.85 0 0);
 
   /* Mode-independent paper and ink, for anything sitting on a block. */
-  --paper-fixed: oklch(0.955 0.014 84);
-  --paper-fixed-raised: oklch(0.985 0.008 84);
-  --paper-fixed-sunk: oklch(0.922 0.017 82);
-  --ink-fixed: oklch(0.19 0.008 55);
-  --ink-fixed-soft: oklch(0.36 0.012 58);
+  --paper-fixed: oklch(1 0 0);
+  --paper-fixed-raised: oklch(1 0 0);
+  --paper-fixed-sunk: oklch(0.975 0 0);
+  --ink-fixed: oklch(0.145 0 0);
+  --ink-fixed-soft: oklch(0.37 0 0);
 
   /* ── Six tones: block / deep (type on block) / tint / on / text ────── */
   --persimmon: oklch(0.885 0.04 55);
@@ -91,18 +92,18 @@
   --pop: var(--ink);
   --ring-soft: var(--line);
   /* Soft shade under lifted paper. */
-  --shade: oklch(0.3 0.02 60 / 0.28);
-  --shade-soft: oklch(0.3 0.02 60 / 0.08);
-  --overlay: oklch(0.19 0.008 55 / 0.55);
+  --shade: oklch(0 0 0 / 0.14);
+  --shade-soft: oklch(0 0 0 / 0.05);
+  --overlay: oklch(0 0 0 / 0.4);
   /* The footer is always ink; at night it needs a rule to part from the page. */
   --footer-rule: var(--ink-fixed);
 
   /* The terminal and vim plate: always ink, whatever the theme. */
   --term-plate: var(--ink-fixed);
-  --term-raised: oklch(0.25 0.01 55);
+  --term-raised: oklch(0.24 0 0);
   --term-ink: var(--paper-fixed);
-  --term-soft: oklch(0.7 0.012 78);
-  --term-faint: oklch(0.48 0.01 62);
+  --term-soft: oklch(0.72 0 0);
+  --term-faint: oklch(0.5 0 0);
   --term-prompt: oklch(0.8 0.17 152);
   --term-error: oklch(0.72 0.19 33);
   --term-accent: oklch(0.9 0.16 102);
@@ -236,55 +237,57 @@
 }
 
 /*
- * Night: the paper goes near-black, the ink goes cream, and the six tones
- * sink to dusk shades with pale type.
+ * Night: the paper goes true black with near-black surfaces and grey
+ * hairlines, the ink goes off-white, and the six tones sink to dusk shades
+ * with pale type. Warm tones turn to cool slates at night, so nothing reads
+ * brown.
  * The home hero also takes night ink when the garden behind it is dark.
  */
 .dark,
 [data-sky-scope][data-sky="night"] {
-  --paper: oklch(0.165 0.006 55);
-  --paper-raised: oklch(0.215 0.008 55);
-  --paper-sunk: oklch(0.245 0.009 55);
-  --paper-hover: oklch(0.27 0.01 55);
-  --ink: oklch(0.945 0.014 84);
-  --ink-hover: oklch(0.86 0.014 84);
-  --ink-soft: oklch(0.76 0.014 78);
-  --ink-faint: oklch(0.62 0.012 70);
-  --line: oklch(0.32 0.01 55);
-  --line-strong: oklch(0.42 0.012 60);
+  --paper: oklch(0 0 0);
+  --paper-raised: oklch(0.145 0 0);
+  --paper-sunk: oklch(0.18 0 0);
+  --paper-hover: oklch(0.21 0 0);
+  --ink: oklch(0.94 0 0);
+  --ink-hover: oklch(0.86 0 0);
+  --ink-soft: oklch(0.72 0 0);
+  --ink-faint: oklch(0.6 0 0);
+  --line: oklch(0.27 0 0);
+  --line-strong: oklch(0.37 0 0);
 
-  --persimmon: oklch(0.29 0.032 52);
-  --persimmon-deep: oklch(0.86 0.045 52);
-  --persimmon-tint: oklch(0.225 0.018 52);
+  --persimmon: oklch(0.24 0.022 285);
+  --persimmon-deep: oklch(0.86 0.04 40);
+  --persimmon-tint: oklch(0.17 0.016 285);
   --on-persimmon: var(--ink);
-  --persimmon-text: oklch(0.78 0.06 52);
-  --indigo: oklch(0.29 0.032 255);
+  --persimmon-text: oklch(0.78 0.06 40);
+  --indigo: oklch(0.25 0.04 258);
   --indigo-deep: oklch(0.86 0.045 255);
-  --indigo-tint: oklch(0.225 0.018 255);
+  --indigo-tint: oklch(0.17 0.026 260);
   --on-indigo: var(--ink);
-  --indigo-text: oklch(0.78 0.06 255);
-  --moss: oklch(0.29 0.032 135);
-  --moss-deep: oklch(0.86 0.045 135);
-  --moss-tint: oklch(0.225 0.018 135);
+  --indigo-text: oklch(0.78 0.07 255);
+  --moss: oklch(0.25 0.035 160);
+  --moss-deep: oklch(0.86 0.045 150);
+  --moss-tint: oklch(0.17 0.022 165);
   --on-moss: var(--ink);
-  --moss-text: oklch(0.78 0.06 135);
-  --straw: oklch(0.29 0.032 88);
-  --straw-deep: oklch(0.86 0.045 88);
-  --straw-tint: oklch(0.225 0.018 88);
+  --moss-text: oklch(0.78 0.065 150);
+  --straw: oklch(0.25 0.022 235);
+  --straw-deep: oklch(0.88 0.05 92);
+  --straw-tint: oklch(0.17 0.016 240);
   --on-straw: var(--ink);
-  --straw-text: oklch(0.78 0.06 88);
-  --wisteria: oklch(0.29 0.032 300);
+  --straw-text: oklch(0.8 0.07 90);
+  --wisteria: oklch(0.25 0.04 300);
   --wisteria-deep: oklch(0.86 0.045 300);
-  --wisteria-tint: oklch(0.225 0.018 300);
+  --wisteria-tint: oklch(0.17 0.026 295);
   --on-wisteria: var(--ink);
-  --wisteria-text: oklch(0.78 0.06 300);
-  --sakura: oklch(0.29 0.032 350);
+  --wisteria-text: oklch(0.78 0.065 300);
+  --sakura: oklch(0.25 0.035 350);
   --sakura-deep: oklch(0.86 0.045 350);
-  --sakura-tint: oklch(0.225 0.018 350);
+  --sakura-tint: oklch(0.17 0.022 350);
   --on-sakura: var(--ink);
   --sakura-text: oklch(0.78 0.06 350);
 
-  --overlay: oklch(0.08 0.004 55 / 0.72);
+  --overlay: oklch(0 0 0 / 0.7);
   --shade: oklch(0.02 0 0 / 0.6);
   --shade-soft: oklch(0.02 0 0 / 0.3);
   --pop: var(--ink);
@@ -326,11 +329,11 @@
   --block-tint: var(--paper-sunk);
   --on-block: var(--paper);
   --block-text: var(--ink);
-  --ink-tone: oklch(0.32 0.01 55);
+  --ink-tone: oklch(0.32 0 0);
 }
 .dark,
 .dark [data-block="ink"] {
-  --ink-tone: oklch(0.8 0.014 80);
+  --ink-tone: oklch(0.8 0 0);
 }
 [data-block="paper"] {
   --block: var(--paper-raised);
@@ -383,7 +386,7 @@
 }
 
 /*
- * Print keeps cream paper and near-black ink whatever the theme, and so
+ * Print keeps white paper and near-black ink whatever the theme, and so
  * does the home hero while the garden behind it is in daylight.
  */
 .print-scope,
@@ -391,16 +394,16 @@
   --paper: var(--paper-fixed);
   --paper-raised: var(--paper-fixed-raised);
   --paper-sunk: var(--paper-fixed-sunk);
-  --paper-hover: oklch(0.938 0.016 83);
+  --paper-hover: oklch(0.965 0 0);
   --ink: var(--ink-fixed);
-  --ink-hover: oklch(0.3 0.01 55);
+  --ink-hover: oklch(0.27 0 0);
   --ink-soft: var(--ink-fixed-soft);
-  --ink-faint: oklch(0.5 0.014 62);
-  --line: oklch(0.85 0.016 80);
-  --shade: oklch(0.3 0.02 60 / 0.28);
-  --shade-soft: oklch(0.3 0.02 60 / 0.08);
+  --ink-faint: oklch(0.52 0 0);
+  --line: oklch(0.922 0 0);
+  --shade: oklch(0 0 0 / 0.14);
+  --shade-soft: oklch(0 0 0 / 0.05);
   --ascii-blend: multiply;
-  --ink-tone: oklch(0.58 0.012 60);
+  --ink-tone: oklch(0.58 0 0);
 }
 
 /*
