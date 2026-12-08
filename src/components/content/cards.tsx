@@ -111,24 +111,27 @@ export function EssayCard({
       to={entry.path}
       block={blockFor(entry.path)}
       className={cn(
-        "flex h-full flex-col gap-4 bg-paper-raised p-6 text-ink",
+        "flex h-full flex-col gap-1 bg-paper-raised p-2.5 text-ink",
         className
       )}
     >
-      {number !== undefined && (
-        <span className="type-numeral text-[4rem] transition-colors group-hover:text-block-text">
-          {number}
+      <CoverFrame seed={entry.path} aspect="aspect-[16/10]" />
+      <span className="flex flex-1 flex-col gap-3 p-4 pt-4">
+        {number !== undefined && (
+          <span className="type-numeral text-[3rem] transition-colors group-hover:text-block-text">
+            {number}
+          </span>
+        )}
+        <span className="type-h3 text-[1.35rem]">{entry.title}</span>
+        <span className="text-[1rem] leading-relaxed text-ink-soft">
+          {note ?? entry.description}
         </span>
-      )}
-      <span className="type-h3 text-[1.45rem]">{entry.title}</span>
-      <span className="text-[1rem] leading-relaxed text-ink-soft">
-        {note ?? entry.description}
-      </span>
-      <span className="mt-auto flex items-center justify-between gap-3 pt-2">
-        <span className="text-sm font-semibold text-ink-soft">
-          {entry.publishedAt ? formatDate(entry.publishedAt) : ""}
+        <span className="mt-auto flex items-center justify-between gap-3 pt-2">
+          <span className="text-sm font-semibold text-ink-soft">
+            {entry.publishedAt ? formatDate(entry.publishedAt) : ""}
+          </span>
+          <Arrow />
         </span>
-        <Arrow />
       </span>
     </PaperCardLink>
   )

@@ -180,7 +180,12 @@ function stones(rand: Rand) {
           ))}
           <path
             d={closedPath(stoneOutline(radii, rx, ry))}
-            fill="var(--print-near)"
+            fill="var(--garden-stone)"
+          />
+          <path
+            d={closedPath(stoneOutline(radii, rx * 0.88, ry * 0.7))}
+            fill="var(--garden-stone-lit)"
+            transform={`translate(${f(-rx * 0.06)} ${f(-ry * 0.16)})`}
           />
         </g>
       ))}
@@ -220,7 +225,7 @@ function water(rand: Rand, sun: Point) {
   const horizon = 640 + rand() * 40
   return (
     <>
-      <rect y={f(horizon)} width={W} height={H} fill="var(--block)" />
+      <rect y={f(horizon)} width={W} height={H} fill="var(--print-near)" />
       {Array.from({ length: 7 }, (_, i) => {
         const w = 220 - i * 24 + rand() * 30
         return (
@@ -243,7 +248,7 @@ function water(rand: Rand, sun: Point) {
             key={i}
             d={`M${f(x)},${H}Q${f(x + 10)},${f(H - tall / 2)} ${f(x + 30 + rand() * 30)},${f(H - tall)}`}
             fill="none"
-            stroke="var(--print-ink)"
+            stroke="var(--print-foam)"
             strokeWidth={6}
             strokeLinecap="round"
           />
