@@ -6,25 +6,31 @@ import { ContentBody } from "@/components/content/body"
 import { Settle } from "@/components/studio/motion"
 import { PillAnchor, PillLink } from "@/components/studio/pill"
 import { SectionHeading } from "@/components/studio/section-heading"
-import { PaperCard } from "@/components/studio/paper-card"
+import { GardenMotif } from "@/components/studio/garden-motif"
+import type { MotifName } from "@/components/studio/garden-motif"
+import { StonePath } from "@/components/studio/stone-path"
 
 const resumePdf = "/assets/muhammad-hassan-raza-resume.pdf"
 
-const values: { title: string; body: string }[] = [
+const values: { title: string; motif: MotifName; body: string }[] = [
   {
     title: "The plumbing",
+    motif: "spout",
     body: "The stock count that has to stay right when two cashiers sell the last item at once, and the tenant boundary nobody should be able to cross.",
   },
   {
     title: "Edge cases",
+    motif: "gravel",
     body: "Client work for retail shops turned into Polaris and taught me that the edge cases are the product.",
   },
   {
     title: "Breaking things on purpose",
+    motif: "kintsugi",
     body: "The fastest way to understand a system is to break it and then explain why it broke.",
   },
   {
     title: "How I teach",
+    motif: "lantern",
     body: "Start from a system that can break, and talk through the tradeoffs, because the textbook answer is usually one of several.",
   },
 ]
@@ -69,31 +75,7 @@ export function AboutView({
           title="The road so far"
           aside="Where the hours went."
         />
-        <ol className="grid gap-8 md:grid-cols-2 md:gap-x-10 md:gap-y-12">
-          {profile.experience.map((entry, index) => (
-            <Settle as="li" key={`${entry.title}-${entry.start}`} index={index}>
-              <PaperCard className="flex h-full flex-col gap-3 bg-paper-raised p-6 text-ink sm:p-7">
-                <p className="flex items-baseline justify-between gap-4">
-                  <span className="type-numeral text-[3.5rem] text-block-text">
-                    {entry.start.match(/\d{4}/)?.[0] ?? entry.start}
-                  </span>
-                  <span className="type-label text-ink-soft tabular">
-                    {entry.start === entry.end
-                      ? entry.start
-                      : `${entry.start} to ${entry.end}`}
-                  </span>
-                </p>
-                <h3 className="type-h3">
-                  {entry.title}
-                  <span className="text-ink-soft">, {entry.org}</span>
-                </h3>
-                <p className="text-[1.02rem] leading-relaxed text-ink-soft">
-                  {entry.summary}
-                </p>
-              </PaperCard>
-            </Settle>
-          ))}
-        </ol>
+        <StonePath entries={profile.experience} />
         <p className="max-w-read text-[1.15rem] text-ink-soft">
           {profile.early_roles}
         </p>
@@ -129,29 +111,38 @@ export function AboutView({
 
       <section aria-labelledby="values" className="frame flex flex-col gap-12">
         <SectionHeading id="values" title="Things I care about" />
-        <ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+        <ul className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
           {values.map((value, index) => (
-            <Settle as="li" key={value.title} index={index}>
-              <PaperCard className="flex h-full flex-col gap-3 bg-paper-raised p-6 text-ink">
+            <Settle
+              as="li"
+              key={value.title}
+              index={index}
+              className="group flex flex-col gap-4"
+            >
+              <GardenMotif name={value.motif} />
+              <div className="flex flex-col gap-2 border-t border-line pt-5">
                 <h3 className="type-h3">{value.title}</h3>
                 <p className="text-[1.02rem] leading-relaxed text-ink-soft">
                   {value.body}
                 </p>
-              </PaperCard>
+              </div>
             </Settle>
           ))}
         </ul>
       </section>
 
-      <section className="frame grid gap-8 lg:grid-cols-2">
-        <PaperCard className="flex flex-col gap-6 bg-paper-raised p-7 text-ink sm:p-9">
+      <section className="frame grid gap-x-16 gap-y-20 lg:grid-cols-2">
+        <div className="flex flex-col gap-6">
           <h2 id="teaching" className="type-h2">
             Teaching
           </h2>
-          <ol className="flex flex-col gap-5">
+          <ol className="flex flex-col border-t border-line">
             {profile.teaching.map((entry) => (
-              <li key={entry.title} className="flex flex-col gap-1">
-                <p className="type-label text-ink-soft tabular">
+              <li
+                key={entry.title}
+                className="flex flex-col gap-1 border-b border-line py-5"
+              >
+                <p className="text-ink-soft tabular">
                   {entry.start} to {entry.end}
                 </p>
                 <p className="font-bold">
@@ -165,20 +156,23 @@ export function AboutView({
             to={page("/teaching/")}
             variant="paper"
             size="sm"
-            className="mt-auto self-start"
+            className="self-start"
           >
             More on teaching
             <ArrowRight aria-hidden="true" />
           </PillLink>
-        </PaperCard>
-        <PaperCard className="flex flex-col gap-6 bg-paper-raised p-7 text-ink sm:p-9">
+        </div>
+        <div className="flex flex-col gap-6">
           <h2 id="education" className="type-h2">
             Education
           </h2>
-          <ul className="flex flex-col gap-5">
+          <ul className="flex flex-col border-t border-line">
             {profile.education.map((entry) => (
-              <li key={entry.degree} className="flex flex-col gap-1">
-                <p className="type-label text-ink-soft">{entry.dates}</p>
+              <li
+                key={entry.degree}
+                className="flex flex-col gap-1 border-b border-line py-5"
+              >
+                <p className="text-ink-soft tabular">{entry.dates}</p>
                 <p className="font-bold">
                   {entry.degree}, {entry.school}
                 </p>
@@ -190,12 +184,12 @@ export function AboutView({
             to={page("/resume/")}
             variant="paper"
             size="sm"
-            className="mt-auto self-start"
+            className="self-start"
           >
             The full resume
             <ArrowRight aria-hidden="true" />
           </PillLink>
-        </PaperCard>
+        </div>
       </section>
     </div>
   )

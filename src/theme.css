@@ -207,6 +207,9 @@
   /* What things are made of. */
   --garden-bark: oklch(0.36 0.025 50);
   --garden-stone: oklch(0.62 0.012 75);
+  /* Flat stones: the sunlit face and the cut of carved type. */
+  --garden-stone-lit: oklch(0.7 0.012 78);
+  --garden-stone-shade: oklch(0.47 0.012 70);
   --garden-moss: oklch(0.52 0.08 135);
   --garden-snow: oklch(0.985 0.006 240);
   --garden-lantern-glow: oklch(0.86 0.14 72);
