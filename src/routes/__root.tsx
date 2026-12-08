@@ -46,7 +46,7 @@ export const Route = createRootRoute({
     ],
   }),
   notFoundComponent: () => (
-    <NotFoundView body={<ContentBody path="/404.html" />} />
+    <NotFoundView garden body={<ContentBody path="/404.html" />} />
   ),
   shellComponent: RootDocument,
 })

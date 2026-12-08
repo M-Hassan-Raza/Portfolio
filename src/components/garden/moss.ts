@@ -81,7 +81,7 @@ float fineFade = 1.0 - smoothstep(0.2, 0.6, fwidth(mp.x * 26.0));
 float fine = mix(0.5, gardenNoise(mp * 26.0), fineFade);
 vec3 moss = uMoss * uTint * (0.5 + 0.48 * big) * (0.84 + 0.26 * mid);
 // Old moss greys a little in its hollows; tones never sit flat.
-moss = mix(moss, vec3(dot(moss, vec3(0.3, 0.55, 0.15))), 0.22 * (1.0 - mid));
+moss = mix(moss, vec3(dot(moss, vec3(0.3, 0.55, 0.15))), 0.18 + 0.2 * (1.0 - mid));
 // Cushions catch the light on their tops.
 moss *= 0.93 + 0.12 * fine;
 moss = mix(moss, uMoss * uTint * vec3(1.2, 1.22, 0.85), smoothstep(0.7, 0.98, fine) * 0.2);
