@@ -903,6 +903,50 @@
 }
 
 /*
+ * Theme switch (src/lib/theme.ts): the page fades slowly between themes so
+ * it dims with the garden's sunset, or brightens with its dawn. The home
+ * hero is its own layer, shown live, so the time-lapse plays without a
+ * frozen copy of the old sky over it; the header fades quickly, since it
+ * holds the button that was just pressed. Clicks go through to the page.
+ */
+:root.theme-switch [data-sky-scope] {
+  view-transition-name: sky;
+}
+:root.theme-switch .header-float {
+  view-transition-name: site-header;
+}
+:root.theme-switch::view-transition {
+  pointer-events: none;
+}
+:root.theme-switch {
+  --theme-fade: 700ms;
+}
+:root.theme-switch:has(.garden-mask, .garden-band) {
+  --theme-fade: 3s;
+}
+:root.theme-switch::view-transition-old(root) {
+  animation: vt-out var(--theme-fade) ease-in-out both;
+}
+:root.theme-switch::view-transition-new(root) {
+  animation: vt-in var(--theme-fade) ease-in-out both;
+}
+:root.theme-switch::view-transition-old(site-header) {
+  animation: vt-out 700ms ease-in-out both;
+}
+:root.theme-switch::view-transition-new(site-header) {
+  animation: vt-in 700ms ease-in-out both;
+}
+:root.theme-switch::view-transition-old(sky) {
+  display: none;
+}
+:root.theme-switch::view-transition-new(sky) {
+  animation: none;
+}
+[data-sky-scope] :where(h1, p) {
+  transition: color 1.2s var(--ease-settle);
+}
+
+/*
  * ── Low-power machines ────────────────────────────────────────────────
  * data-perf="low" (src/lib/boot.ts) marks weak machines and Save-Data. The
  * design stays; the extras that cost a repaint every frame go: shadows and

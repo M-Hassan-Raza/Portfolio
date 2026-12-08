@@ -21,7 +21,34 @@ import type { WindUniforms } from "./tree"
 import type { Air } from "./weather"
 
 /** How long the clock takes to run to a new hour. */
-const TRAVEL_SECONDS = 2.6
+const TRAVEL_SECONDS = 4.2
+
+/**
+ * A time-lapse from one hour to another that lingers where the sky changes:
+ * hours with the sun near the horizon count for far more than broad daylight
+ * or deep night, so sunset, dusk and the moonrise get most of the journey.
+ * Returns the hour at `t`, from 0 to 1 of the way.
+ */
+function timelapse(from: number, span: number, season: Season) {
+  const steps = 96
+  const weights = Array.from({ length: steps }, (_, i) => {
+    const { elevation } = sunAt(
+      (from + (span * (i + 0.5)) / steps) % 24,
+      season
+    )
+    return 0.12 + Math.exp(-((elevation / 11) ** 2))
+  })
+  const total = weights.reduce((sum, w) => sum + w, 0)
+  return (t: number) => {
+    let left = t * total
+    for (let i = 0; i < steps; i++) {
+      const w = weights[i] ?? 0
+      if (left <= w) return (from + (span * (i + left / w)) / steps) % 24
+      left -= w
+    }
+    return (from + span) % 24
+  }
+}
 
 /** What a scene gets to build with. */
 export type Stage = {
@@ -142,7 +169,7 @@ async function build(
   const daylightAt = readDaylight()
   let season = garden.season()
   let hour = garden.hour()
-  let travel: { from: number; span: number; t: number } | null = null
+  let travel: { at: (t: number) => number; t: number; to: number } | null = null
   let light: Daylight = daylightAt(sunAt(hour, season))
   const showHour = () => {
     light = daylightAt(sunAt(hour, season))
@@ -391,12 +418,12 @@ async function build(
     if (travel) {
       travel.t = Math.min(1, travel.t + dt / TRAVEL_SECONDS)
       const t = travel.t
-      const eased = t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2
-      hour = (travel.from + travel.span * eased) % 24
+      hour = travel.at((1 - Math.cos(Math.PI * t)) / 2)
       if (t === 1) travel = null
       showHour()
-      // Reflections are costly to redo, so mid-journey they wait for big moves.
-      applyDaylight(travel ? 10 : 0)
+      // Reflections are costly to redo, so mid-journey they wait for a few
+      // degrees of sun: small enough that the garden's light never jumps.
+      applyDaylight(travel ? 2.5 : 0)
     } else if (clock > 20) {
       clock = 0
       hour = garden.hour()
@@ -492,10 +519,14 @@ async function build(
       showHour()
       applySeason()
       prewarm()
+    } else if (travel && Math.abs(travel.to - wanted) < 0.01) {
+      // Already on the way there: the class changed for another reason.
+      return
     } else if (Math.abs(wanted - hour) > 0.01) {
       // Forward through the clock, so the sun sets or rises on the way.
       const span = (((wanted - hour) % 24) + 24) % 24
-      if (running) travel = { from: hour, span, t: 0 }
+      if (running)
+        travel = { at: timelapse(hour, span, season), t: 0, to: wanted }
       else hour = wanted
     }
     showHour()
