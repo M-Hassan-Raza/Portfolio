@@ -3,6 +3,7 @@ import { useHydrated } from "@tanstack/react-router"
 import { Moon, Sun } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 import { prefersStillness } from "@/lib/preferences"
+import { useSetTheme } from "@/lib/theme"
 import { cn } from "@/lib/utils"
 import { useQuirks } from "./quirks"
 
@@ -15,7 +16,8 @@ const dizzyMs = 2800
  * enough times and it gets dizzy.
  */
 export function ThemeToggle({ className }: { className?: string }) {
-  const { resolvedTheme, setTheme } = useTheme()
+  const { resolvedTheme } = useTheme()
+  const setTheme = useSetTheme()
   const hydrated = useHydrated()
   const dark = hydrated && resolvedTheme === "dark"
   const { unlock } = useQuirks()

@@ -1,5 +1,4 @@
 import { useNavigate } from "@tanstack/react-router"
-import { useTheme } from "next-themes"
 import {
   Suspense,
   createContext,
@@ -18,6 +17,7 @@ import type { SceneState } from "@/components/quirks/stage"
 import type { TerminalBridge } from "@/components/quirks/terminal"
 import { prefersStillness } from "@/lib/preferences"
 import { prefetchWhenIdle } from "@/lib/prefetch"
+import { useSetTheme } from "@/lib/theme"
 import {
   bufferChar,
   eggs,
@@ -91,7 +91,7 @@ const leetHoldMs = 6000
  */
 export function QuirksProvider({ children }: { children: ReactNode }) {
   const navigate = useNavigate()
-  const { setTheme } = useTheme()
+  const setTheme = useSetTheme()
   const { copy } = useCopy()
   const { setOpen: setPaletteOpen } = useCommandPalette()
   const [shortcutsOpen, setShortcutsOpen] = useState(false)

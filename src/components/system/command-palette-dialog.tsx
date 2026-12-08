@@ -30,6 +30,7 @@ import {
 } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 import { useTheme } from "next-themes"
+import { useSetTheme } from "@/lib/theme"
 import { useCallback, useDeferredValue, useMemo, useState } from "react"
 import type { ComponentProps, ReactNode } from "react"
 import { profile } from "#content"
@@ -147,7 +148,8 @@ function paletteAsCss() {
 export default function CommandPalette({ open, setOpen }: PaletteState) {
   const [query, setQuery] = useState("")
   const navigate = useNavigate()
-  const { resolvedTheme, setTheme } = useTheme()
+  const { resolvedTheme } = useTheme()
+  const setTheme = useSetTheme()
   const { copy } = useCopy()
   const { openShortcuts, openReadingSettings, openTerminal, trigger } =
     useQuirks()

@@ -38,6 +38,8 @@ export type Daylight = {
 }
 
 const MOON = new V(-0.36, 0.3, -1).normalize()
+/** How wide the sun's arc is, in radians: narrow enough to set inside the frame. */
+const ARC = 1.05
 const MOONLIGHT = new V(-0.55, 0.62, 0.45).normalize()
 
 export function readDaylight() {
@@ -79,16 +81,18 @@ export function readDaylight() {
     // The sun crosses the back of the garden from left to right; at night
     // it carries on round behind, so dusk glows on the right, dawn on the left.
     const swing = sun.up
-      ? (sun.progress - 0.5) * 1.75
-      : 0.875 + sun.progress * (Math.PI * 2 - 1.75)
-    const el = THREE.MathUtils.degToRad(e)
-    out.sunDir
-      .set(
-        Math.sin(swing) * Math.cos(el),
-        Math.sin(el),
-        -Math.cos(swing) * Math.cos(el)
+      ? (sun.progress - 0.5) * ARC
+      : ARC / 2 + sun.progress * (Math.PI * 2 - ARC)
+    toward(out.sunDir, swing, e)
+    // The moon is up on the left as dusk falls, climbs and drifts a little
+    // through the night, and fades with the dawn: always in the frame, and
+    // always left of the page's title.
+    if (!sun.up)
+      toward(
+        out.moonDir,
+        -0.46 + 0.18 * sun.progress,
+        10 + 7 * Math.sin(Math.PI * sun.progress)
       )
-      .normalize()
     if (e > -4) {
       // Shade from the sun's side but a little in front, never grazing.
       const lift = THREE.MathUtils.degToRad(Math.max(e, 9))
@@ -96,6 +100,16 @@ export function readDaylight() {
     } else out.lightDir.copy(MOONLIGHT)
     return out
   }
+}
+
+/** Points `out` at a place in the sky: `swing` radians right of ahead, `elevation` degrees up. */
+function toward(out: THREE.Vector3, swing: number, elevation: number) {
+  const el = THREE.MathUtils.degToRad(elevation)
+  out.set(
+    Math.sin(swing) * Math.cos(el),
+    Math.sin(el),
+    -Math.cos(swing) * Math.cos(el)
+  )
 }
 
 /* ── The dome ──────────────────────────────────────────────────────────── */
@@ -359,6 +373,7 @@ export function createSky(options: { low: boolean }) {
       uniforms.uGround.value.copy(light.horizon).multiplyScalar(0.45)
       uniforms.uSunColor.value.copy(light.light).multiplyScalar(1 - light.night)
       uniforms.uSunDir.value.copy(light.sunDir)
+      uniforms.uMoonDir.value.copy(light.moonDir)
       uniforms.uGlowDir.value.copy(
         light.night > 0.5 ? light.moonDir : light.sunDir
       )
