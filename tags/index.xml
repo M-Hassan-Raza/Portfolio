@@ -4,7 +4,7 @@
         <title>Tags</title>
         <link>https://mhassan.dev/tags/</link>
         <description>Muhammad Hassan Raza runs product and engineering at Entropy &amp; Co., builds backend and AI systems that hold up in production, and gets patches merged into open-source tools like kitty, calibre and libtorrent.</description>
-        <lastBuildDate>Tue, 08 Dec 2026 16:50:20 GMT</lastBuildDate>
+        <lastBuildDate>Thu, 10 Dec 2026 16:44:38 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en-US</language>
@@ -32,7 +32,7 @@
             <title><![CDATA[AI]]></title>
             <link>https://mhassan.dev/tags/ai/</link>
             <guid isPermaLink="false">https://mhassan.dev/tags/ai/</guid>
-            <pubDate>Fri, 25 Sep 2026 05:00:00 GMT</pubDate>
+            <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Writing and work about AI.]]></description>
         </item>
         <item>
@@ -60,7 +60,7 @@
             <title><![CDATA[AWS]]></title>
             <link>https://mhassan.dev/tags/aws/</link>
             <guid isPermaLink="false">https://mhassan.dev/tags/aws/</guid>
-            <pubDate>Tue, 06 Oct 2026 05:00:00 GMT</pubDate>
+            <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Writing and work about AWS.]]></description>
         </item>
         <item>

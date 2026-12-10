@@ -1,1 +1,0 @@
-import{E as e,j as n,c as o}from"./index-CsqhZ4Vt.js";function s({block:r,className:a,...c}){return n.jsx("a",{"data-block":r,className:o("paper-card group block cursor-pointer",a),...c})}const p=e(s);function u(r){return n.jsx(s,{...r})}function i({block:r,className:a,...c}){return n.jsx("div",{"data-block":r,className:o("paper-card group",a),...c})}export{i as P,p as a,u as b};
