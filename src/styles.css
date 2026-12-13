@@ -1272,6 +1272,38 @@
   height: 1px;
   background: var(--line-strong);
 }
+.article-chart {
+  --mermaid-textColor: var(--ink);
+  --mermaid-titleColor: var(--ink);
+  --mermaid-gridColor: var(--line-strong);
+  --mermaid-sectionBkgColor: none;
+  --mermaid-altSectionBkgColor: none;
+  --mermaid-taskBkgColor: var(--indigo-text);
+  --mermaid-taskTextColor: var(--paper);
+  --mermaid-activeTaskBkgColor: var(--persimmon-text);
+  --mermaid-fontFamily: var(--font-sans-family);
+  --mermaid-doneTaskBkgColor: var(--paper-hover);
+}
+.article-chart svg {
+  width: min(100%, 34rem);
+  margin-inline: auto;
+  height: auto;
+}
+.article-chart .tick text {
+  font-size: 15px;
+}
+.article-chart .task {
+  stroke: none;
+}
+.article-chart .taskText {
+  font-weight: 600;
+}
+.article-chart .taskText[class*="activeText"] {
+  fill: var(--paper);
+}
+.article-chart .sectionTitle {
+  font-weight: 700;
+}
 .prose-site :where(table) {
   font-family: var(--font-sans-family);
   font-size: 0.85em;

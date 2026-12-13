@@ -23,6 +23,7 @@ import {
   highlightsSchema,
 } from "./src/lib/content/schema"
 import { readShelf } from "./src/lib/content/shelf"
+import { chartCaptions, remarkCharts } from "./src/lib/content/charts"
 import {
   writeContentSplit,
   writeOpenSourceStats,
@@ -51,6 +52,7 @@ const documents = defineCollection({
       .use(remarkMdx)
       .use(remarkGfm)
       .parse(document.content)
+    chartCaptions(tree)
     const text = toString(tree)
     const slugger = new GithubSlugger()
     const headings: { title: string; id: string; depth: number }[] = []
@@ -59,7 +61,7 @@ const documents = defineCollection({
       headings.push({ title, id: slugger.slug(title), depth: node.depth })
     })
     const mdx = await compileMDX(context, document, {
-      remarkPlugins: [remarkGfm],
+      remarkPlugins: [remarkGfm, remarkCharts],
       rehypePlugins: [
         rehypeSlug,
         [rehypeAutolinkHeadings, { behavior: "wrap" }],
