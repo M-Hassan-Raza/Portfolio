@@ -4,7 +4,7 @@
         <title>Muhammad Hassan Raza</title>
         <link>https://mhassan.dev/</link>
         <description>Muhammad Hassan Raza runs product and engineering at Entropy &amp; Co., builds backend and AI systems that hold up in production, and gets patches merged into open-source tools like kitty, calibre and libtorrent.</description>
-        <lastBuildDate>Thu, 10 Dec 2026 16:48:32 GMT</lastBuildDate>
+        <lastBuildDate>Sun, 13 Dec 2026 11:18:12 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en-US</language>
@@ -14,6 +14,13 @@
             <link>https://mhassan.dev/</link>
         </image>
         <copyright>Muhammad Hassan Raza</copyright>
+        <item>
+            <title><![CDATA[How I Cut Obelisk’s Web CI From 82 Minutes to 11]]></title>
+            <link>https://mhassan.dev/blog/obelisk-web-ci/</link>
+            <guid isPermaLink="false">https://mhassan.dev/blog/obelisk-web-ci/</guid>
+            <pubDate>Sun, 13 Dec 2026 05:00:00 GMT</pubDate>
+            <description><![CDATA[Our browser and package tests got six seconds faster. CI finished 43 minutes earlier. How we got a web change into production in 28 minutes.]]></description>
+        </item>
         <item>
             <title><![CDATA[Portus]]></title>
             <link>https://mhassan.dev/projects/portus/</link>
@@ -216,13 +223,6 @@
             <guid isPermaLink="false">https://mhassan.dev/projects/iot-garbage-monitoring/</guid>
             <pubDate>Sun, 16 Feb 2025 00:00:00 GMT</pubDate>
             <description><![CDATA[An IoT garbage monitoring system built with Arduino sensors, ESP8266 WiFi, a Python desktop dashboard, and a Kotlin Android app, plus what it taught me about hardware constraints.]]></description>
-        </item>
-        <item>
-            <title><![CDATA[Building a C++ Image Editor]]></title>
-            <link>https://mhassan.dev/projects/pgm-editor/</link>
-            <guid isPermaLink="false">https://mhassan.dev/projects/pgm-editor/</guid>
-            <pubDate>Sun, 16 Feb 2025 00:00:00 GMT</pubDate>
-            <description><![CDATA[My university project, a grayscale image editor in C++ that loads, filters and transforms PGM images.]]></description>
         </item>
     </channel>
 </rss>
