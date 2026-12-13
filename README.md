@@ -50,6 +50,12 @@ The site has to work on ten-year-old laptops and 3G, so the main bundle carries 
 - Entrances are CSS, started by the inline boot script (`src/lib/boot.ts`) before the app loads. Never hide prerendered content until hydration.
 - `data-perf="low"` marks weak machines and Save-Data; it drops repaint-heavy transitions, backdrop blur and page cross-fades.
 
+## Article charts
+
+Use a fenced code block with a caption after the language on the opening line. `mermaid` accepts Gantt diagrams. `echarts` accepts YAML with `stages` (a list of labels) and `seconds` (one row per series, keyed by name). Each row needs one duration per stage. Use `null` for an unmeasured duration.
+
+The MDX compiler renders inline SVG at build time. Only the caption goes into the search index. Neither library ships to the browser.
+
 ## Visual redesign
 
 The presentation is a technical foundation for a separate Claude design pass. See `docs/react-foundation.md` for preserved contracts and the handoff. Change layouts, typography, spacing, color, and components while keeping content, public URLs, metadata, and static hosting intact.
