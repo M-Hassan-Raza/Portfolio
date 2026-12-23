@@ -14,10 +14,10 @@ import type { Season } from "@/lib/garden"
 import { bambooGeometry, bambooMaterial, caneFence, culm } from "../bamboo"
 import type { Ground } from "../kit"
 import { V, blob, fbm2, smooth } from "../kit"
-import { createMoss } from "../moss"
+import type { Model } from "../models"
 import type { Build, Stage } from "../stage"
-import { createStones } from "../stones"
 import { createLantern, leafShapes } from "../tree"
+import { createTurf, drape } from "../turf"
 import { createPond, createStream } from "../water"
 import { Leaves, Snow } from "../weather"
 
@@ -28,7 +28,7 @@ const LEVEL = 0.47
 const BOWL = 0.3
 const OUTER = 0.47
 /* The mist closes in: this corner of the garden is small. */
-const FOG = { near: 4, far: 16 }
+const FOG = { near: 5.2, far: 17 }
 /* Where the overflow's pebbles lie: an ellipse in front of the basin. */
 const SEA = { x: 0.15, z: 0.35, rx: 1.05, rz: 0.55 }
 
@@ -55,77 +55,47 @@ const ground: Ground = {
   water: (x, z) => (Math.hypot(x - B.x, z - B.z) < BOWL ? LEVEL : -Infinity),
 }
 
-/** The basin's profile, outside up over the rim and down into the bowl. */
-function basinGeometry() {
-  const profile = [
-    [0.43, -0.06],
-    [0.47, 0.06],
-    [0.49, 0.24],
-    [0.475, 0.42],
-    [0.45, 0.5],
-    [0.41, RIM],
-    [0.34, RIM],
-    [0.31, 0.505],
-    [0.3, 0.47],
-    [0.26, 0.4],
-    [0.15, 0.33],
-    [0.001, 0.31],
-  ].map(([x, y]) => new THREE.Vector2(x, y))
-  const curve = new THREE.SplineCurve(profile)
-  const geometry = new THREE.LatheGeometry(curve.getPoints(60), 72)
-  // Hewn by hand: the outside swells and dips; the rim stays true.
-  const position = geometry.getAttribute("position")
-  for (let i = 0; i < position.count; i++) {
-    const x = position.getX(i)
-    const y = position.getY(i)
-    const z = position.getZ(i)
-    const r = Math.hypot(x, z)
-    if (r < 0.32) continue
-    const a = Math.atan2(z, x)
-    const outside = smooth(0.5 - y, 0, 0.12) * smooth(r, 0.4, 0.46)
-    const k =
-      1 +
-      outside *
-        (0.05 * (fbm2(Math.cos(a) * 2 + 3, Math.sin(a) * 2 + y * 3, 3) - 0.5) +
-          0.015 * Math.sin(a * 7 + y * 9))
-    position.setXYZ(i, x * k, y, z * k)
-  }
-  geometry.computeVertexNormals()
-  return geometry
-}
-
-export function* create(stage: Stage): Build {
+export function* create(stage: Stage, _choice: unknown, model: Model): Build {
   const { add, materials, wind, air, low } = stage
   const rand = random(31)
   let season: Season = "winter"
 
-  /* Moss, and the stones of the arrangement. */
-  const moss = createMoss(stage, {
+  /* Moss, and what stands on it: stones, ferns, the basin and a lantern. */
+  const at = (x: number, z: number) => mossHeight(x, z)
+  const turf = createTurf(stage, model, {
     width: 26,
     depth: 18,
-    density: 6,
-    height: mossHeight,
     center: new THREE.Vector2(0, -5),
+    height: mossHeight,
+    shade: new THREE.Vector4(-3.2, -2.4, 6.4, 4.4),
+    grows: {
+      box: new THREE.Box2(
+        new THREE.Vector2(-3.2, -2.4),
+        new THREE.Vector2(3.2, 2)
+      ),
+      count: 26000,
+      at: (x, z) =>
+        Math.hypot(x - B.x, z - B.z) < OUTER || sea(x, z) < 0.98
+          ? 0
+          : 0.35 + 0.65 * smooth(z, -2.2, 0.8),
+    },
   })
-  const stones = createStones(stage, { moss: 0.6 })
-  const at = (x: number, z: number) => mossHeight(x, z)
-  for (const spec of [
-    // The front stone, where you'd crouch to drink.
-    { seed: 610, x: 0.15, z: 0.95, w: 0.62, h: 0.16, d: 0.42, yaw: 0.2 },
-    // Stones for a candle and for a pail of warm water, either side.
-    { seed: 620, x: -0.62, z: 0.35, w: 0.3, h: 0.26, yaw: 1.1 },
-    { seed: 630, x: 1.05, z: 0.42, w: 0.34, h: 0.24, yaw: 2.3 },
-    // A larger stone set back on the left, to close the view.
-    { seed: 640, x: -2.4, z: -1.6, w: 0.75, h: 0.6, yaw: 0.6 },
-  ])
-    stones.place({ ...spec, y: at(spec.x, spec.z) })
+  yield
+  const standing = ["stone_", "basin", "lantern", "fern_"].flatMap((name) =>
+    model.take(name)
+  )
+  for (const mesh of standing) mesh.castShadow = mesh.receiveShadow = true
+  add(...standing)
+  yield
+  const drifts = model.take("snow_")
+  for (const mesh of drifts) {
+    drape(mesh, 0.8)
+    mesh.material = turf.snow
+    mesh.castShadow = mesh.receiveShadow = true
+  }
+  add(...drifts)
   yield
 
-  /* The basin. */
-  const basin = new THREE.Mesh(basinGeometry(), stones.material)
-  basin.position.copy(B)
-  basin.castShadow = basin.receiveShadow = true
-  add(basin)
   const pond = createPond({
     reflect: !low,
     time: wind.uTime,
@@ -141,7 +111,7 @@ export function* create(stage: Stage): Build {
   const depths = new THREE.Mesh(
     new THREE.CircleGeometry(BOWL, 48),
     new THREE.MeshStandardMaterial({
-      color: materials.silt.clone().multiplyScalar(0.55),
+      color: materials.silt.clone().multiplyScalar(0.4),
       roughness: 1,
     })
   )
@@ -151,28 +121,26 @@ export function* create(stage: Stage): Build {
   yield
 
   /* The pebbles where the overflow runs. */
-  const pebbleCount = low ? 160 : 320
-  const pebbles = new THREE.InstancedMesh(
-    blob(700, 2, 0.4, 1.5),
-    new THREE.MeshStandardMaterial({
-      color: materials.stone.clone().multiplyScalar(0.42),
-      roughness: 0.38,
-    }),
-    pebbleCount
-  )
+  const pebbleCount = low ? 260 : 900
+  const pebble = blob(700, low ? 3 : 7, 0.6, 0.9)
+  const pebbleMaterial = new THREE.MeshStandardMaterial({
+    color: materials.stone,
+    roughness: 0.55,
+  })
+  const pebbles = new THREE.InstancedMesh(pebble, pebbleMaterial, pebbleCount)
   {
     const matrix = new THREE.Matrix4()
     const q = new THREE.Quaternion()
     const e = new THREE.Euler()
     const color = new THREE.Color()
     let placed = 0
-    for (let tries = 0; placed < pebbleCount && tries < 4000; tries++) {
+    for (let tries = 0; placed < pebbleCount && tries < 12000; tries++) {
       const x = SEA.x + (rand() * 2 - 1) * SEA.rx
       const z = SEA.z + (rand() * 2 - 1) * SEA.rz
       const s = sea(x, z)
       if (s > 1 - 0.25 * rand()) continue
       if (Math.hypot(x - B.x, z - B.z) < OUTER + 0.02) continue
-      const size = 0.028 + rand() * 0.03
+      const size = 0.014 + rand() ** 2 * 0.026
       q.setFromEuler(e.set(rand() * 0.5, rand() * Math.PI * 2, rand() * 0.5))
       matrix.compose(
         new V(x, mossHeight(x, z) + size * 0.25, z),
@@ -180,7 +148,7 @@ export function* create(stage: Stage): Build {
         new V(size * 1.3, size * 0.7, size)
       )
       pebbles.setMatrixAt(placed, matrix)
-      pebbles.setColorAt(placed, color.setScalar(0.75 + rand() * 0.5))
+      pebbles.setColorAt(placed, color.setScalar(0.16 + rand() ** 2 * 0.5))
       placed++
     }
     pebbles.count = placed
@@ -222,7 +190,44 @@ export function* create(stage: Stage): Build {
     ),
   ]
   add(...culms)
-  // A cane fence behind closes the corner.
+  // A clipped hedge behind the fence, and then only mist.
+  const hedge = new THREE.PlaneGeometry(16, 1.7, 240, 40)
+  {
+    const position = hedge.getAttribute("position")
+    for (let i = 0; i < position.count; i++) {
+      const x = position.getX(i)
+      const v = position.getY(i) / 1.7 + 0.5
+      const lump =
+        0.22 * fbm2(x * 1.3, v * 2.4 + 5, 4) + 0.1 * fbm2(x * 7, v * 9, 3)
+      const over = smooth(v, 0.55, 1)
+      position.setXYZ(
+        i,
+        x,
+        1.05 * Math.sin((Math.min(v * 1.25, 1) * Math.PI) / 2) + lump * 0.35,
+        -3.05 + lump - over * over * 1.1
+      )
+    }
+    hedge.computeVertexNormals()
+    const uv = hedge.getAttribute("uv")
+    for (let i = 0; i < uv.count; i++)
+      uv.setXY(i, uv.getX(i) * 26, uv.getY(i) * 3)
+  }
+  const hedgeMaterial = turf.turf.clone()
+  const hedgeMesh = new THREE.Mesh(hedge, hedgeMaterial)
+  hedgeMesh.receiveShadow = true
+  add(hedgeMesh)
+  const face = hedge.getAttribute("position")
+  const facing = hedge.getAttribute("normal")
+  turf.plant(9000, (leaf, up) => {
+    const i = Math.floor(rand() * face.count)
+    leaf.fromBufferAttribute(face, i)
+    leaf.x += (rand() - 0.5) * 0.07
+    up.fromBufferAttribute(facing, i)
+    up.y = Math.abs(up.y) + 0.5
+    up.normalize()
+    return Math.abs(leaf.x) < 5 ? 2.3 : 0
+  })
+  // A cane fence in front of it closes the corner.
   add(
     caneFence(dried, {
       from: new THREE.Vector2(-4.2, -2.7),
@@ -274,8 +279,8 @@ export function* create(stage: Stage): Build {
   yield
 
   /* The lantern, behind and to the right. */
-  const lantern = createLantern(materials, stones.material, stones.snowMaterial)
-  lantern.group.position.set(1.55, at(1.55, -1.3), -1.3)
+  const lantern = createLantern(materials, turf.snow, turf.snow, true)
+  lantern.group.position.set(1.55, at(1.55, -1.3) - 0.02, -1.3)
   lantern.group.rotation.y = 0.5
   lantern.group.scale.setScalar(0.9)
   add(lantern.group)
@@ -322,9 +327,9 @@ export function* create(stage: Stage): Build {
     season(next) {
       season = next
       const winter = season === "winter"
-      moss.season(season)
-      stones.season(season)
-      for (const cap of lantern.snow) cap.visible = winter
+      turf.season(season)
+      hedgeMaterial.color.copy(turf.turf.color).multiplyScalar(0.55)
+      for (const drift of drifts) drift.visible = winter
       snow.points.visible = winter
       leaves.mesh.visible = !winter
       leaves.clear()
