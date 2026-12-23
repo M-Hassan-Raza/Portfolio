@@ -7,6 +7,7 @@ export type ViewName =
   | "collections"
   | "about"
   | "open-source"
+  | "garden"
   | "pages"
   | "shelf-page"
 
@@ -19,6 +20,8 @@ export function viewOf(
   document: Pick<Document, "kind" | "path">
 ): ViewName | null {
   switch (document.kind) {
+    case "garden":
+      return "garden"
     case "home":
     case "not-found":
       return null

@@ -15,7 +15,7 @@ import { random } from "@/lib/random"
 import type { Season } from "@/lib/garden"
 import type { Ground } from "../kit"
 import { UP, V, blob, fbm2, flatShape, lerp, noiseGlsl, smooth } from "../kit"
-import type { Spot, Stage } from "../stage"
+import type { Build, Stage } from "../stage"
 import { leafShapes } from "../tree"
 import { createPond } from "../water"
 import { Leaves, Snow } from "../weather"
@@ -338,7 +338,10 @@ type Fish = {
 
 /* ── The scene ────────────────────────────────────────────────────────── */
 
-export function create(stage: Stage, choice: { fish: number[] }): Spot {
+export function* create(
+  stage: Stage,
+  choice: { fish: { name: string; merged: number }[] }
+): Build {
   const { add, materials, wind, air, low } = stage
   const rand = random(7)
   let season: Season = "winter"
@@ -429,6 +432,7 @@ outgoingLight += uCaustics * caustic(vBed.xz * 0.28, uTime * 0.25) * under * dif
   const banks = new THREE.Mesh(sheet, sheetMaterial)
   banks.receiveShadow = true
   add(banks)
+  yield
 
   /* Stones along the shore, half in the water. */
   const stoneMaterial = new THREE.MeshStandardMaterial({
@@ -482,6 +486,7 @@ outgoingLight += uCaustics * caustic(vBed.xz * 0.28, uTime * 0.25) * under * dif
     stone.receiveShadow = true
     add(stone)
   }
+  yield
 
   /* The water. */
   const pond = createPond({
@@ -492,6 +497,7 @@ outgoingLight += uCaustics * caustic(vBed.xz * 0.28, uTime * 0.25) * under * dif
     clarity: 0.8,
   })
   add(pond.mesh)
+  yield
 
   /* Lily pads, in spring and summer. */
   const padShape = flatShape(
@@ -517,6 +523,7 @@ outgoingLight += uCaustics * caustic(vBed.xz * 0.28, uTime * 0.25) * under * dif
   const lilies = new THREE.InstancedMesh(padShape, padMaterial, pads.length)
   lilies.receiveShadow = true
   add(lilies)
+  yield
 
   /* Food: pellets that float, drift on the breeze, and get eaten. */
   const FOOD = 30
@@ -535,11 +542,12 @@ outgoingLight += uCaustics * caustic(vBed.xz * 0.28, uTime * 0.25) * under * dif
   )
   pellets.frustumCulled = false
   add(pellets)
+  yield
 
   /* The koi. */
   const glow = { value: 0 }
-  const largest = Math.max(1, ...choice.fish)
-  const fish: Fish[] = choice.fish.map((merged, i) => {
+  const largest = Math.max(1, ...choice.fish.map((f) => f.merged))
+  const fish: Fish[] = choice.fish.map(({ merged }, i) => {
     const p = around(rand() * Math.PI * 2, -1.5 - rand() * 3)
     return {
       x: p.x,
@@ -563,7 +571,7 @@ outgoingLight += uCaustics * caustic(vBed.xz * 0.28, uTime * 0.25) * under * dif
   koiGeometry.setAttribute("aSwim", swimAttribute)
   // The biggest fish gets the gold; the rest take turns at the classics.
   const kinds = [0, 3, 1, 4, 0, 1]
-  const gold = choice.fish.indexOf(largest)
+  const gold = choice.fish.findIndex((f) => f.merged === largest)
   koiGeometry.setAttribute(
     "aKind",
     new THREE.InstancedBufferAttribute(
@@ -589,6 +597,7 @@ outgoingLight += uCaustics * caustic(vBed.xz * 0.28, uTime * 0.25) * under * dif
   koi.frustumCulled = false
   koi.customDepthMaterial = swim(new THREE.MeshDepthMaterial())
   add(koi)
+  yield
 
   /* Weather. */
   const snow = new Snow(low ? 500 : 1800, 0, pond.ripple, ground)
@@ -604,6 +613,7 @@ outgoingLight += uCaustics * caustic(vBed.xz * 0.28, uTime * 0.25) * under * dif
     { length: 24 },
     () => new V(-13 + rand() * 16, 4 + rand() * 1.5, -6 + rand() * 8)
   )
+  yield
 
   /* Seasons. */
   /* Interaction. */
@@ -614,6 +624,7 @@ outgoingLight += uCaustics * caustic(vBed.xz * 0.28, uTime * 0.25) * under * dif
   let now = 0
   const onWater = (ray: THREE.Ray) =>
     ray.intersectPlane(plane, hit) !== null && height(hit.x, hit.z) < -0.05
+  yield
 
   /* Each step: the fish decide where to go, then swim there. */
   const matrix = new THREE.Matrix4()
@@ -771,6 +782,7 @@ outgoingLight += uCaustics * caustic(vBed.xz * 0.28, uTime * 0.25) * under * dif
 
   const feed = (x: number, z: number) => {
     pond.ripple(x, z, 0.6)
+    stage.hear("drop", 0.9)
     for (let k = 0; k < 7; k++) {
       const slot = food.findIndex((p) => p.age < 0)
       const p = food[slot >= 0 ? slot : k]!
@@ -792,6 +804,7 @@ outgoingLight += uCaustics * caustic(vBed.xz * 0.28, uTime * 0.25) * under * dif
       focus: new V(0, 0, 0.4),
       shade: { center: new V(0, -0.4, 0.4), size: 12 },
     },
+    bed: { pond: 1, leaves: 0.4 },
     season(next, light) {
       season = next
       const winter = season === "winter"
@@ -859,7 +872,13 @@ outgoingLight += uCaustics * caustic(vBed.xz * 0.28, uTime * 0.25) * under * dif
         pond.ripple(hit.x, hit.z, 0.22)
         lastTrail = time
       }
-      return true
+      // Point at a fish and it tells you which project it is.
+      const near = fish.findIndex(
+        (f) => Math.hypot(f.x - hit.x, f.z - hit.z) < f.length * 0.42
+      )
+      if (near < 0) return true
+      const { name, merged } = choice.fish[near]!
+      return `${name}, ${merged} merged`
     },
     tap(ray) {
       if (onWater(ray)) feed(hit.x, hit.z)

@@ -4,12 +4,15 @@ import { Garden } from "@/components/garden/garden"
 import { FitText } from "@/components/studio/fit-text"
 import { pillVariants } from "@/components/studio/pill"
 import { Scribble } from "@/components/studio/scribble"
+import { cn } from "@/lib/utils"
+
+const band = "garden-band h-[clamp(15rem,34vw,28rem)]"
 
 /**
  * A persimmon block, a 404 as wide as the page, and one ink circle drawing
  * itself round it. Plain anchors and a CSS-only draw, so the same markup
- * works in the standalone, script-free 404.html. In the app, `garden` adds
- * a lantern in the mist beneath the numerals.
+ * works in the standalone, script-free 404.html. Beneath the numerals is a
+ * lantern in the mist: the live garden in the app, a still of it there.
  */
 export function NotFoundView({
   body,
@@ -34,11 +37,22 @@ export function NotFoundView({
           />
         </div>
       </div>
-      {garden && (
-        <Garden
-          scene={{ name: "mist" }}
-          className="garden-band h-[clamp(15rem,34vw,28rem)]"
-        />
+      {garden ? (
+        <Garden scene={{ name: "mist" }} className={band} />
+      ) : (
+        <div className={cn("relative", band)}>
+          <picture>
+            <source
+              srcSet="/assets/garden/mist-night.jpg"
+              media="(prefers-color-scheme: dark)"
+            />
+            <img
+              src="/assets/garden/mist.jpg"
+              alt=""
+              className="garden-view size-full object-cover"
+            />
+          </picture>
+        </div>
       )}
       <div className="frame flex flex-col gap-10 pb-20">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-start">

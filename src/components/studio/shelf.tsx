@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router"
 import { ArrowRight } from "lucide-react"
-import type { CSSProperties, ReactNode } from "react"
+import type { ReactNode } from "react"
 import { NotePopover } from "@/components/system/note-popover"
 import { firstSentence } from "@/lib/content/books"
 import type { Book } from "@/lib/content/books"
@@ -33,13 +33,11 @@ export function Spine({ book, index }: { book: Book; index: number }) {
             "spine relative flex shrink-0 cursor-pointer snap-start flex-col items-center justify-between rounded-[5px] border border-line px-1 py-3",
             tone
           )}
-          style={
-            {
-              height: `${height}px`,
-              width: `${width}px`,
-              "--lean": `${lean}deg`,
-            } as CSSProperties
-          }
+          style={{
+            height: `${height}px`,
+            width: `${width}px`,
+            "--lean": `${lean}deg`,
+          }}
         >
           <span aria-hidden="true" className="h-0.5 w-3/5 bg-current" />
           <span className="spine-title line-clamp-1 max-h-[80%] overflow-hidden text-[0.8125rem] leading-none font-bold tracking-[-0.01em] text-ellipsis whitespace-nowrap">

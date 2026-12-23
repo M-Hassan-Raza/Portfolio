@@ -1,0 +1,96 @@
+---
+kind: article
+path: /blog/garden-behind-this-site/
+title: The Garden Behind This Site
+description: Nine small 3D gardens on one canvas, with no image files and no recordings. How the scenery on this site works, with pieces of it to play with.
+publishedAt: 2026-12-23T05:00:00.000Z
+tags:
+  - Portfolio
+  - three.js
+  - WebGL
+  - Performance
+categories:
+  - Frontend
+comments: true
+toc: true
+---
+Most pages here have a garden at the top. It's drawn live with three.js, and it follows your calendar, your clock and whichever theme you picked. If you're reading this in winter, there's snow in it.
+
+The first version went up earlier this month. Then I had some tokens to spare, asked Claude Opus 5.6 what it would improve, and told it to build the whole list. It wrote the code. This is a tour of what's in there, and you can poke at most of it.
+
+## The sun
+
+A garden needs one number to light itself, the hour. From that and the season I get the sun's height, and the height picks the colours of the sky, the mist, the sunlight and the shadows by blending between four sets: night, twilight, golden hour and day.
+
+<GardenDemo at="island" control="time">
+  Drag the sun. The mountains fade into the same colour as the horizon, which does most of the work of making it look far away.
+</GardenDemo>
+
+When you switch the site to dark, the clock runs forward to night and you get the sunset on the way. The run lingers where the sun is near the horizon. At a constant speed, most of it would be an ordinary afternoon.
+
+The moon is tonight's moon. [suncalc](https://github.com/mourner/suncalc) works out the phase, and the shader lights a sphere from wherever the sun would be behind it.
+
+## The wind
+
+Every plant shares one wind. There's a breeze that wanders, a gust every ten or twenty seconds, and your cursor, which pushes the air it moves through. Leaves on the trees bend in the vertex shader, and the loose ones get blown around on the CPU, reading the same numbers.
+
+<GardenDemo at="grove" control="wind">
+  Each stalk is a spring. Tap one to give it a knock.
+</GardenDemo>
+
+The shafts of light are flat sheets, tilted along the sun's direction, with some moving noise in them for the leaves overhead. They're added on top of the picture, so there's no extra rendering pass for them. They fade out as the sun climbs.
+
+## The gravel
+
+The raked lines are maths. For any point on the ground, the shader finds the nearest group of stones and draws rings around it, or straight lines if there isn't one close by. Your marks go in a texture on top, which fades back to the original pattern.
+
+<GardenDemo at="gravel">
+  Move over the gravel to rake it.
+</GardenDemo>
+
+## The fish
+
+On [Open source](/open-source/) there's one koi for each project I've had a pull request merged into. The more merged, the bigger the fish. The gold one is whichever project has the most.
+
+<GardenDemo at="koi">
+  Point at a fish to see which project it is. Tap the water and they'll come and look for food.
+</GardenDemo>
+
+## The sounds
+
+Nothing here is a recording. Wind is filtered noise that follows the wind you can see. Water is a lot of short, rising sine waves, because running water is mostly bubbles. The deer-scarer knocks when the bamboo hits the stone, whenever that happens to be.
+
+<GardenDemo at="scarer" control="sound">
+  It's off until you turn it on.
+</GardenDemo>
+
+## One canvas
+
+Until this week, each page threw its garden away and the next page built another from scratch, renderer and all. The new page opened with an empty band where the garden was going to be.
+
+Now there's one canvas for the whole visit. Changing page moves it into the new page, with the renderer, the sky and the clock still running. Mist closes over the old scene, the next one gets built behind it, and it clears from the middle once it's ready.
+
+Building a scene takes long enough to notice if you do it in one go, so each scene is a generator that yields between its parts. The stage runs it for seven milliseconds, lets the browser paint and handle input, then carries on:
+
+```ts
+for (;;) {
+  const from = performance.now()
+  let step
+  do step = work.next()
+  while (!step.done && performance.now() - from < 7)
+  if (step.done) return step.value
+  await breathe()
+}
+```
+
+With a mouse and a decent machine, the other gardens in the menu get built ahead of time, while the browser has nothing else to do. The mist is then there because I like it.
+
+The page you're reading has five gardens on it and one WebGL context. Whichever is most in view gets the canvas. The others show the last frame they had.
+
+## Things that live there
+
+The cat on the [Books](/books/) veranda is a few dozen balls pressed together with marching cubes, then painted by noise. Each patch of ginger or black is wherever the noise goes above a threshold. It breathes, and it'll put up with being woken.
+
+There's something else in the bamboo grove. You'd need to go at night and keep still.
+
+And there's a temple bell in [the garden](/garden/), which is all nine places at full size with the season and hour in your hands. Japanese temples ring theirs 108 times to see out the old year. The bell counts, and it remembers where you got to.

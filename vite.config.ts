@@ -19,7 +19,8 @@ export default defineConfig({
         enabled: true,
         crawlLinks: true,
         failOnError: true,
-        filter: ({ path }) => !/\.[^/]+$/.test(path),
+        // A query only changes what the client does with the same page.
+        filter: ({ path }) => !path.includes("?") && !/\.[^/]+$/.test(path),
       },
     }),
     viteReact(),

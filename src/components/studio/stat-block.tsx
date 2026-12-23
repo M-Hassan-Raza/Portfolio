@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react"
+import type { ReactNode } from "react"
 import { useEnter } from "@/lib/enter"
 import { cn } from "@/lib/utils"
 
@@ -29,10 +29,7 @@ export function StatBlock({
         aria-label={`${value}${suffix}`}
       >
         <span aria-hidden="true">
-          <span
-            className="stat-count"
-            style={{ "--stat-to": value } as CSSProperties}
-          >
+          <span className="stat-count" style={{ "--stat-to": value }}>
             <span className="stat-value">{value}</span>
           </span>
           {suffix}

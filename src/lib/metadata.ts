@@ -1,7 +1,7 @@
 import type { Document } from "@/lib/content/types"
 import { profile } from "#content"
 import type { Graph } from "schema-dts"
-import { site } from "./site"
+import { site, socialImage } from "./site"
 
 export function pageHead(
   page: Pick<Document, "path" | "title" | "description">,
@@ -11,7 +11,7 @@ export function pageHead(
   const title =
     page.path === "/" ? profile.name : `${page.title} | ${profile.name}`
   const description = page.description || site.description
-  const image = `${site.url}${site.socialImage}`
+  const image = socialImage(page.path)
   return {
     meta: [
       { title },
@@ -22,6 +22,9 @@ export function pageHead(
       { property: "og:url", content: url },
       { property: "og:site_name", content: profile.name },
       { property: "og:image", content: image },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: `${page.title}, ${profile.name}` },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
@@ -55,7 +58,7 @@ export function documentHead(document: Document) {
               url: `${site.url}/`,
               description: site.description,
               jobTitle: `${profile.now.role}, ${profile.now.org}`,
-              image: `${site.url}${site.socialImage}`,
+              image: socialImage(document.path),
               sameAs: [
                 profile.links.github,
                 profile.links.linkedin,
@@ -87,7 +90,7 @@ export function documentHead(document: Document) {
               name: document.title,
               description: document.description,
               url,
-              image: `${site.url}${site.socialImage}`,
+              image: socialImage(document.path),
               author: {
                 "@type": "Person",
                 "@id": personId,

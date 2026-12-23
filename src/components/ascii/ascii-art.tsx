@@ -1,6 +1,5 @@
 import { cn } from "@/lib/utils"
 import { Suspense, lazy, useLayoutEffect, useRef, useState } from "react"
-import type { CSSProperties } from "react"
 import { manifest } from "virtual:ascii-manifest"
 import type {
   LensOptions,
@@ -100,12 +99,10 @@ export function AsciiArt({
       data-reveal={effects?.reveal ? "" : undefined}
       data-tone={meta.ink > PHOTO_INK ? "photo" : "type"}
       className={cn("ascii-frame", className)}
-      style={
-        {
-          "--ascii-cols": meta.cols,
-          "--ascii-rows": meta.rows,
-        } as CSSProperties
-      }
+      style={{
+        "--ascii-cols": meta.cols,
+        "--ascii-rows": meta.rows,
+      }}
     >
       <pre
         ref={preRef}

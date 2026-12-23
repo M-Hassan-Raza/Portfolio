@@ -7,7 +7,7 @@
  */
 import * as THREE from "three"
 import type { Season } from "@/lib/garden"
-import { noiseGlsl } from "./kit"
+import { noiseGlsl, snowGlsl } from "./kit"
 import type { Stage } from "./stage"
 
 const tints: Record<Season, [number, number, number]> = {
@@ -61,6 +61,11 @@ export function createMoss(
       )
     shader.fragmentShader = shader.fragmentShader
       .replace(
+        "#include <normal_fragment_maps>",
+        /* glsl */ `#include <normal_fragment_maps>
+normal = normalize(mix(normal, (viewMatrix * vec4(gardenDrift(mp), 0.0)).xyz, 0.6 * cover));`
+      )
+      .replace(
         "#include <common>",
         /* glsl */ `#include <common>
 uniform vec3 uMoss;
@@ -68,7 +73,7 @@ uniform vec3 uSnow;
 uniform vec3 uTint;
 uniform float uSnowy;
 varying vec3 vMoss;
-${noiseGlsl}`
+${noiseGlsl}${snowGlsl}`
       )
       .replace(
         "#include <color_fragment>",
@@ -85,9 +90,8 @@ moss = mix(moss, vec3(dot(moss, vec3(0.3, 0.55, 0.15))), 0.18 + 0.2 * (1.0 - mid
 // Cushions catch the light on their tops.
 moss *= 0.93 + 0.12 * fine;
 moss = mix(moss, uMoss * uTint * vec3(1.2, 1.22, 0.85), smoothstep(0.7, 0.98, fine) * 0.2);
-float cover = smoothstep(0.28, 0.5, gardenFbm(mp * 1.4 + 2.0) + 0.18);
-vec3 snow = uSnow * (0.9 + 0.1 * mid);
-diffuseColor.rgb = mix(moss, snow, uSnowy * cover);
+float cover = uSnowy;
+diffuseColor.rgb = mix(moss, gardenSnow(uSnow, vMoss, cameraPosition), cover);
 // Under water, the bank darkens to silt.
 diffuseColor.rgb *= 1.0 - 0.6 * smoothstep(0.015, -0.06, vMoss.y);`
       )

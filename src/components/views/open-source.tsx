@@ -1,6 +1,7 @@
 import { ArrowUpRight, ChevronDown, GitMerge, Star } from "lucide-react"
 import type { Document } from "@/lib/content/types"
 import { curatedWork, openSource } from "#content"
+import { sceneAt } from "@/components/garden/places"
 import { formatDate, formatMonthYear } from "@/lib/format"
 import { cn } from "@/lib/utils"
 import { ContentBody } from "@/components/content/body"
@@ -68,10 +69,7 @@ export function OpenSourceView({ document }: { document: Document }) {
         block="moss"
         title={document.title}
         lede={document.description}
-        scene={{
-          name: "koi",
-          fish: openSource.projects.map((project) => project.merged),
-        }}
+        scene={sceneAt("koi")}
         aside={
           <StatBlock
             value={openSource.merged}

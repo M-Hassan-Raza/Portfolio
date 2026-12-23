@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react"
+import type { ReactNode } from "react"
 import { cn } from "@/lib/utils"
 
 /**
@@ -48,7 +48,7 @@ export function FitText({
     <span className={cn("fit block", className)}>
       <span
         className={cn("fit-text", textClassName)}
-        style={{ "--fit": fitOf(text) / scale } as CSSProperties}
+        style={{ "--fit": fitOf(text) / scale }}
       >
         {rise ? (
           <span className="reveal-line">

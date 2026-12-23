@@ -10,12 +10,14 @@ import { documents, requireDocument } from "../src/lib/content/catalog"
 import { topics } from "../src/lib/content/taxonomies"
 import { redirects } from "../src/lib/content/redirects"
 import { searchEntries } from "../src/lib/content/search"
-import { site } from "../src/lib/site"
+import { site, socialImage } from "../src/lib/site"
 import { bodySlug } from "../src/lib/content/body-slug"
 import { viewOf } from "../src/components/content/view-names"
 import { pageChunksFile, pageChunksRecord } from "../vite-plugin-page-chunks"
 import type { PageChunks } from "../vite-plugin-page-chunks"
 import { NotFoundView } from "../src/components/views/not-found"
+import { darkBySystem } from "./theme"
+import { socialCards } from "./social-cards"
 
 const output = "dist/client"
 const artifactPath = (path: string) =>
@@ -67,7 +69,7 @@ function feedFor(path: string, title: string) {
     link: `${site.url}${path}`,
     description: site.description,
     language: site.language,
-    image: `${site.url}${site.socialImage}`,
+    image: socialImage("/"),
     copyright: profile.name,
     author: { name: profile.name, link: `${site.url}/` },
   })
@@ -163,6 +165,10 @@ await write(
         <meta name="robots" content="noindex" />
         <title>{`${missing.title} | ${profile.name}`}</title>
         {stylesheet && <link rel="stylesheet" href={stylesheet} />}
+        {/* No script here to read the theme the visitor picked; the system's
+            will do. */}
+        <meta name="color-scheme" content="light dark" />
+        <style dangerouslySetInnerHTML={{ __html: darkBySystem }} />
         <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
       </head>
       <body>
@@ -179,6 +185,8 @@ await write(
     </html>
   )}`
 )
+for await (const { path, image } of socialCards())
+  await write(`${path}card.jpg`, image)
 const sitemap = new SitemapStream({ hostname: site.url })
 const sitemapResult = streamToPromise(sitemap)
 for (const document of documents.filter((entry) => entry.kind !== "not-found"))
@@ -198,5 +206,5 @@ await write("/index.json", `${JSON.stringify(searchEntries)}\n`)
 await write("/CNAME", `${new URL(site.url).hostname}\n`)
 await write("/.nojekyll", "")
 console.log(
-  `Generated ${redirects.size} redirects, feeds, sitemap, search index, and standalone 404`
+  `Generated ${redirects.size} redirects, feeds, share cards, sitemap, search index, and standalone 404`
 )

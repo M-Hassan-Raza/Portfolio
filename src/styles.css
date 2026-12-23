@@ -878,17 +878,87 @@
   }
 }
 
-/* Router page transitions: a short cross-fade. */
+/*
+ * Walking between pages. Four layers move on their own: the header stays put
+ * and live, so its pill glides; the garden's window slides to where the next
+ * page has it, with mist closing over the old scene; a hero's words leave one
+ * way and the next arrive from the other, in the order the sections sit in the
+ * menu; and the rest of the page cross-fades. The router names the direction
+ * (src/router.tsx).
+ */
+.header-float {
+  view-transition-name: site-header;
+}
+.garden-view[data-in-view] {
+  view-transition-name: garden;
+}
+/* Named per section by the page, so the old words and the new are two things
+   that each keep their own place, not one that morphs. */
+.hero-words {
+  view-transition-class: hero-words;
+}
+.garden-corner {
+  view-transition-name: garden-corner;
+}
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
 @media (prefers-reduced-motion: no-preference) {
   ::view-transition-old(root) {
-    animation: vt-out 160ms var(--ease-out-quint) both;
+    animation: vt-out 200ms ease both;
   }
   ::view-transition-new(root) {
-    animation: vt-in 260ms var(--ease-out-quint) both;
+    animation: vt-in 420ms var(--ease-out-quint) both;
   }
   ::view-transition-group(*) {
-    animation-duration: 420ms;
-    animation-timing-function: var(--ease-out-quint);
+    animation-duration: 640ms;
+    animation-timing-function: var(--ease-settle);
+  }
+  ::view-transition-old(garden) {
+    animation: vt-out 480ms ease both;
+  }
+  ::view-transition-new(garden) {
+    animation: vt-in 480ms ease both;
+  }
+  ::view-transition-old(.hero-words) {
+    animation: words-leave 200ms ease-in both;
+  }
+  ::view-transition-new(.hero-words) {
+    animation: words-arrive 700ms 190ms var(--ease-out-expo) both;
+  }
+}
+:root {
+  --walk: 0;
+}
+:root:active-view-transition-type(forward) {
+  --walk: 1;
+}
+:root:active-view-transition-type(back) {
+  --walk: -1;
+}
+/* Leaving from further down, the old words are long out of sight. */
+:root:active-view-transition-type(scrolled)::view-transition-old(.hero-words) {
+  display: none;
+}
+@keyframes words-leave {
+  to {
+    opacity: 0;
+    transform: translateX(calc(var(--walk) * -2rem));
+  }
+}
+@keyframes words-arrive {
+  from {
+    opacity: 0;
+    transform: translate(
+      calc(var(--walk) * 3.5rem),
+      calc((1 - var(--walk) * var(--walk)) * 0.75rem)
+    );
   }
 }
 @keyframes vt-out {
@@ -904,24 +974,14 @@
 
 /*
  * Theme switch (src/lib/theme.ts): the page fades slowly between themes so
- * it dims with the garden's sunset, or brightens with its dawn. The home
- * hero is its own layer, shown live, so the time-lapse plays without a
- * frozen copy of the old sky over it; the header fades quickly, since it
- * holds the button that was just pressed. Clicks go through to the page.
+ * it dims with the garden's sunset, or brightens with its dawn. The garden
+ * is shown live, so the time-lapse plays without a frozen copy of the old
+ * sky over it. Clicks go through to the page.
  */
-:root.theme-switch [data-sky-scope] {
-  view-transition-name: sky;
-}
-:root.theme-switch .header-float {
-  view-transition-name: site-header;
-}
-:root.theme-switch::view-transition {
-  pointer-events: none;
-}
 :root.theme-switch {
   --theme-fade: 700ms;
 }
-:root.theme-switch:has(.garden-mask, .garden-band) {
+:root.theme-switch:has(.garden-view[data-in-view]) {
   --theme-fade: 3s;
 }
 :root.theme-switch::view-transition-old(root) {
@@ -931,15 +991,29 @@
   animation: vt-in var(--theme-fade) ease-in-out both;
 }
 :root.theme-switch::view-transition-old(site-header) {
+  display: block;
   animation: vt-out 700ms ease-in-out both;
 }
 :root.theme-switch::view-transition-new(site-header) {
   animation: vt-in 700ms ease-in-out both;
 }
-:root.theme-switch::view-transition-old(sky) {
+:root.theme-switch::view-transition-old(garden) {
   display: none;
 }
-:root.theme-switch::view-transition-new(sky) {
+:root.theme-switch::view-transition-new(garden) {
+  animation: none;
+}
+:root.theme-switch::view-transition-old(.hero-words) {
+  animation: vt-out var(--theme-fade) ease-in-out both;
+}
+:root.theme-switch::view-transition-new(.hero-words) {
+  animation: vt-in var(--theme-fade) ease-in-out both;
+}
+/* Words over the sky change ink with the sky, not with the theme. */
+:root.theme-switch:has([data-sky-scope])::view-transition-old(.hero-words) {
+  display: none;
+}
+:root.theme-switch:has([data-sky-scope])::view-transition-new(.hero-words) {
   animation: none;
 }
 [data-sky-scope] :where(h1, p) {
@@ -1441,12 +1515,16 @@
   line-height: calc(var(--ascii-adv) * 2);
 }
 
-/* The garden fades into the page at its edges, top and bottom. */
-.garden-mask {
+/*
+ * A window onto the garden (src/components/garden/). The view fades into the
+ * page at its foot; beneath a page's title it also fades in from the wash.
+ */
+.garden-view {
+  position: absolute;
+  inset: 0;
   mask-image: linear-gradient(to bottom, black 0, black 72%, transparent 100%);
 }
-/* Beneath a page's title, a scene fades in from the wash and out into the page. */
-.garden-band {
+.garden-band .garden-view {
   mask-image: linear-gradient(
     to bottom,
     transparent 0,
@@ -1454,6 +1532,49 @@
     black 72%,
     transparent 100%
   );
+}
+.garden-full .garden-view {
+  mask-image: none;
+}
+/* Watching the garden full screen: its controls step aside after a while. */
+.garden-stage:fullscreen[data-idle] {
+  cursor: none;
+}
+.garden-stage:fullscreen[data-idle] .garden-chrome {
+  opacity: 0;
+}
+.garden-chrome {
+  transition: opacity 600ms var(--ease-settle);
+}
+.garden-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  opacity: 0;
+  transition: opacity 900ms var(--ease-settle);
+}
+.garden-canvas[data-shown] {
+  opacity: 1;
+}
+/* The name of what's under the pointer, a little above it. */
+.garden-tip {
+  position: absolute;
+  top: -2.9rem;
+  left: 0;
+  width: max-content;
+  padding: 0.4rem 0.8rem;
+  border-radius: 9999px;
+  background: var(--tooltip);
+  color: var(--tooltip-foreground);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  pointer-events: none;
+  margin-left: -1.5rem;
+}
+.garden-tip[hidden] {
+  display: none;
 }
 /* The hero's words change ink with the sky behind them. */
 [data-sky-scope],

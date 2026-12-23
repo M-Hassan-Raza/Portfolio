@@ -45,7 +45,10 @@ export function AboutView({
     <div data-block="wisteria" className="flex flex-col gap-20 pb-24 sm:gap-28">
       <header className="surface-block surface-fade">
         <div className="frame flex flex-col pt-32 pb-2 sm:pt-40">
-          <div className="flex flex-col gap-6">
+          <div
+            style={{ viewTransitionName: "words-wisteria" }}
+            className="hero-words flex flex-col gap-6"
+          >
             <h1 className="sr-only">{document.title}</h1>
             <p className="type-display-xl text-block-deep">Hi, I’m Hassan.</p>
             <p className="max-w-2xl type-lede">

@@ -13,8 +13,9 @@ import type { Season } from "@/lib/garden"
 import type { Ground } from "../kit"
 import { V, fbm2, noiseGlsl, taperedTube } from "../kit"
 import { createMoss } from "../moss"
-import type { Spot, Stage } from "../stage"
+import type { Build, Stage } from "../stage"
 import { createStones } from "../stones"
+import { createCat } from "../cat"
 import { leafShapes, sway } from "../tree"
 import { Leaves, Snow } from "../weather"
 
@@ -36,7 +37,7 @@ const ground: Ground = {
   water: () => -Infinity,
 }
 
-export function create(stage: Stage): Spot {
+export function* create(stage: Stage): Build {
   const { add, materials, wind, air, low } = stage
   const rand = random(71)
   let season: Season = "winter"
@@ -82,6 +83,7 @@ export function create(stage: Stage): Spot {
     { seed: 1060, x: 2.0, z: -2.4, w: 0.5, h: 0.32 },
   ])
     stones.place({ ...spec, y: mossHeight(spec.x, spec.z), yaw: rand() * 3 })
+  yield
 
   /* The veranda: boards drawn per pixel on one deck, a nosing, a dark under. */
   const woodUniforms = { uBoard: { value: BOARD } }
@@ -146,12 +148,14 @@ diffuseColor.rgb *= 1.0 - 0.75 * max(gap, joint);`
     mesh.castShadow = mesh.receiveShadow = true
     add(mesh)
   }
+  yield
 
   /* Lamplight from the room behind, out across the boards after dark. */
   const lamp = new THREE.SpotLight(materials.glow, 0, 9, 0.75, 0.8, 1.2)
   lamp.position.set(-0.6, 1.5, 3.4)
   lamp.target.position.set(-0.3, 0, -0.6)
   add(lamp, lamp.target)
+  yield
 
   /* Two books, one on the other. */
   const pages = new THREE.MeshStandardMaterial({
@@ -187,6 +191,14 @@ diffuseColor.rgb *= 1.0 - 0.75 * max(gap, joint);`
   upper.position.set(-1.03, DECK + 0.055, EDGE + 0.54)
   upper.rotation.y = -0.18
   add(lower, upper)
+
+  yield
+
+  /* The cat, who lives here. */
+  const cat = yield* createCat(stage)
+  cat.group.position.set(0.6, DECK, EDGE + 0.62)
+  cat.group.rotation.y = -0.12
+  yield
 
   /* The maple, reaching in from out of view above and to the left. */
   const barkMaterial = sway(
@@ -269,6 +281,7 @@ diffuseColor.rgb *= 1.0 - 0.75 * max(gap, joint);`
   canopy.castShadow = true
   canopy.customDepthMaterial = sway(new THREE.MeshDepthMaterial(), wind, true)
   add(canopy)
+  yield
 
   /* Weather. */
   const snow = new Snow(low ? 400 : 1400, 0, () => {}, ground)
@@ -304,11 +317,12 @@ diffuseColor.rgb *= 1.0 - 0.75 * max(gap, joint);`
       pitch: 24,
       fit: 2.5,
       near: 3.4,
-      far: 5,
+      far: 7,
       focus: new V(-0.3, 1.2, -0.4),
       shade: { center: new V(-0.3, 0, -0.2), size: 3.6 },
       fog: FOG,
     },
+    bed: { leaves: 0.8 },
     season(next) {
       season = next
       const winter = season === "winter"
@@ -330,6 +344,7 @@ diffuseColor.rgb *= 1.0 - 0.75 * max(gap, joint);`
       lamp.intensity = 7 * light.night
     },
     step(dt, time, warming) {
+      if (!warming) cat.step(dt, time)
       if (season === "winter") {
         if (!warming) snow.update(dt, time, air)
       } else {
@@ -343,11 +358,18 @@ diffuseColor.rgb *= 1.0 - 0.75 * max(gap, joint);`
       snow.resize(height, halfFov)
     },
     hover(ray) {
-      return season !== "winter" && ray.intersectsSphere(sphere)
+      return (
+        cat.under(ray) || (season !== "winter" && ray.intersectsSphere(sphere))
+      )
     },
     tap(ray) {
+      if (cat.under(ray)) {
+        cat.touch()
+        return
+      }
       if (season === "winter" || !ray.intersectsSphere(sphere)) return
       stage.shake(0.5)
+      stage.hear("rustle", 0.7)
       for (let k = 0; k < 5; k++)
         leaves.release(spots[Math.floor(rand() * spots.length)]!)
     },
