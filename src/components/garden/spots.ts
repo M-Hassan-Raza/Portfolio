@@ -36,6 +36,9 @@ const models: Partial<Record<SceneChoice["name"], string>> = {
   basin: "/assets/garden/models/basin.glb",
 }
 
+/** Whether a scene is code alone, so cheap to fetch before anyone asks. */
+export const isLight = (name: SceneChoice["name"]) => !models[name]
+
 const loaders: {
   [N in SceneChoice["name"]]: Loader<Extract<SceneChoice, { name: N }>>
 } = {

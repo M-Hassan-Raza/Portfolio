@@ -1,8 +1,7 @@
 /*
  * Real things: scanned stones, carved pieces and planted moss, one file per
  * scene. Pieces come already standing where they belong, with their shade
- * traced into them. Only a scene that asks pays for the
- * loader.
+ * traced into them. Only a scene that asks pays for the loader.
  */
 import * as THREE from "three"
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js"

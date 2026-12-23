@@ -70,14 +70,17 @@ export function* create(stage: Stage, _choice: unknown, model: Model): Build {
     shade: new THREE.Vector4(-3.2, -2.4, 6.4, 4.4),
     grows: {
       box: new THREE.Box2(
-        new THREE.Vector2(-3.2, -2.4),
-        new THREE.Vector2(3.2, 2)
+        new THREE.Vector2(-4.8, -2.6),
+        new THREE.Vector2(4.8, 2.6)
       ),
-      count: 26000,
+      count: 30000,
       at: (x, z) =>
         Math.hypot(x - B.x, z - B.z) < OUTER || sea(x, z) < 0.98
           ? 0
-          : 0.35 + 0.65 * smooth(z, -2.2, 0.8),
+          : (0.35 + 0.65 * smooth(z, -2.2, 0.8)) *
+            // Thins out where the mist and the frame take over.
+            smooth(4.8 - Math.abs(x), 0, 1.6) *
+            smooth(2.6 - z, 0, 0.6),
     },
   })
   yield
