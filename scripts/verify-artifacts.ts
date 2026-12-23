@@ -83,9 +83,11 @@ for (const path of canonicalPaths) {
     $("meta[name=description]").attr("content"),
     `Missing description: ${path}`
   )
+  const card = $("meta[property='og:image']").attr("content")
+  assert(card, `Missing social image: ${path}`)
   assert(
-    $("meta[property='og:image']").attr("content"),
-    `Missing social image: ${path}`
+    existsSync(artifactPath(new URL(card).pathname)),
+    `Social image was not drawn: ${path} -> ${card}`
   )
   $("a[href], img[src], script[src], link[href]").each((_, element) => {
     const href = $(element).attr("href") ?? $(element).attr("src")

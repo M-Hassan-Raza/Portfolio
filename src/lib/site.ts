@@ -3,7 +3,6 @@ export const site = {
   description:
     "Muhammad Hassan Raza runs product and engineering at Entropy & Co., builds backend and AI systems that hold up in production, and gets patches merged into open-source tools like kitty, calibre and libtorrent.",
   language: "en-US",
-  socialImage: "/assets/social-card.png",
   umami: {
     scriptUrl: "https://cloud.umami.is/script.js",
     websiteId: "30c7d9d6-abac-4c52-b85a-c0234f863d22",
@@ -15,6 +14,14 @@ export const site = {
     categoryId: "DIC_kwDON3Oaj84Cm3y9",
   },
 } as const
+/**
+ * The picture a page shows when its link is shared, drawn at build time by
+ * scripts/social-cards.tsx. Tags and categories share the home page's.
+ */
+export function socialImage(path: string) {
+  const own = !/^\/(?:tags|categories)\//.test(path)
+  return `${site.url}${own ? path : "/"}card.jpg`
+}
 export const mainNavigation = [
   { label: "Work", path: "/projects/" },
   { label: "Writing", path: "/blog/" },
