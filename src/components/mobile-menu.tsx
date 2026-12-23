@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router"
 import { blockForSection } from "@/lib/studio"
 import { ArrowUpRight, Search, X } from "lucide-react"
-import type { CSSProperties } from "react"
 import { Wordmark, navItems } from "./site-chrome"
 import {
   preloadCommandPalette,
@@ -54,7 +53,7 @@ export default function MobileMenuSheet({
               <li
                 key={item.path}
                 data-block={blockForSection(item.path)}
-                style={{ "--i": index } as CSSProperties}
+                style={{ "--i": index }}
                 className="menu-drop border-b border-line"
               >
                 <Link

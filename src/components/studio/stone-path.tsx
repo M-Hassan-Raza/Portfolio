@@ -1,5 +1,4 @@
 import { useId } from "react"
-import type { CSSProperties } from "react"
 import type { profile } from "#content"
 import { closedPath, seedOf, stoneOutline, stoneRadii } from "@/lib/ink"
 import { random } from "@/lib/random"
@@ -79,7 +78,7 @@ function Stone({ entry, left }: { entry: Entry; left: boolean }) {
       viewBox="-140 -100 280 200"
       aria-hidden="true"
       className="relative mt-1 w-full max-w-[13rem] self-start overflow-visible md:mt-0 md:translate-x-(--drift) md:self-center"
-      style={{ "--drift": drift } as CSSProperties}
+      style={{ "--drift": drift }}
     >
       <g className="origin-center transition-transform duration-700 ease-(--ease-settle) [transform-box:fill-box] group-hover:scale-[1.05]">
         <path

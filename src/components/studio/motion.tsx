@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react"
+import type { ReactNode } from "react"
 import { useEnter } from "@/lib/enter"
 import { cn } from "@/lib/utils"
 
@@ -39,7 +39,7 @@ export function Settle({
     <Tag
       {...enter}
       className={cn("settle", className)}
-      style={{ "--settle-i": Math.min(index, 6) } as CSSProperties}
+      style={{ "--settle-i": Math.min(index, 6) }}
     >
       {children}
     </Tag>

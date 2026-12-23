@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react"
 import { cn } from "@/lib/utils"
 import { useEnter } from "@/lib/enter"
 
@@ -69,7 +68,7 @@ export function Scribble({
         className
       )}
       data-mark={variant}
-      style={{ "--scribble-delay": `${delay}ms` } as CSSProperties}
+      style={{ "--scribble-delay": `${delay}ms` }}
     >
       {mark.paths.map((path) => (
         <path key={path} d={path} strokeWidth={strokeWidth} />
