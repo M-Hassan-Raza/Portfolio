@@ -4,13 +4,13 @@
         <title>Categories</title>
         <link>https://mhassan.dev/categories/</link>
         <description>Muhammad Hassan Raza runs product and engineering at Entropy &amp; Co., builds backend and AI systems that hold up in production, and gets patches merged into open-source tools like kitty, calibre and libtorrent.</description>
-        <lastBuildDate>Sun, 13 Dec 2026 11:18:12 GMT</lastBuildDate>
+        <lastBuildDate>Wed, 23 Dec 2026 10:28:26 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en-US</language>
         <image>
             <title>Categories</title>
-            <url>https://mhassan.dev/assets/social-card.png</url>
+            <url>https://mhassan.dev/card.jpg</url>
             <link>https://mhassan.dev/categories/</link>
         </image>
         <copyright>Muhammad Hassan Raza</copyright>
@@ -34,6 +34,13 @@
             <guid isPermaLink="false">https://mhassan.dev/categories/engineering/</guid>
             <pubDate>Wed, 08 Apr 2026 05:00:00 GMT</pubDate>
             <description><![CDATA[Writing and work about Engineering.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Frontend]]></title>
+            <link>https://mhassan.dev/categories/frontend/</link>
+            <guid isPermaLink="false">https://mhassan.dev/categories/frontend/</guid>
+            <pubDate>Wed, 23 Dec 2026 05:00:00 GMT</pubDate>
+            <description><![CDATA[Writing and work about Frontend.]]></description>
         </item>
         <item>
             <title><![CDATA[Legal]]></title>

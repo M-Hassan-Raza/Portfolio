@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0">
+    <channel>
+        <title>Frontend</title>
+        <link>https://mhassan.dev/categories/frontend/</link>
+        <description>Muhammad Hassan Raza runs product and engineering at Entropy &amp; Co., builds backend and AI systems that hold up in production, and gets patches merged into open-source tools like kitty, calibre and libtorrent.</description>
+        <lastBuildDate>Wed, 23 Dec 2026 10:28:26 GMT</lastBuildDate>
+        <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
+        <generator>https://github.com/jpmonette/feed</generator>
+        <language>en-US</language>
+        <image>
+            <title>Frontend</title>
+            <url>https://mhassan.dev/card.jpg</url>
+            <link>https://mhassan.dev/categories/frontend/</link>
+        </image>
+        <copyright>Muhammad Hassan Raza</copyright>
+        <item>
+            <title><![CDATA[The Garden Behind This Site]]></title>
+            <link>https://mhassan.dev/blog/garden-behind-this-site/</link>
+            <guid isPermaLink="false">https://mhassan.dev/blog/garden-behind-this-site/</guid>
+            <pubDate>Wed, 23 Dec 2026 05:00:00 GMT</pubDate>
+            <description><![CDATA[Nine small 3D gardens on one canvas, with no image files and no recordings. How the scenery on this site works, with pieces of it to play with.]]></description>
+        </item>
+    </channel>
+</rss>

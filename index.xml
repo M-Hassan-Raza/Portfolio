@@ -4,16 +4,23 @@
         <title>Muhammad Hassan Raza</title>
         <link>https://mhassan.dev/</link>
         <description>Muhammad Hassan Raza runs product and engineering at Entropy &amp; Co., builds backend and AI systems that hold up in production, and gets patches merged into open-source tools like kitty, calibre and libtorrent.</description>
-        <lastBuildDate>Sun, 13 Dec 2026 11:18:12 GMT</lastBuildDate>
+        <lastBuildDate>Wed, 23 Dec 2026 10:28:26 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en-US</language>
         <image>
             <title>Muhammad Hassan Raza</title>
-            <url>https://mhassan.dev/assets/social-card.png</url>
+            <url>https://mhassan.dev/card.jpg</url>
             <link>https://mhassan.dev/</link>
         </image>
         <copyright>Muhammad Hassan Raza</copyright>
+        <item>
+            <title><![CDATA[The Garden Behind This Site]]></title>
+            <link>https://mhassan.dev/blog/garden-behind-this-site/</link>
+            <guid isPermaLink="false">https://mhassan.dev/blog/garden-behind-this-site/</guid>
+            <pubDate>Wed, 23 Dec 2026 05:00:00 GMT</pubDate>
+            <description><![CDATA[Nine small 3D gardens on one canvas, with no image files and no recordings. How the scenery on this site works, with pieces of it to play with.]]></description>
+        </item>
         <item>
             <title><![CDATA[How I Cut Obelisk’s Web CI From 82 Minutes to 11]]></title>
             <link>https://mhassan.dev/blog/obelisk-web-ci/</link>
@@ -216,13 +223,6 @@
             <guid isPermaLink="false">https://mhassan.dev/blog/fyp-guidance/</guid>
             <pubDate>Mon, 17 Feb 2025 07:00:00 GMT</pubDate>
             <description><![CDATA[A practical final year project guide for choosing scope, building steadily, avoiding weak ideas, and presenting work clearly.]]></description>
-        </item>
-        <item>
-            <title><![CDATA[Smart Dustbin: IoT with Arduino, Python, Kotlin & Azure]]></title>
-            <link>https://mhassan.dev/projects/iot-garbage-monitoring/</link>
-            <guid isPermaLink="false">https://mhassan.dev/projects/iot-garbage-monitoring/</guid>
-            <pubDate>Sun, 16 Feb 2025 00:00:00 GMT</pubDate>
-            <description><![CDATA[An IoT garbage monitoring system built with Arduino sensors, ESP8266 WiFi, a Python desktop dashboard, and a Kotlin Android app, plus what it taught me about hardware constraints.]]></description>
         </item>
     </channel>
 </rss>
