@@ -3,6 +3,7 @@ import { profile } from "#content"
 import { ossStats } from "#content/oss-stats"
 import { CodeBlock } from "./code-block"
 import { AsciiCover, Screen, coverAsset } from "./ascii-cover"
+import { GardenDemo } from "@/components/garden/demo"
 import { cn } from "@/lib/utils"
 import { loadBody } from "@/lib/content/bodies"
 import type { ComponentProps } from "react"
@@ -39,6 +40,7 @@ function ProseCover(props: ComponentProps<typeof AsciiCover>) {
   return <AsciiCover {...props} asset={coverAsset(props.asset)} />
 }
 const components = {
+  GardenDemo,
   AsciiCover: ProseCover,
   Screen,
   OssCount,
