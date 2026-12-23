@@ -187,6 +187,7 @@ const footerGroups: {
       { label: "Writing", path: "/blog/" },
       { label: "Open source", path: "/open-source/" },
       { label: "Books", path: "/books/" },
+      { label: "Garden", path: "/garden/" },
     ],
   },
   {

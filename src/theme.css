@@ -188,7 +188,7 @@
   --ascii-blend: multiply;
   --ascii-mask: none;
 
-  /* ── The home page garden (src/components/garden/) ──────────────────── */
+  /* ── The garden (src/components/garden/) ────────────────────────────── */
   /*
    * The garden keeps the visitor's own time, whatever the theme: its light
    * blends through these four moments by the sun's height.
@@ -234,6 +234,9 @@
   --garden-gravel: oklch(0.87 0.012 85);
   --garden-bamboo: oklch(0.6 0.11 128);
   --garden-wood: oklch(0.56 0.04 62);
+  --garden-bronze: oklch(0.46 0.05 75);
+  --garden-verdigris: oklch(0.58 0.06 172);
+  --garden-fox: oklch(0.64 0.14 52);
 }
 
 /*

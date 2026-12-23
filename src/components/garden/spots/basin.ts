@@ -15,7 +15,7 @@ import { bambooGeometry, bambooMaterial, caneFence, culm } from "../bamboo"
 import type { Ground } from "../kit"
 import { V, blob, fbm2, smooth } from "../kit"
 import { createMoss } from "../moss"
-import type { Spot, Stage } from "../stage"
+import type { Build, Stage } from "../stage"
 import { createStones } from "../stones"
 import { createLantern, leafShapes } from "../tree"
 import { createPond, createStream } from "../water"
@@ -94,7 +94,7 @@ function basinGeometry() {
   return geometry
 }
 
-export function create(stage: Stage): Spot {
+export function* create(stage: Stage): Build {
   const { add, materials, wind, air, low } = stage
   const rand = random(31)
   let season: Season = "winter"
@@ -119,6 +119,7 @@ export function create(stage: Stage): Spot {
     { seed: 640, x: -2.4, z: -1.6, w: 0.75, h: 0.6, yaw: 0.6 },
   ])
     stones.place({ ...spec, y: at(spec.x, spec.z) })
+  yield
 
   /* The basin. */
   const basin = new THREE.Mesh(basinGeometry(), stones.material)
@@ -147,6 +148,7 @@ export function create(stage: Stage): Spot {
   depths.rotation.x = -Math.PI / 2
   depths.position.set(B.x, LEVEL - 0.05, B.z)
   add(depths)
+  yield
 
   /* The pebbles where the overflow runs. */
   const pebbleCount = low ? 160 : 320
@@ -185,6 +187,7 @@ export function create(stage: Stage): Spot {
   }
   pebbles.castShadow = pebbles.receiveShadow = true
   add(pebbles)
+  yield
 
   /* The spout: a post, and a pipe resting in a crossed pair of canes. */
   const spacing = 0.26
@@ -228,6 +231,7 @@ export function create(stage: Stage): Spot {
       base: mossHeight,
     })
   )
+  yield
 
   /* The stream. */
   const stream = createStream({
@@ -240,6 +244,7 @@ export function create(stage: Stage): Spot {
   })
   const landing = stream.landing
   add(stream.mesh)
+  yield
 
   /* The ladle, laid across the rim. */
   const ladle = new THREE.Group()
@@ -266,6 +271,7 @@ export function create(stage: Stage): Spot {
     o.castShadow = o.receiveShadow = true
   })
   add(ladle)
+  yield
 
   /* The lantern, behind and to the right. */
   const lantern = createLantern(materials, stones.material, stones.snowMaterial)
@@ -273,6 +279,7 @@ export function create(stage: Stage): Spot {
   lantern.group.rotation.y = 0.5
   lantern.group.scale.setScalar(0.9)
   add(lantern.group)
+  yield
 
   /* Weather. */
   const snow = new Snow(low ? 400 : 1400, 10, pond.ripple, ground)
@@ -288,6 +295,7 @@ export function create(stage: Stage): Spot {
     { length: 20 },
     () => new V(-0.5 + rand() * 3, 2.2 + rand() * 0.6, -1.4 + rand() * 1.6)
   )
+  yield
 
   /* Pointer. */
   const water = new THREE.Plane(new V(0, 1, 0), -LEVEL)
@@ -310,6 +318,7 @@ export function create(stage: Stage): Spot {
       shade: { center: new V(0, 0, -0.3), size: 3.2 },
       fog: FOG,
     },
+    bed: { stream: 1, leaves: 0.4 },
     season(next) {
       season = next
       const winter = season === "winter"
@@ -363,8 +372,10 @@ export function create(stage: Stage): Spot {
       return true
     },
     tap(ray) {
-      if (onWater(ray)) pond.ripple(hit.x, hit.z, 0.7)
-      else if (!ray.intersectPlane(floor, hit)) return
+      if (onWater(ray)) {
+        pond.ripple(hit.x, hit.z, 0.7)
+        stage.hear("drop", 0.8)
+      } else if (!ray.intersectPlane(floor, hit)) return
       const above = new V(hit.x, 1.9, hit.z)
       if (season === "winter") snow.drop(above)
       else leaves.release(above)

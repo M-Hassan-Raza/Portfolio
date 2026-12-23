@@ -10,7 +10,7 @@ import type { Season } from "@/lib/garden"
 import type { Ground } from "../kit"
 import { V, fbm2, noiseGlsl, smooth } from "../kit"
 import { createMoss } from "../moss"
-import type { Spot, Stage } from "../stage"
+import type { Build, Stage } from "../stage"
 import { createStones } from "../stones"
 import { createLantern, leafShapes } from "../tree"
 import { createPond } from "../water"
@@ -66,7 +66,7 @@ void main() {
 }
 `
 
-export function create(stage: Stage): Spot {
+export function* create(stage: Stage): Build {
   const { add, materials, wind, air, low } = stage
   const rand = random(61)
   let season: Season = "winter"
@@ -100,6 +100,7 @@ export function create(stage: Stage): Spot {
   lantern.group.rotation.y = 0.3
   lantern.group.scale.setScalar(0.72)
   add(lantern.group)
+  yield
 
   /* The water. */
   const pond = createPond({
@@ -110,6 +111,7 @@ export function create(stage: Stage): Spot {
     fog: FOG,
   })
   add(pond.mesh)
+  yield
 
   /* Banks of mist, drifting at different depths and speeds. */
   const bankColor = new THREE.Color()
@@ -140,6 +142,7 @@ export function create(stage: Stage): Spot {
     add(mesh)
     return material
   })
+  yield
 
   /* Weather. */
   const snow = new Snow(low ? 400 : 1300, 0, pond.ripple, ground)
@@ -175,6 +178,7 @@ export function create(stage: Stage): Spot {
       shade: { center: new V(-0.5, 0, -0.5), size: 3 },
       fog: FOG,
     },
+    bed: { pond: 0.8 },
     season(next) {
       season = next
       const winter = season === "winter"
@@ -223,8 +227,13 @@ export function create(stage: Stage): Spot {
       return false
     },
     tap(ray) {
-      if (onLantern(ray)) lantern.toggle()
-      else if (onWater(ray)) pond.ripple(hit.x, hit.z, 0.7)
+      if (onLantern(ray)) {
+        lantern.toggle()
+        stage.hear("puff")
+      } else if (onWater(ray)) {
+        pond.ripple(hit.x, hit.z, 0.7)
+        stage.hear("drop")
+      }
     },
     dispose() {
       pond.dispose()

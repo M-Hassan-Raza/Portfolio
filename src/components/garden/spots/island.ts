@@ -11,7 +11,7 @@
 import * as THREE from "three"
 import { random } from "@/lib/random"
 import type { Season } from "@/lib/garden"
-import type { Spot, Stage } from "../stage"
+import type { Build, Stage } from "../stage"
 import {
   ISLAND,
   UP,
@@ -42,7 +42,7 @@ const stones = [
 ]
 const LANTERN = new V(1.85, 0, 1.25)
 
-export function create(stage: Stage): Spot {
+export function* create(stage: Stage): Build {
   const { add, materials, wind, air, rand, low } = stage
   let season: Season = "winter"
 
@@ -80,6 +80,7 @@ export function create(stage: Stage): Spot {
   const islandMesh = new THREE.Mesh(islandGeometry, groundMaterial)
   islandMesh.receiveShadow = true
   add(islandMesh)
+  yield
 
   /* Snow: one soft material for everything it settles on. */
   const snowOptions = {
@@ -112,6 +113,7 @@ export function create(stage: Stage): Spot {
     add(cap)
     stoneSnow.push(cap)
   })
+  yield
 
   /* The tree. */
   const tree = buildTree(rand)
@@ -165,6 +167,7 @@ export function create(stage: Stage): Spot {
         spot.top < 0.75 && Math.hypot(spot.position.x, spot.position.z) > 0.5
     )
     .map((spot) => spot.position)
+  yield
 
   /* Snow cushions on the pads: a shake thins them, snowfall fills them back. */
   const cushionMaterial = sway(
@@ -186,6 +189,7 @@ export function create(stage: Stage): Spot {
     for (const c of cushions) c.mesh.scale.y = 0.15 + 0.85 * c.fill
   }
   fillCushions()
+  yield
 
   /* The lantern. */
   const lantern = createLantern(materials, stoneMaterial, snowMaterial)
@@ -196,6 +200,7 @@ export function create(stage: Stage): Spot {
   )
   lantern.group.rotation.y = 0.35
   add(lantern.group)
+  yield
 
   /* The pond and the weather. */
   const pond = createPond({
@@ -213,6 +218,7 @@ export function create(stage: Stage): Spot {
   })
   const leaves = new Leaves(low ? 70 : 180, leafMaterial, pond.ripple, ground)
   add(leaves.mesh)
+  yield
 
   /* Seasons. */
   const wet = new THREE.Color()
@@ -255,6 +261,7 @@ export function create(stage: Stage): Spot {
     })
     if (canopy.instanceColor) canopy.instanceColor.needsUpdate = true
   }
+  yield
 
   /* Interaction: shake the tree, touch the water, put the lantern out. */
   const canopyCenter = tree.top.clone().add(new V(0, -1.1, 0))
@@ -269,6 +276,7 @@ export function create(stage: Stage): Spot {
   }
   const shake = () => {
     stage.shake(1.3)
+    stage.hear(season === "winter" ? "snow" : "rustle")
     if (season === "winter") {
       for (const c of cushions) {
         if (c.fill < 0.35 || rand() > 0.6) continue
@@ -302,6 +310,7 @@ export function create(stage: Stage): Spot {
       focus: canopyCenter,
       shade: { center: new V(0, 1.2, 0.3), size: 6.5 },
     },
+    bed: { pond: 0.6, leaves: 0.5 },
     season(next, light) {
       season = next
       canopy.geometry = canopyGeometry[season]
@@ -364,10 +373,14 @@ export function create(stage: Stage): Spot {
     tap(ray) {
       const what = target(ray)
       if (what === "tree") shake()
-      else if (what === "lantern") lantern.toggle()
-      else {
+      else if (what === "lantern") {
+        lantern.toggle()
+        stage.hear("puff")
+      } else {
         plane.set(UP, 0)
-        if (ray.intersectPlane(plane, hit)) pond.ripple(hit.x, hit.z, 1)
+        if (!ray.intersectPlane(plane, hit)) return
+        pond.ripple(hit.x, hit.z, 1)
+        stage.hear("drop")
       }
     },
     dispose() {

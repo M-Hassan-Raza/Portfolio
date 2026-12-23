@@ -25,6 +25,8 @@ import {
   TextCursorInput,
   Type,
   Underline,
+  Volume2,
+  VolumeX,
   ZoomIn,
   ZoomOut,
 } from "lucide-react"
@@ -63,6 +65,7 @@ import { mainNavigation, footerNavigation } from "@/lib/site"
 import { blockFor, blockForSection } from "@/lib/studio"
 import type { Surface } from "@/lib/studio"
 import type { PaletteState } from "./command-palette"
+import { sound, useSound } from "@/components/garden/sound"
 import { useCopy } from "./copy"
 import { useQuirks } from "./quirks"
 
@@ -150,6 +153,7 @@ export default function CommandPalette({ open, setOpen }: PaletteState) {
   const navigate = useNavigate()
   const { resolvedTheme } = useTheme()
   const setTheme = useSetTheme()
+  const sounds = useSound()
   const { copy } = useCopy()
   const { openShortcuts, openReadingSettings, openTerminal, trigger } =
     useQuirks()
@@ -215,6 +219,14 @@ export default function CommandPalette({ open, setOpen }: PaletteState) {
         keywords: "dark light mode appearance",
         icon: dark ? Sun : Moon,
         run: () => setTheme(dark ? "light" : "dark"),
+      },
+      {
+        id: "garden-sound",
+        group: "Actions",
+        label: `Turn garden sounds ${sounds ? "off" : "on"}`,
+        keywords: "audio mute volume water wind bell",
+        icon: sounds ? VolumeX : Volume2,
+        run: () => sound.toggle(),
       },
       {
         id: "random",

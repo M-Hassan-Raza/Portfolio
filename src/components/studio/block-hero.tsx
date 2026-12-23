@@ -42,7 +42,10 @@ export function BlockHero({
           aside && "lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-end"
         )}
       >
-        <div className="flex min-w-0 flex-col gap-6">
+        <div
+          style={{ viewTransitionName: `words-${block}` }}
+          className="hero-words flex min-w-0 flex-col gap-6"
+        >
           <Heading className="type-display-xl text-block-deep">{title}</Heading>
           {lede && (
             <div className="max-w-[40rem] type-lede text-on-block">{lede}</div>

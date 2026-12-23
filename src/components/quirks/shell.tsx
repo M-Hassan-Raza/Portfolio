@@ -336,6 +336,14 @@ async function teapot(shell: Shell) {
   shell.print("This server refuses to brew coffee. RFC 2324, 1998.", "soft")
 }
 
+/** What the garden just changed to, and where to see it from here. */
+const lookOutside = (what: string) =>
+  `${what[0]!.toUpperCase()}${what.slice(1)}. ${
+    document.querySelector(".garden-view")
+      ? "Close this and look."
+      : "It's all at /garden/."
+  }`
+
 const commands: Command[] = [
   {
     names: ["help", "man", "?"],
@@ -648,12 +656,7 @@ const commands: Command[] = [
         return
       }
       garden.setSeason(known)
-      shell.print(
-        window.location.pathname === "/"
-          ? `${known[0]!.toUpperCase()}${known.slice(1)}. Close this and look.`
-          : `${known[0]!.toUpperCase()}${known.slice(1)}. The garden is on the home page.`,
-        "soft"
-      )
+      shell.print(lookOutside(known), "soft")
     },
   },
   {
@@ -676,13 +679,9 @@ const commands: Command[] = [
         shell.print(`time: no such time: ${wanted}`, "error")
         return
       }
-      garden.setMoment(known)
+      garden.setTime(known)
       shell.print(
-        known === "now"
-          ? "Back to your own clock."
-          : window.location.pathname === "/"
-            ? `${known[0]!.toUpperCase()}${known.slice(1)}. Close this and look.`
-            : `${known[0]!.toUpperCase()}${known.slice(1)}. The garden is on the home page.`,
+        known === "now" ? "Back to your own clock." : lookOutside(known),
         "soft"
       )
     },

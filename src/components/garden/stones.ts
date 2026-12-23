@@ -6,7 +6,7 @@
 import * as THREE from "three"
 import { random } from "@/lib/random"
 import type { Season } from "@/lib/garden"
-import { V, blob, noiseGlsl } from "./kit"
+import { UP, V, blob, noiseGlsl, paintTexture, snowGlsl } from "./kit"
 import type { Stage } from "./stage"
 
 /** A stone cleaved by a few planes, so it has faces and edges, not just lumps. */
@@ -54,6 +54,42 @@ export type StoneSpec = {
   tilt?: number
 }
 
+/**
+ * The soft dark where things meet the ground, which a sun's shadow alone
+ * leaves out: one flat smudge under each, all in one draw.
+ */
+export function createShade(stage: Stage, capacity = 40) {
+  const material = new THREE.MeshBasicMaterial({
+    color: stage.materials.silt.clone().multiplyScalar(0.12),
+    map: paintTexture(
+      64,
+      64,
+      (u, v) => 0.62 * Math.max(1 - Math.hypot(u - 0.5, v - 0.5) * 2, 0) ** 1.5,
+      "alpha"
+    ),
+    transparent: true,
+    depthWrite: false,
+    polygonOffset: true,
+    polygonOffsetFactor: -4,
+    polygonOffsetUnits: -4,
+  })
+  const geometry = new THREE.PlaneGeometry(2, 2)
+  geometry.rotateX(-Math.PI / 2)
+  const mesh = new THREE.InstancedMesh(geometry, material, capacity)
+  mesh.count = 0
+  mesh.frustumCulled = false
+  stage.add(mesh)
+  const matrix = new THREE.Matrix4()
+  const turn = new THREE.Quaternion()
+  return (x: number, y: number, z: number, rx: number, rz: number, yaw = 0) => {
+    if (mesh.count >= capacity) return
+    turn.setFromAxisAngle(UP, yaw)
+    matrix.compose(new V(x, y + 0.012, z), turn, new V(rx, 1, rz))
+    mesh.setMatrixAt(mesh.count++, matrix)
+    mesh.instanceMatrix.needsUpdate = true
+  }
+}
+
 export type Stones = ReturnType<typeof createStones>
 
 /**
@@ -65,6 +101,7 @@ export function createStones(
   options: { tint?: number; moss?: number } = {}
 ) {
   const { materials } = stage
+  const shade = createShade(stage)
   const mossy = { value: options.moss ?? 0.5 }
   const snowy = { value: 0 }
   const material = new THREE.MeshStandardMaterial({
@@ -99,7 +136,7 @@ uniform float uSnowy;
 uniform vec3 uSnowColor;
 varying vec3 vStone;
 varying vec3 vStoneUp;
-${noiseGlsl}`
+${noiseGlsl}${snowGlsl}`
       )
       .replace(
         "#include <color_fragment>",
@@ -113,7 +150,7 @@ float mossPatch = smoothstep(0.42, 0.62, gardenFbm(sp * 4.5 + 3.0) + 0.25 * up -
 diffuseColor.rgb = mix(diffuseColor.rgb, uMoss * (0.7 + 0.5 * mottle), uMossy * up * mossPatch * (1.0 - uSnowy));
 // Snow lies on whatever faces the sky, thinning where the stone turns away.
 float drift = smoothstep(0.5, 0.78, vStoneUp.y + 0.3 * (gardenFbm(sp * 7.0 + 9.0) - 0.5));
-diffuseColor.rgb = mix(diffuseColor.rgb, uSnowColor * (0.94 + 0.06 * mottle), uSnowy * drift);`
+diffuseColor.rgb = mix(diffuseColor.rgb, gardenSnow(uSnowColor, vStone, cameraPosition), uSnowy * drift);`
       )
   }
   material.customProgramCacheKey = () => "garden-stone"
@@ -138,6 +175,7 @@ diffuseColor.rgb = mix(diffuseColor.rgb, uSnowColor * (0.94 + 0.06 * mottle), uS
       stone.rotation.set(0, spec.yaw ?? 0, spec.tilt ?? 0)
       stone.castShadow = stone.receiveShadow = true
       stage.add(stone)
+      shade(spec.x, y, spec.z, w * 1.5, d * 1.5, spec.yaw)
       return stone
     },
     /** Snow on the stones in winter; moss hides under it. */

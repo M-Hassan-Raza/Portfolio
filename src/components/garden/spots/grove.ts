@@ -12,11 +12,13 @@ import { random } from "@/lib/random"
 import type { Season } from "@/lib/garden"
 import { bambooGeometry, bambooMaterial, caneFence } from "../bamboo"
 import type { Ground } from "../kit"
-import { V, fbm2, noiseGlsl } from "../kit"
-import type { Spot, Stage } from "../stage"
+import { V, fbm2, paintTexture, noiseGlsl, snowGlsl } from "../kit"
+import type { Build, Stage } from "../stage"
+import { createFox } from "../fox"
+import { createShafts } from "../shafts"
 import { Leaves, Snow } from "../weather"
 
-const FOG = { near: 5, far: 28 }
+const FOG = { near: 5, far: 24 }
 /* The path: its middle runs from the camera into the grove, a little left. */
 const PATH = { width: 0.85, slant: 0.07 }
 /** The middle of the path at depth z. The floor's shader draws the same line. */
@@ -64,7 +66,7 @@ function leafGeometry() {
   return geometry
 }
 
-export function create(stage: Stage): Spot {
+export function* create(stage: Stage): Build {
   const { add, materials, wind, air, low } = stage
   const rand = random(51)
   let season: Season = "winter"
@@ -108,7 +110,7 @@ uniform float uSnowy;
 uniform float uSlant;
 uniform float uWidth;
 varying vec3 vFloor;
-${noiseGlsl}`
+${noiseGlsl}${snowGlsl}`
       )
       .replace(
         "#include <color_fragment>",
@@ -123,8 +125,13 @@ float side = abs(fp.x - (fp.y * uSlant - 0.1)) - uWidth;
 float onPath = 1.0 - smoothstep(-0.1, 0.12 + 0.1 * n, side);
 vec3 c = mix(litter, path, onPath);
 // Snow lies everywhere but the trodden middle of the path.
-c = mix(c, uSnow * (0.9 + 0.1 * n), uSnowy * (1.0 - 0.35 * onPath * (1.0 - smoothstep(0.0, uWidth, abs(side + uWidth)))));
+c = mix(c, gardenSnow(uSnow, vFloor, cameraPosition), uSnowy * (1.0 - 0.35 * onPath * (1.0 - smoothstep(0.0, uWidth, abs(side + uWidth)))));
 diffuseColor.rgb = c;`
+      )
+      .replace(
+        "#include <normal_fragment_maps>",
+        /* glsl */ `#include <normal_fragment_maps>
+normal = normalize(mix(normal, (viewMatrix * vec4(gardenDrift(fp), 0.0)).xyz, 0.55 * uSnowy));`
       )
   }
   floorMaterial.customProgramCacheKey = () => "grove-floor"
@@ -140,6 +147,7 @@ diffuseColor.rgb = c;`
   const floorMesh = new THREE.Mesh(floorGeometry, floorMaterial)
   floorMesh.receiveShadow = true
   add(floorMesh)
+  yield
 
   /* Brushwood fences either side of the path. */
   const dried = bambooMaterial(materials, 0.3, { dry: true })
@@ -154,6 +162,7 @@ diffuseColor.rgb = c;`
       })
     )
   }
+  yield
 
   /* The culms. */
   type Culm = { x: number; z: number; scale: number; lean: THREE.Vector2 }
@@ -230,6 +239,7 @@ transformed.xz += culmBend(instanceMatrix[3].xz, float(gl_InstanceID), position.
   culmMesh.castShadow = culmMesh.receiveShadow = true
   culmMesh.frustumCulled = false
   add(culmMesh)
+  yield
 
   /* Leaves, in fans at the ends of twigs, high up. */
   const fans: { culm: number; at: THREE.Vector3; dir: number }[] = []
@@ -303,6 +313,7 @@ gl_Position = projectionMatrix * mvPosition;
   leafMesh.castShadow = true
   leafMesh.frustumCulled = false
   add(leafMesh)
+  yield
 
   /* Weather: snow, and old leaves let go. */
   const snow = new Snow(low ? 500 : 1600, 0, () => {}, ground)
@@ -319,6 +330,46 @@ gl_Position = projectionMatrix * mvPosition;
     const c = culms[Math.floor(rand() * N)]!
     return new V(c.x, 3.6 + rand() * 1.5, c.z)
   })
+  yield
+
+  /* Sun and moonlight through the canopy, and what comes out at night. */
+  const shafts = createShafts(
+    stage,
+    [
+      { x: -1.4, z: -2.6, width: 0.5 },
+      { x: 0.5, z: -4.2, width: 0.75 },
+      { x: -2.6, z: -5.4, width: 0.9 },
+      { x: 1.9, z: -5.8, width: 0.6 },
+      { x: -0.5, z: -7.4, width: 1.1 },
+      { x: -4.4, z: -7.8, width: 0.9 },
+      { x: 3.6, z: -8.6, width: 1.2 },
+      { x: 0.9, z: -10.8, width: 1.3 },
+      { x: -2.4, z: -12, width: 1.5 },
+    ],
+    { length: 8, strength: 0.085 }
+  )
+  // Mist where the path ends, so the ground dissolves instead of stopping.
+  const haze = new THREE.Mesh(
+    new THREE.PlaneGeometry(70, 9),
+    new THREE.MeshBasicMaterial({
+      map: paintTexture(
+        8,
+        64,
+        (_, v) => 1.25 * Math.exp(-(((v - 0.5) / 0.2) ** 2)),
+        "alpha"
+      ),
+      transparent: true,
+      depthWrite: false,
+      fog: false,
+    })
+  )
+  haze.position.set(0, 0.9, -19)
+  haze.renderOrder = 1
+  add(haze)
+  const fox = yield* createFox(stage, { at: pathAt, height: floor })
+  let night = 0
+
+  yield
 
   /* Springs: each culm gives way under the pointer and swings back. */
   const offset = new Float32Array(N * 2)
@@ -380,6 +431,7 @@ gl_Position = projectionMatrix * mvPosition;
       shade: { center: new V(-0.3, 0, -3.5), size: 8 },
       fog: FOG,
     },
+    bed: { leaves: 1 },
     season(next) {
       season = next
       const winter = season === "winter"
@@ -399,10 +451,14 @@ gl_Position = projectionMatrix * mvPosition;
       falling.mesh.visible = !winter
     },
     daylight(light) {
+      night = light.night
+      haze.material.color.copy(light.horizon)
+      shafts.daylight(light)
       snow.daylight(light, materials.snow)
     },
     step(dt, time, warming) {
       springs(dt)
+      if (!warming) fox.step(dt, time, night)
       if (season === "winter") {
         if (!warming) snow.update(dt, time, air)
       } else {
@@ -439,6 +495,7 @@ gl_Position = projectionMatrix * mvPosition;
       velocity[index * 2] = velocity[index * 2]! + Math.cos(a) * 0.9
       velocity[index * 2 + 1] = velocity[index * 2 + 1]! + Math.sin(a) * 0.9
       springing = true
+      stage.hear("rustle", 0.7)
       if (season !== "winter")
         for (let k = 0; k < 6; k++)
           falling.release(

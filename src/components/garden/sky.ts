@@ -6,7 +6,9 @@
  * tokens, blended continuously.
  */
 import * as THREE from "three"
+import { getMoonIllumination } from "suncalc"
 import type { Season, Sun } from "@/lib/garden"
+import { random } from "@/lib/random"
 import { V, fbm2, lerp, paintTexture, smooth, tokenReader } from "./kit"
 
 /* ── Daylight ──────────────────────────────────────────────────────────── */
@@ -126,6 +128,8 @@ void main() {
 const skyFragment = /* glsl */ `
 uniform vec3 uTop, uHorizon, uGround, uSunColor, uSunDir, uMoonDir, uGlowDir;
 uniform vec3 uCloudLit, uCloudShade;
+uniform vec3 uMoonLight, uMeteorFrom, uMeteorTo;
+uniform float uMeteor;
 uniform float uSunDisc, uMoon, uStars, uCover, uTime;
 varying vec3 vDir;
 
@@ -180,13 +184,30 @@ void main() {
     }
   }
 
-  // The moon: a soft disc with faint seas, and a halo in the haze.
+  // A shooting star: a bright head, and a tail that thins out behind it.
+  if (uMeteor > 0.0) {
+    float head = uMeteor * 1.35;
+    vec3 along = uMeteorTo - uMeteorFrom;
+    float t = clamp(dot(d - uMeteorFrom, along) / dot(along, along), max(head - 0.35, 0.0), min(head, 1.0));
+    float off = length(d - uMeteorFrom - along * t);
+    float tail = smoothstep(head - 0.35, head, t) * smoothstep(1.35, 1.0, head);
+    c += vec3(0.9, 0.95, 1.0) * uStars * tail * tail * (exp(-off * off * 900000.0) + 0.25 * exp(-off * off * 60000.0));
+  }
+
+  // The moon, as it is tonight: a sphere with its seas, lit from where the
+  // sun stands, the dark side barely there, and a halo in the haze.
   float m = dot(d, uMoonDir);
-  float disc = smoothstep(0.99955, 0.99965, m);
-  vec2 mp = (d - uMoonDir).xy * 900.0;
-  float seas = 0.86 + 0.14 * vnoise(mp * 0.5 + 3.0);
-  c += uMoon * (vec3(0.95, 0.95, 0.9) * disc * seas
-              + uCloudLit * (pow(max(m, 0.0), 2400.0) * 0.5 + pow(max(m, 0.0), 40.0) * 0.12));
+  vec3 across = normalize(cross(vec3(0.0, 1.0, 0.0), -uMoonDir));
+  vec3 upward = cross(-uMoonDir, across);
+  vec2 mp = vec2(dot(d, across), dot(d, upward)) / 0.0268;
+  float mr = length(mp);
+  float disc = (1.0 - smoothstep(0.96, 1.0, mr)) * step(0.0, m);
+  vec3 mn = vec3(mp, sqrt(max(1.0 - mr * mr, 0.0)));
+  float maria = smoothstep(0.42, 0.68, fbm(mp * 1.35 + 5.2)) * 0.34 + 0.1 * vnoise(mp * 7.0);
+  float sunlit = smoothstep(-0.04, 0.22, dot(mn, uMoonLight));
+  float full = 0.5 + 0.5 * uMoonLight.z;
+  c = mix(c, vec3(0.97, 0.96, 0.91) * (1.0 - maria) * (0.035 + 0.965 * sunlit) + c * (1.0 - sunlit), disc * uMoon);
+  c += uMoon * (0.25 + 0.75 * full) * uCloudLit * (pow(max(m, 0.0), 2400.0) * 0.45 * (1.0 - disc) + pow(max(m, 0.0), 40.0) * 0.12);
 
   // Clouds: soft drifting banks, lit from the side the light comes from.
   vec2 cp = d.xz / (d.y + 0.1) * vec2(0.9, 1.6) + vec2(uTime * 0.006, uTime * 0.0015);
@@ -301,6 +322,10 @@ export function createSky(options: { low: boolean }) {
     uCloudShade: { value: new THREE.Color() },
     uSunDisc: { value: 1 },
     uMoon: { value: 0 },
+    uMoonLight: { value: new V(0, 0, 1) },
+    uMeteor: { value: 0 },
+    uMeteorFrom: { value: new V(0, 1, 0) },
+    uMeteorTo: { value: new V(0, 1, 0) },
     uStars: { value: 0 },
     uCover: { value: 0.55 },
     uTime: { value: 0 },
@@ -362,6 +387,30 @@ export function createSky(options: { low: boolean }) {
     return { mesh, speed: spec.speed, span: spec.w + 30 }
   })
 
+  // Where the sun stands behind tonight's moon: waxing, it lights the right.
+  const { phase } = getMoonIllumination(new Date())
+  uniforms.uMoonLight.value.set(
+    Math.sin(phase * Math.PI * 2),
+    0,
+    -Math.cos(phase * Math.PI * 2)
+  )
+
+  /* A shooting star every minute or so, on a clear part of a dark sky. */
+  const rand = random(Date.now())
+  let nextMeteor = 12 + rand() * 40
+  const meteor = () => {
+    const swing = -0.5 + rand() * 1
+    const height = 14 + rand() * 8
+    toward(uniforms.uMeteorFrom.value, swing, height)
+    const way = rand() < 0.5 ? -1 : 1
+    toward(
+      uniforms.uMeteorTo.value,
+      swing + way * (0.18 + rand() * 0.14),
+      height - 5 - rand() * 4
+    )
+    uniforms.uMeteor.value = 0.001
+  }
+
   const tint = new THREE.Color()
   return {
     group,
@@ -403,6 +452,13 @@ export function createSky(options: { low: boolean }) {
     },
     update(dt: number, time: number) {
       uniforms.uTime.value = time
+      if (uniforms.uMeteor.value > 0)
+        uniforms.uMeteor.value =
+          uniforms.uMeteor.value >= 1 ? 0 : uniforms.uMeteor.value + dt / 1.1
+      else if (uniforms.uStars.value > 0.5 && (nextMeteor -= dt) < 0) {
+        nextMeteor = 35 + rand() * 70
+        meteor()
+      }
       for (const mist of mists) {
         mist.mesh.position.x += dt * mist.speed
         if (mist.mesh.position.x > mist.span) mist.mesh.position.x = -mist.span

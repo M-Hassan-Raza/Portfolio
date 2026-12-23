@@ -63,6 +63,7 @@ export const documentSchema = z.discriminatedUnion("kind", [
   metadata.extend({ kind: z.literal("about") }),
   metadata.extend({ kind: z.literal("resume") }),
   metadata.extend({ kind: z.literal("open-source") }),
+  metadata.extend({ kind: z.literal("garden") }),
   metadata.extend({ kind: z.literal("search"), placeholder: z.string() }),
   metadata.extend({ kind: z.literal("archive") }),
   metadata.extend({ kind: z.literal("not-found") }),

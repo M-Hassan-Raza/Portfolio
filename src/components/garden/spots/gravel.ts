@@ -13,7 +13,7 @@ import { random } from "@/lib/random"
 import type { Season } from "@/lib/garden"
 import type { Ground } from "../kit"
 import { V, fbm2, flatShape, noiseGlsl, smooth } from "../kit"
-import type { Spot, Stage } from "../stage"
+import type { Build, Stage } from "../stage"
 import { createStones } from "../stones"
 import { leafShapes } from "../tree"
 import { Leaves, Snow } from "../weather"
@@ -101,7 +101,7 @@ float gravelHeight(vec2 p, out float fresh) {
 ${noiseGlsl}
 `
 
-export function create(stage: Stage): Spot {
+export function* create(stage: Stage): Build {
   const { add, materials, wind, air, low } = stage
   const rand = random(11)
   let season: Season = "winter"
@@ -179,6 +179,7 @@ diffuseColor.rgb *= 1.0 - 0.14 * fresh * (1.0 - h0 * fade);`
   field.position.z = 2
   field.receiveShadow = true
   add(field)
+  yield
 
   /* Stones on moss. */
   const stones = createStones(stage, { tint: 0.82, moss: 0.3 })
@@ -229,6 +230,7 @@ diffuseColor.rgb *= 1.0 - 0.14 * fresh * (1.0 - h0 * fade);`
       })
     })
   })
+  yield
 
   /* Weather. */
   const snow = new Snow(low ? 500 : 1800, 0, () => {}, ground)
@@ -244,6 +246,7 @@ diffuseColor.rgb *= 1.0 - 0.14 * fresh * (1.0 - h0 * fade);`
     { length: 24 },
     () => new V(-13 + rand() * 8, 3.5 + rand() * 1.5, -6 + rand() * 7)
   )
+  yield
 
   /* Seasons. */
   const paintCollars = () => {
@@ -263,6 +266,7 @@ diffuseColor.rgb *= 1.0 - 0.14 * fresh * (1.0 - h0 * fade);`
       color.needsUpdate = true
     }
   }
+  yield
 
   /* Raking. */
   let rakeLive = false
@@ -309,6 +313,7 @@ diffuseColor.rgb *= 1.0 - 0.14 * fresh * (1.0 - h0 * fade);`
       const t = s / steps
       stamp(last.x + dx * t, last.z + dz * t, -dz / length, dx / length)
     }
+    stage.hear("rake", Math.min(1, length * 4))
     Object.assign(last, { x, z, at: time })
   }
   const relax = (dt: number) => {
@@ -344,6 +349,7 @@ diffuseColor.rgb *= 1.0 - 0.14 * fresh * (1.0 - h0 * fade);`
       focus: new V(0, 0.5, -0.6),
       shade: { center: new V(0, 0, -1.4), size: 9 },
     },
+    bed: { leaves: 0.35 },
     season(next) {
       season = next
       const winter = season === "winter"
@@ -390,6 +396,7 @@ diffuseColor.rgb *= 1.0 - 0.14 * fresh * (1.0 - h0 * fade);`
       if (!onGravel(ray)) return
       taps[tapCursor]!.set(hit.x, hit.z, wind.uTime.value, 1)
       tapCursor = (tapCursor + 1) % TAPS
+      stage.hear("rake")
     },
     dispose() {
       rakeTexture.dispose()

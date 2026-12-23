@@ -50,7 +50,8 @@ export const shortcutGroups: { title: string; rows: ShortcutRow[] }[] = [
 /**
  * `triggers` are typed anywhere on the page (lowercase, spaces dropped).
  * An egg with a `command` opens the terminal and runs it there; the rest
- * play a scene. Eggs without triggers are found inside the terminal or vim.
+ * play a scene. Eggs without triggers are found inside the terminal or vim,
+ * or in the garden.
  */
 export const eggs = [
   { id: "konami", name: "Konami code", triggers: ["↑↑↓↓←→←→ba"] },
@@ -96,6 +97,10 @@ export const eggs = [
   { id: "sl", name: "sl", triggers: [] },
   { id: "cowsay", name: "cowsay", triggers: [] },
   { id: "indecisive", name: "Light, dark, light, dark", triggers: [] },
+  { id: "cat", name: "Woke the cat", triggers: [] },
+  { id: "fox", name: "Saw the fox", triggers: [] },
+  { id: "bell", name: "Rang the bell", triggers: [] },
+  { id: "new-year", name: "108 rings, first sunrise", triggers: [] },
 ] as const satisfies readonly {
   id: string
   name: string

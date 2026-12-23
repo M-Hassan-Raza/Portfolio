@@ -12,7 +12,7 @@ import { bambooMaterial, culm } from "../bamboo"
 import type { Ground } from "../kit"
 import { V, fbm2, smooth } from "../kit"
 import { createMoss } from "../moss"
-import type { Spot, Stage } from "../stage"
+import type { Build, Stage } from "../stage"
 import { createStones } from "../stones"
 import { leafShapes } from "../tree"
 import { createPond, createStream } from "../water"
@@ -71,7 +71,7 @@ const LOW = -0.62
 const WEIGHT = 1
 const BALLAST = 0.55
 
-export function create(stage: Stage): Spot {
+export function* create(stage: Stage): Build {
   const { add, materials, wind, air, low } = stage
   const rand = random(41)
   let season: Season = "winter"
@@ -148,6 +148,7 @@ export function create(stage: Stage): Spot {
   depths.rotation.x = -Math.PI / 2
   depths.position.set(P.x, -0.07, P.z)
   add(depths)
+  yield
 
   /* The deer-scarer: stakes and an axle, and the tube that tips on it. */
   const spacing = 0.24
@@ -183,6 +184,7 @@ export function create(stage: Stage): Spot {
     )
   )
   add(rocker)
+  yield
 
   /* The spout that feeds it, from a post among the bamboo behind. */
   const mouthAt = (angle: number, out = new V()) =>
@@ -223,6 +225,7 @@ export function create(stage: Stage): Spot {
   })
   pour.flow.value = 0
   add(pour.mesh)
+  yield
 
   /* Bamboo behind, rising out of view. */
   for (let i = 0; i < 9; i++) {
@@ -238,6 +241,7 @@ export function create(stage: Stage): Spot {
       )
     )
   }
+  yield
 
   /* Fireflies over the pool on summer nights. */
   const FLIES = low ? 14 : 26
@@ -282,7 +286,7 @@ uniform float uNight;
 varying float vGlow;
 void main() {
   float d = length(gl_PointCoord - 0.5) * 2.0;
-  float core = exp(-d * d * 9.0) + 0.35 * exp(-d * d * 2.5);
+  float core = (exp(-d * d * 9.0) + 0.35 * exp(-d * d * 2.5)) * smoothstep(1.0, 0.6, d);
   gl_FragColor = vec4(uColor * core * vGlow * uNight * 1.6, 1.0);
   #include <colorspace_fragment>
 }`,
@@ -310,6 +314,7 @@ void main() {
     flyGeometry.getAttribute("aGlow").needsUpdate = true
   }
   let night = 0
+  yield
 
   /* Weather. */
   const snow = new Snow(low ? 400 : 1400, 10, pond.ripple, ground)
@@ -324,14 +329,17 @@ void main() {
     { length: 20 },
     () => new V(-1 + rand() * 3.4, 2.2 + rand() * 0.6, -1.4 + rand() * 1.6)
   )
+  yield
 
   /* The weights at work. */
   let angle = REST
   let spin = 0
   let fill = 0.2
   let nextDrip = 0
+  let settling = true
   const mouth = new V()
   const knock = (strength: number) => {
+    if (!settling) stage.hear("knock", 0.35 + 0.65 * strength)
     // The knock runs through the stone into the water.
     for (let k = 0; k < 3; k++) {
       const p = rim(rand() * Math.PI * 2, 0.85)
@@ -396,6 +404,7 @@ void main() {
       shade: { center: new V(0, 0, -0.4), size: 3.4 },
       fog: FOG,
     },
+    bed: { stream: 0.8, leaves: 0.5 },
     season(next) {
       season = next
       const winter = season === "winter"
@@ -419,6 +428,7 @@ void main() {
       flyUniforms.uNight.value = night
     },
     step(dt, time, warming) {
+      settling = warming
       tick(dt, time)
       if (flies.visible && night > 0.05) stepFlies(time)
       if (season === "winter") {
@@ -444,8 +454,10 @@ void main() {
         spin = Math.min(spin, -2.6)
         return
       }
-      if (ray.intersectPlane(water, hit) && pool(hit.x, hit.z) < 1)
+      if (ray.intersectPlane(water, hit) && pool(hit.x, hit.z) < 1) {
         pond.ripple(hit.x, hit.z, 0.6)
+        stage.hear("drop", 0.8)
+      }
     },
     dispose() {
       pond.dispose()

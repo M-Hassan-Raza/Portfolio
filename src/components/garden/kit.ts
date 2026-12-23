@@ -119,6 +119,32 @@ float gardenFbm(vec2 p) {
 }
 `
 
+/**
+ * Lying snow, for any ground's shader (needs noiseGlsl): its colour with a few
+ * crystals catching the light as you move, and the slope of its drifts.
+ */
+export const snowGlsl = /* glsl */ `
+vec3 gardenSnow(vec3 snow, vec3 at, vec3 eye) {
+  vec2 p = at.xz + at.y * 0.6;
+  float soft = gardenFbm(p * 1.7);
+  vec3 c = snow * (0.93 + 0.07 * soft);
+  // Hollows hold a little of the sky.
+  c *= mix(vec3(0.93, 0.96, 1.0), vec3(1.0), smoothstep(0.3, 0.65, soft));
+  vec2 cell = floor(p * 70.0);
+  float near = 1.0 - smoothstep(0.35, 0.9, fwidth(p.x * 70.0));
+  float turn = gardenHash(cell) * 40.0 + dot(normalize(eye - at), vec3(31.0, 17.0, 23.0));
+  float glint = step(0.955, gardenHash(cell + 11.0)) * pow(0.5 + 0.5 * sin(turn), 24.0);
+  return c * (1.0 + 2.6 * glint * near);
+}
+vec3 gardenDrift(vec2 p) {
+  float e = 0.06;
+  float h = gardenFbm(p * 0.9) + 0.22 * gardenNoise(p * 5.0);
+  float hx = gardenFbm((p + vec2(e, 0.0)) * 0.9) + 0.22 * gardenNoise((p + vec2(e, 0.0)) * 5.0);
+  float hz = gardenFbm((p + vec2(0.0, e)) * 0.9) + 0.22 * gardenNoise((p + vec2(0.0, e)) * 5.0);
+  return normalize(vec3((h - hx) / e * 0.24, 1.0, (h - hz) / e * 0.24));
+}
+`
+
 /** A grey texture painted per pixel: value(u, v) in [0, 1] becomes alpha or grey. */
 export function paintTexture(
   width: number,
@@ -293,6 +319,9 @@ export function readMaterials() {
     gravel: read("--garden-gravel"),
     bamboo: read("--garden-bamboo"),
     wood: read("--garden-wood"),
+    bronze: read("--garden-bronze"),
+    verdigris: read("--garden-verdigris"),
+    fox: read("--garden-fox"),
     canopy: {
       winter: trio("pine"),
       spring: trio("sakura"),

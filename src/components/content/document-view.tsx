@@ -20,6 +20,7 @@ const views = {
   collections: loadOnce(() => import("@/components/views/collections")),
   about: loadOnce(() => import("@/components/views/about")),
   "open-source": loadOnce(() => import("@/components/views/open-source")),
+  garden: loadOnce(() => import("@/components/views/garden")),
   pages: loadOnce(() => import("@/components/views/pages")),
   "shelf-page": loadOnce(() => import("@/components/views/shelf-page")),
 } satisfies Record<ViewName, () => Promise<unknown>>
@@ -61,6 +62,10 @@ export function DocumentView({
     case "open-source": {
       const { OpenSourceView } = use(views["open-source"]())
       return <OpenSourceView document={document} />
+    }
+    case "garden": {
+      const { GardenPageView } = use(views.garden())
+      return <GardenPageView document={document} />
     }
     case "not-found":
       return <NotFoundView garden body={<ContentBody path={document.path} />} />
