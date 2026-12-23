@@ -1,9 +1,8 @@
 import { Link } from "@tanstack/react-router"
 import { ArrowUpRight } from "lucide-react"
-import { memo, useCallback, useRef, useState } from "react"
+import { useState } from "react"
 import type { ReactNode } from "react"
 import type { BlockName } from "@/lib/studio"
-import { useFinePointer, usePrefersReducedMotion } from "@/lib/ascii/media"
 import { cn } from "@/lib/utils"
 import { CoverFrame } from "./cover-card"
 
@@ -20,11 +19,8 @@ export type IndexRow = {
 
 /**
  * Titles between hairlines. Hovering (or focusing) a row washes it in that
- * piece's own tone and floats its cover, as a small paper card,
- * near the cursor. Touch devices just tap through.
- *
- * Hover only re-renders the floating cover, never the rows, and the cover is
- * placed from one animation frame that reads layout before it writes.
+ * piece's own tone and shows its cover in the space kept for it between the
+ * title and the note, so it belongs to the row however the page moves.
  */
 export function IndexList({
   rows,
@@ -35,108 +31,25 @@ export function IndexList({
   size?: "large" | "compact"
   className?: string
 }) {
-  const listRef = useRef<HTMLUListElement>(null)
-  const thumbRef = useRef<HTMLDivElement>(null)
-  const [active, setActive] = useState<IndexRow | null>(null)
-  const finePointer = useFinePointer()
-  const reduced = usePrefersReducedMotion()
-  const pointer = useRef<{ x: number; y: number } | null>(null)
-  const current = useRef<{ x: number; y: number } | null>(null)
-  const frame = useRef(0)
-
-  const showThumbs = finePointer
-
-  function place() {
-    frame.current = 0
-    const list = listRef.current
-    const thumb = thumbRef.current
-    if (!list || !thumb || !pointer.current) return
-    // Reads first, then the one write.
-    const box = list.getBoundingClientRect()
-    const width = thumb.offsetWidth
-    const height = thumb.offsetHeight
-    const target = {
-      x: Math.min(
-        Math.max(pointer.current.x - box.left + 32, 0),
-        box.width - width
-      ),
-      y: Math.min(
-        Math.max(pointer.current.y - box.top - height / 2, 0),
-        box.height - height
-      ),
-    }
-    const ease = reduced ? 1 : 0.16
-    const from = current.current ?? target
-    const next = {
-      x: from.x + (target.x - from.x) * ease,
-      y: from.y + (target.y - from.y) * ease,
-    }
-    current.current = next
-    thumb.style.transform = `translate3d(${next.x.toFixed(1)}px, ${next.y.toFixed(1)}px, 0)`
-    const settled =
-      Math.abs(target.x - next.x) < 0.5 && Math.abs(target.y - next.y) < 0.5
-    if (!settled) frame.current = requestAnimationFrame(place)
-  }
-
-  function onMove(event: React.PointerEvent) {
-    if (!showThumbs) return
-    pointer.current = { x: event.clientX, y: event.clientY }
-    if (!frame.current) frame.current = requestAnimationFrame(place)
-  }
-
-  const onEnter = useCallback((row: IndexRow) => setActive(row), [])
-
   return (
-    <ul
-      ref={(node) => {
-        listRef.current = node
-        return () => cancelAnimationFrame(frame.current)
-      }}
-      onPointerMove={onMove}
-      onPointerLeave={() => {
-        setActive(null)
-        current.current = null
-      }}
-      className={cn("relative border-t border-line", className)}
-    >
+    <ul className={cn("border-t border-line", className)}>
       {rows.map((row) => (
-        <Row key={row.key} row={row} size={size} onEnter={onEnter} />
+        <Row key={row.key} row={row} size={size} />
       ))}
-      {showThumbs && (
-        <div
-          ref={thumbRef}
-          aria-hidden="true"
-          data-block={active?.block}
-          className={cn(
-            "pointer-events-none absolute top-0 left-0 z-dropdown w-[14rem] transition-opacity duration-150",
-            active ? "opacity-100" : "opacity-0"
-          )}
-        >
-          {active && (
-            <div className="rounded-xl border border-line bg-paper-raised p-1.5 shadow-rest">
-              <CoverFrame seed={active.href} aspect="aspect-[16/11]" />
-            </div>
-          )}
-        </div>
-      )}
     </ul>
   )
 }
 
-const Row = memo(function IndexListRow({
-  row,
-  size,
-  onEnter,
-}: {
-  row: IndexRow
-  size: "large" | "compact"
-  onEnter: (row: IndexRow) => void
-}) {
+function Row({ row, size }: { row: IndexRow; size: "large" | "compact" }) {
+  // Drawn the first time it's wanted: a long list needn't carry them all.
+  const [wanted, setWanted] = useState(false)
+  const want = () => setWanted(true)
   return (
     <li
       data-block={row.block}
       className="border-b border-line"
-      onPointerEnter={() => onEnter(row)}
+      onPointerEnter={want}
+      onFocus={want}
     >
       <RowLink row={row}>
         <span
@@ -153,6 +66,12 @@ const Row = memo(function IndexListRow({
               {row.year}
             </span>
           )}
+        </span>
+        <span
+          aria-hidden="true"
+          className="hidden aspect-[16/11] w-32 scale-95 self-center opacity-0 transition-[opacity,scale] duration-200 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100 motion-reduce:scale-100 lg:block"
+        >
+          {wanted && <CoverFrame seed={row.href} aspect="aspect-[16/11]" />}
         </span>
         {(row.meta || row.note) && (
           <span className="flex flex-col gap-1.5 md:items-end md:text-right">
@@ -171,11 +90,11 @@ const Row = memo(function IndexListRow({
       </RowLink>
     </li>
   )
-})
+}
 
 function RowLink({ row, children }: { row: IndexRow; children: ReactNode }) {
   const className =
-    "wipe group grid items-start gap-x-8 gap-y-2 px-3 py-4 outline-offset-[-3px] md:grid-cols-[minmax(0,1fr)_auto] md:px-5 md:py-5"
+    "wipe group grid items-start gap-x-8 gap-y-2 px-3 py-4 outline-offset-[-3px] md:grid-cols-[minmax(0,1fr)_auto] md:px-5 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,22rem)] md:py-5"
   if (row.external)
     return (
       <a href={row.href} className={className}>

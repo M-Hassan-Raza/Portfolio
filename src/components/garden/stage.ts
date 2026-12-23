@@ -27,7 +27,7 @@ import { breathe, inSlices, lull } from "./slices"
 import type { Bed, Sound } from "./sound"
 import { sound } from "./sound"
 import type { SceneChoice } from "./spots"
-import { loadScene } from "./spots"
+import { isLight, loadScene } from "./spots"
 import type { WindUniforms } from "./tree"
 import { VEIL_LAYER, createVeil } from "./veil"
 import type { Air } from "./weather"
@@ -398,12 +398,14 @@ function createEngine(): Engine | null {
 
   /**
    * Builds the menu's other gardens while nothing else is happening, nearest
-   * along the path first, so the mist never has to wait for them.
+   * along the path first, so the mist never has to wait for them. Those that
+   * come with a model wait to be asked for: that's megabytes.
    */
   async function prepare(alive: () => boolean) {
     await new Promise((resume) => setTimeout(resume, 1200))
     const here = placeNames.findIndex((name) => name === place)
     const menu = (["island", "gravel", "basin", "veranda", "grove"] as const)
+      .filter(isLight)
       .map((name) => ({ name, far: Math.abs(placeNames.indexOf(name) - here) }))
       .sort((a, b) => a.far - b.far)
     for (const { name } of menu) {

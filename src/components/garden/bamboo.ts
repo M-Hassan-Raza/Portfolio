@@ -74,11 +74,11 @@ export function bambooMaterial(
         .clone()
         .lerp(materials.wood, 0.6)
         .lerp(materials.gravel, 0.1)
-    : materials.bamboo
+    : materials.bamboo.clone().lerp(materials.wood, 0.22).multiplyScalar(0.78)
   const material = new THREE.MeshStandardMaterial({
     color,
     // Fresh culms have a waxy shine; dried canes have lost it.
-    roughness: options.dry ? 0.8 : 0.42,
+    roughness: options.dry ? 0.8 : 0.5,
     side: THREE.DoubleSide,
   })
   material.onBeforeCompile = (shader) => {
@@ -115,6 +115,11 @@ float angle = atan(vCulm.z, vCulm.x);
 float fibre = mix(0.5, gardenNoise(vec2(angle * 26.0, vCulm.y * 1.2)), detail);
 diffuseColor.rgb *= (0.9 + 0.16 * fibre) * (1.0 - 0.45 * ring);
 diffuseColor.rgb = mix(diffuseColor.rgb, uInner, wax * 0.35);
+// Weather leaves streaks and grey blotches down the skin.
+float worn = gardenFbm(vec2(angle * 2.2 + 3.0, vCulm.y * 5.0));
+float streaks = gardenNoise(vec2(angle * 11.0, vCulm.y * 2.5));
+diffuseColor.rgb = mix(diffuseColor.rgb, uInner * 0.62, smoothstep(0.52, 0.8, worn * 0.7 + streaks * 0.3) * 0.5 * detail);
+diffuseColor.rgb *= 1.0 - 0.35 * smoothstep(0.62, 0.85, gardenNoise(vec2(angle * 5.0 + 9.0, vCulm.y * 16.0))) * detail;
 // Each segment matures a little differently.
 diffuseColor.rgb *= 0.92 + 0.14 * gardenHash(vec2(floor(along), 3.0));
 if (!gl_FrontFacing) diffuseColor.rgb = uInner * 0.7;`

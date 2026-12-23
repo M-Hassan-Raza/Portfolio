@@ -10,19 +10,21 @@ One garden runs behind the whole site. Pages open windows onto it.
 
 ## Who owns what
 
-| Piece                                                               | Owner                            |
-| ------------------------------------------------------------------- | -------------------------------- |
-| The one renderer, camera, clock, wind, mist and walk between scenes | `stage.ts`                       |
-| Sun, moon and its phase, stars, clouds, mountains                   | `sky.ts`                         |
-| Sound, synthesised, off until asked for                             | `sound.ts`                       |
-| Animals                                                             | `cat.ts`, `fox.ts`, on `clay.ts` |
-| Which secrets exist                                                 | `src/lib/quirks.ts`              |
+| Piece                                                                 | Owner                            |
+| --------------------------------------------------------------------- | -------------------------------- |
+| The one renderer, camera, clock, wind, mist and walk between scenes   | `stage.ts`                       |
+| Sun, moon and its phase, stars, clouds, mountains                     | `sky.ts`                         |
+| Scanned and modelled pieces, one file per scene, listed in `spots.ts` | `models.ts`                      |
+| Scanned moss and snow underfoot                                       | `turf.ts`                        |
+| Sound, synthesised, off until asked for                               | `sound.ts`                       |
+| Animals                                                               | `cat.ts`, `fox.ts`, on `clay.ts` |
+| Which secrets exist                                                   | `src/lib/quirks.ts`              |
 
 ## Rules
 
 - **One WebGL context.** Moving to another page moves the canvas; it is never rebuilt. A window that isn't the most visible one keeps a still picture.
 - **Builds are generators.** A scene's `create` yields between steps, and the stage runs it in slices of a few milliseconds, so building never holds up scrolling or typing.
-- **Gardens are ready before you ask.** With a mouse and a capable machine, the stage builds the menu's other scenes during idle time and keeps them. Elsewhere it keeps the last few.
+- **Gardens are ready before you ask.** With a mouse and a capable machine, the stage builds the menu's other scenes during idle time and keeps them. Elsewhere it keeps the last few. A scene with a model file is only fetched when someone goes there.
 - **Mist hides every cut.** A scene that is still building, or changing season, is behind the mist until its shaders are compiled, and joins the stage only then: drawing it sooner would block on the compiler.
 - `data-perf="low"` drops shadows, reflections, light shafts and most particles. Reduced motion draws single frames.
 - The pictures in `static/assets/garden/` are screenshots of `/garden/`, 1200 by 630 with its controls hidden. Share cards and the static 404 use them.

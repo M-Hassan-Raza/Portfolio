@@ -368,10 +368,23 @@ export function buildLantern(
 export function createLantern(
   materials: Materials,
   stone: THREE.Material,
-  snow: THREE.Material
+  snow: THREE.Material,
+  /** A carved one that brings its own stone and snow, and only needs a flame. */
+  carved = false
 ) {
   const glowMaterial = new THREE.MeshBasicMaterial()
-  const { group, snow: caps } = buildLantern(stone, glowMaterial, snow)
+  const { group, snow: caps } = carved
+    ? { group: new THREE.Group(), snow: [] }
+    : buildLantern(stone, glowMaterial, snow)
+  if (carved) {
+    const paper = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.122, 0.122, 0.15, 6),
+      glowMaterial
+    )
+    paper.position.y = 0.52
+    paper.rotation.y = Math.PI / 6
+    group.add(paper)
+  }
   const light = new THREE.PointLight(0xffffff, 1, 6, 1.6)
   light.position.set(0, 0.49, 0)
   group.add(light)
